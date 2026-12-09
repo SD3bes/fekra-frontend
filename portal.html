@@ -295,6 +295,7 @@ const AR = {
   "The portal is not connected to the server yet.": "البوابة غير متصلة بالخادم بعد.",
   "Can't reach the server. Check your internet connection and try again.": "تعذّر الوصول إلى الخادم. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
   "Please sign in again.": "يرجى تسجيل الدخول مرة أخرى.",
+  "Waking up the server — this can take up to a minute the first time…": "جارٍ تشغيل الخادم — قد يستغرق ذلك حتى دقيقة في المرة الأولى…",
   "Something went wrong. Please try again.": "حدث خطأ ما. حاول مرة أخرى.",
   "Too many failed sign-in attempts. Try again in {n} minutes.": "محاولات دخول فاشلة كثيرة. حاول مرة أخرى بعد {n} دقيقة.",
   "Too many failed sign-in attempts. Try again in 1 minute.": "محاولات دخول فاشلة كثيرة. حاول مرة أخرى بعد دقيقة.",
@@ -358,9 +359,12 @@ function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList
 async function api(path, opts = {}) {
   if (!API) throw new Error(t('The portal is not connected to the server yet.'));
   let res;
+  // the free server sleeps when idle; tell people if waking it takes a while
+  const slow = setTimeout(() => toast(t('Waking up the server — this can take up to a minute the first time…')), 4000);
   try {
     res = await fetch(API + path, { method: opts.method || 'GET', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: opts.body ? JSON.stringify(opts.body) : undefined });
   } catch { throw new Error(t("Can't reach the server. Check your internet connection and try again.")); }
+  finally { clearTimeout(slow); }
   let data = {}; try { data = await res.json(); } catch {}
   if (res.status === 429 && data.code === 'locked') {
     const mins = Math.max(1, Math.round((data.retry_after || 60) / 60));
