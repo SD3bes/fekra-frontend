@@ -71,8 +71,9 @@
         <a href="./index.html" class="flex items-center gap-3 lg:invisible"><img src="./logo-main.png" alt="" class="h-9 w-auto"><span class="logo-font font-black text-lg text-slate-900 dark:text-white" dir="ltr">FEKRA TECH</span></a>
         <div class="flex gap-2"><button type="button" class="langBtn btn btn-sec btn-sm" lang="ar">عربي</button><button type="button" class="themeBtn btn btn-sec btn-sm" data-t-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button></div>
       </div>
+      <div id="loginPane">
       <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mb-2" data-t="Sign in to the portal"></h2>
-      <p class="text-slate-500 dark:text-slate-400 mb-8" data-t="Use the email and password the academy gave you."></p>
+      <p class="text-slate-500 dark:text-slate-400 mb-8" data-t="Sign in with your academy email and password."></p>
       <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-slate-900 rounded-xl mb-6">
         <button type="button" data-who="student" class="who tab on" data-t="I'm a student"></button>
         <button type="button" data-who="instructor" class="who tab" data-t="I'm an instructor"></button>
@@ -84,6 +85,30 @@
         <button id="loginBtn" class="btn btn-pri w-full text-base" type="submit"><i class="fa-solid fa-right-to-bracket flip"></i> <span data-t="Sign in"></span></button>
       </form>
       <p id="whoHint" class="mt-6 text-sm text-slate-500 dark:text-slate-400"></p>
+      </div>
+
+      <div id="signupPane" class="hidden">
+        <button type="button" class="toLogin text-sm font-semibold text-blue-600 dark:text-blue-400 mb-4 inline-flex items-center gap-2"><i class="fa-solid fa-arrow-left flip"></i> <span data-t="Back to sign in"></span></button>
+        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mb-2" data-t="Create a student account"></h2>
+        <p class="text-slate-500 dark:text-slate-400 mb-6" data-t="The academy reviews every request. Once approved, you sign in with the email and password you choose here."></p>
+        <form id="signupForm" class="space-y-4" novalidate>
+          <div><label for="suName" class="block text-sm font-semibold mb-1.5" data-t="Full name"></label><input id="suName" name="name" autocomplete="name" required class="field" dir="auto"></div>
+          <div><label for="suEmail" class="block text-sm font-semibold mb-1.5" data-t="Email"></label><input id="suEmail" name="email" type="email" autocomplete="email" required class="field" placeholder="you@example.com" dir="ltr"></div>
+          <div><label for="suPhone" class="block text-sm font-semibold mb-1.5" data-t="WhatsApp number"></label><input id="suPhone" name="phone" type="tel" autocomplete="tel" required class="field" placeholder="010XXXXXXXX" dir="ltr"></div>
+          <div><label for="suTrack" class="block text-sm font-semibold mb-1.5" data-t="Track you want to join"></label><select id="suTrack" name="track" class="field"></select></div>
+          <div><label for="suPw" class="block text-sm font-semibold mb-1.5" data-t="Choose a password"></label><input id="suPw" name="password" type="password" minlength="8" autocomplete="new-password" required class="field" dir="ltr"><p class="text-xs text-slate-500 mt-1" data-t="At least 8 characters."></p></div>
+          <div><label for="suNote" class="block text-sm font-semibold mb-1.5" data-t="Anything we should know? (optional)"></label><textarea id="suNote" name="note" rows="2" maxlength="500" class="field" dir="auto"></textarea></div>
+          <p id="signupErr" class="hidden text-sm font-medium text-red-600 dark:text-red-400" role="alert"></p>
+          <button id="signupBtn" class="btn btn-pri w-full text-base" type="submit"><i class="fa-solid fa-paper-plane flip"></i> <span data-t="Send request"></span></button>
+        </form>
+      </div>
+
+      <div id="sentPane" class="hidden text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-950 grid place-items-center mb-5"><i class="fa-solid fa-check text-2xl text-emerald-600"></i></div>
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2" data-t="Request sent"></h2>
+        <p class="text-slate-500 dark:text-slate-400 mb-6" data-t="The academy will review it and message you on WhatsApp once your account is active. Then sign in here with your email and password."></p>
+        <button type="button" class="toLogin btn btn-sec" data-t="Back to sign in"></button>
+      </div>
     </div>
   </section>
 </main>
@@ -139,7 +164,7 @@ const AR = {
   "Submit homework and see feedback": "سلّم واجباتك واطّلع على ملاحظات المدرب",
   "Instructors take attendance and grade in minutes": "المدربون يسجلون الحضور ويصححون في دقائق",
   "Sign in to the portal": "تسجيل الدخول إلى البوابة",
-  "Use the email and password the academy gave you.": "استخدم البريد الإلكتروني وكلمة المرور التي أرسلتها لك الأكاديمية.",
+  "Sign in with your academy email and password.": "سجّل الدخول ببريدك الإلكتروني وكلمة المرور في الأكاديمية.",
   "I'm a student": "أنا طالب",
   "I'm an instructor": "أنا مدرب",
   "Email": "البريد الإلكتروني",
@@ -250,6 +275,22 @@ const AR = {
   "Edit cohort": "تعديل المجموعة", "Save changes": "حفظ التغييرات", "Cohort updated": "تم تحديث المجموعة",
   "Enquiries sent to the API from the website.": "الاستفسارات المرسلة من الموقع.", "Phone": "الهاتف", "Course": "الدورة", "Date": "التاريخ",
   "No leads yet.": "لا توجد طلبات بعد.",
+  // sign-up
+  "Back to sign in": "العودة لتسجيل الدخول", "Create a student account": "إنشاء حساب طالب",
+  "The academy reviews every request. Once approved, you sign in with the email and password you choose here.": "تراجع الأكاديمية كل طلب. بعد الموافقة، ستدخل بالبريد الإلكتروني وكلمة المرور التي تختارها هنا.",
+  "WhatsApp number": "رقم الواتساب", "Track you want to join": "المسار الذي تريد الانضمام إليه", "Not sure yet": "لم أقرر بعد",
+  "Choose a password": "اختر كلمة مرور", "Anything we should know? (optional)": "هل هناك ما تود إخبارنا به؟ (اختياري)",
+  "Send request": "إرسال الطلب", "Request sent": "تم إرسال الطلب",
+  "The academy will review it and message you on WhatsApp once your account is active. Then sign in here with your email and password.": "ستراجع الأكاديمية طلبك وتراسلك على واتساب عند تفعيل حسابك. بعدها سجّل الدخول هنا ببريدك وكلمة المرور.",
+  "Fill in your name, email, WhatsApp number and a password.": "أدخل اسمك وبريدك ورقم الواتساب وكلمة مرور.",
+  "Don't have an account?": "ليس لديك حساب؟", "Create one": "أنشئ حساباً", "Forgot your password? Message the academy on WhatsApp:": "نسيت كلمة المرور؟ راسل الأكاديمية على واتساب:",
+  // approvals
+  "Sign-up requests": "طلبات التسجيل", "Wants: {track}": "يريد: {track}", "Requested {date}": "طلب في {date}",
+  "Approve": "موافقة", "Reject": "رفض", "Don't enroll yet": "بدون تسجيل في مجموعة الآن", "Enroll in cohort": "التسجيل في مجموعة",
+  "Reject this request?": "رفض هذا الطلب؟", "{name}'s request is deleted. They can sign up again later.": "سيتم حذف طلب {name}. يمكنه التسجيل مرة أخرى لاحقاً.",
+  "Request rejected": "تم رفض الطلب", "{name} is approved": "تمت الموافقة على {name}",
+  "Let them know they can sign in now:": "أخبره أنه يستطيع تسجيل الدخول الآن:", "Send on WhatsApp": "إرسال على واتساب",
+  "Waiting for approval": "بانتظار الموافقة",
   // errors
   "The portal is not connected to the server yet.": "البوابة غير متصلة بالخادم بعد.",
   "Can't reach the server. Check your internet connection and try again.": "تعذّر الوصول إلى الخادم. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
@@ -271,7 +312,13 @@ const AR = {
   "Wrong email or password.": "البريد الإلكتروني أو كلمة المرور غير صحيحة.", "You can't deactivate your own account.": "لا يمكنك تعطيل حسابك.",
   "You don't have access to this.": "ليست لديك صلاحية للوصول.", "Your current password is wrong.": "كلمة المرور الحالية غير صحيحة.",
   "Your session expired. Please sign in again.": "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.",
-  "Score must be between 0 and {n}.": "الدرجة يجب أن تكون بين 0 و {n}."
+  "Score must be between 0 and {n}.": "الدرجة يجب أن تكون بين 0 و {n}.",
+  "Your account is waiting for approval. The academy will message you once it's active.": "حسابك بانتظار موافقة الأكاديمية. سنراسلك عند تفعيله.",
+  "Too many sign-ups from this connection. Try again later or message the academy.": "طلبات تسجيل كثيرة من هذا الاتصال. حاول لاحقاً أو راسل الأكاديمية.",
+  "Add a phone number so the academy can reach you.": "أضف رقم هاتف لتتمكن الأكاديمية من التواصل معك.",
+  "An account with this email already exists. Sign in, or message the academy if you forgot your password.": "يوجد حساب بهذا البريد بالفعل. سجّل الدخول، أو راسل الأكاديمية إذا نسيت كلمة المرور.",
+  "That sign-up request was not found.": "طلب التسجيل غير موجود.",
+  "Only pending sign-up requests can be deleted. Deactivate the account instead.": "يمكن حذف طلبات التسجيل المعلقة فقط. عطّل الحساب بدلاً من ذلك."
 };
 
 // ---------------------------------------------------------------- i18n
@@ -303,7 +350,7 @@ const link = u => /^https?:\/\//i.test(u || '') ? esc(u) : '#';
 const fmtDate = d => { if (!d) return ''; const x = new Date(d.length === 10 ? d + 'T00:00:00' : d.replace(' ', 'T') + 'Z'); return isNaN(x) ? esc(d) : x.toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' }); };
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const WA = '<a class="text-blue-600 dark:text-blue-400 font-semibold" href="https://wa.me/201099995519" target="_blank" rel="noopener" dir="ltr">+20 109 999 5519</a>';
-let token = null, me = null, curriculum = null, cohorts = [], route = { view: 'home' }, tab = 'sessions', who = 'student';
+let pendingCount = 0, token = null, me = null, curriculum = null, cohorts = [], route = { view: 'home' }, tab = 'sessions', who = 'student';
 try { token = localStorage.getItem('fekraToken'); } catch {}
 
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.add('hidden'), 3000); }
@@ -337,11 +384,35 @@ function confirmDialog(title, text, label, action) {
 
 // ---------------------------------------------------------------- gateway
 function setHint() {
-  $('#whoHint').innerHTML = who === 'student' ? `${tt("Forgot your password or don't have an account yet? Message the academy on WhatsApp:")} ${WA}` : tt("Instructor accounts are created by the academy admin. Ask the admin to reset your password if you can't sign in.");
+  $('#whoHint').innerHTML = who === 'student' ? `${tt("Don't have an account?")} <button type="button" id="toSignup" class="font-bold text-blue-600 dark:text-blue-400 underline underline-offset-2">${tt('Create one')}</button><br><span class="inline-block mt-2">${tt('Forgot your password? Message the academy on WhatsApp:')} ${WA}</span>` : tt("Instructor accounts are created by the academy admin. Ask the admin to reset your password if you can't sign in.");
 }
 document.querySelectorAll('.who').forEach(b => b.addEventListener('click', () => {
   who = b.dataset.who; document.querySelectorAll('.who').forEach(x => x.classList.toggle('on', x === b)); setHint();
 }));
+function pane(id) { ['loginPane', 'signupPane', 'sentPane'].forEach(p => $('#' + p).classList.toggle('hidden', p !== id)); $('#' + id).querySelector('input,button')?.focus(); }
+async function fillTracks() {
+  const sel = $('#suTrack'), keep = sel.value;
+  try { if (!curriculum) curriculum = await api('/api/lms/curriculum'); } catch {}
+  sel.innerHTML = `<option value="">${tt('Not sure yet')}</option>` + (curriculum ? curriculum.tracks.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('') : '');
+  sel.value = keep;
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#toSignup')) { pane('signupPane'); fillTracks(); }
+  if (e.target.closest('.toLogin')) pane('loginPane');
+});
+$('#signupForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const errEl = $('#signupErr'); errEl.classList.add('hidden');
+  const d = formData(e.target);
+  if (!d.name.trim() || !d.email.trim() || !d.phone.trim() || !d.password) { errEl.textContent = t('Fill in your name, email, WhatsApp number and a password.'); errEl.classList.remove('hidden'); return; }
+  if (d.password.length < 8) { errEl.textContent = t('Use at least 8 characters.'); errEl.classList.remove('hidden'); return; }
+  busy($('#signupBtn'), async () => {
+    try {
+      await api('/api/auth/signup', { method: 'POST', body: d });
+      $('#email').value = d.email.trim(); e.target.reset(); pane('sentPane');
+    } catch (err) { errEl.textContent = err.message; errEl.classList.remove('hidden'); }
+  });
+});
 $('#loginForm').addEventListener('submit', e => {
   e.preventDefault();
   const errEl = $('#loginErr'); errEl.classList.add('hidden');
@@ -380,6 +451,7 @@ document.querySelectorAll('.themeBtn').forEach(b => b.addEventListener('click', 
 document.querySelectorAll('.langBtn').forEach(b => b.addEventListener('click', () => {
   lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('fekraLang', lang); } catch {}
   applyStatic();
+  if (!$('#signupPane').classList.contains('hidden')) fillTracks();
   if (me && !$('#app').classList.contains('hidden')) { if (me.must_change_password) passwordDialog(true); else closeModal(); show(); }
 }));
 $('#menuBtn').addEventListener('click', () => $('#side').classList.toggle('hidden'));
@@ -391,6 +463,7 @@ async function start() {
   $('#meName').textContent = me.name; $('#meRole').textContent = t(me.role);
   if (!curriculum) curriculum = await api('/api/lms/curriculum');
   cohorts = await api('/api/lms/cohorts');
+  if (me.role === 'admin') { try { pendingCount = (await api('/api/admin/users')).filter(u => u.pending).length; } catch {} }
   if (route.view === 'home') route = cohorts.length ? { view: 'cohort', id: cohorts[0].id } : { view: me.role === 'admin' ? 'admin-cohorts' : 'empty' };
   await show();
   if (me.must_change_password) passwordDialog(true);
@@ -398,7 +471,7 @@ async function start() {
 function renderNav() {
   $('#sideLabel').textContent = t(me.role === 'student' ? 'My courses' : me.role === 'instructor' ? 'Cohorts I teach' : 'All cohorts');
   $('#adminNav').innerHTML = me.role === 'admin' ? `<p class="px-2 pb-1 text-xs font-bold text-slate-500">${tt('Admin')}</p>
-    ${[['admin-cohorts', 'fa-layer-group', 'Cohorts'], ['admin-users', 'fa-users', 'People'], ['admin-leads', 'fa-inbox', 'Website leads']].map(([v, i, l]) => `<button data-go="${v}" class="w-full text-start flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 ${route.view === v ? 'bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300' : ''}"><i class="fa-solid ${i} w-4"></i>${tt(l)}</button>`).join('')}
+    ${[['admin-cohorts', 'fa-layer-group', 'Cohorts'], ['admin-users', 'fa-users', 'People'], ['admin-leads', 'fa-inbox', 'Website leads']].map(([v, i, l]) => `<button data-go="${v}" class="w-full text-start flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 ${route.view === v ? 'bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300' : ''}"><i class="fa-solid ${i} w-4"></i>${tt(l)}${v === 'admin-users' && pendingCount ? `<span class="ms-auto min-w-[1.5rem] h-6 px-1.5 rounded-full bg-amber-500 text-white text-xs font-bold grid place-items-center" title="${tt('Sign-up requests')}">${pendingCount}</span>` : ''}</button>`).join('')}
     <hr class="my-2 border-slate-200 dark:border-slate-800">` : '';
   $('#cohortNav').innerHTML = cohorts.length ? cohorts.map(c => `<button data-cohort="${c.id}" class="w-full text-start px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 ${route.view === 'cohort' && route.id === c.id ? 'bg-blue-50 dark:bg-blue-950' : ''}">
       <span class="flex items-center gap-2 text-sm font-semibold"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${esc(c.track_color)}"></span><span class="truncate" dir="auto">${esc(c.name)}</span></span>
@@ -632,8 +705,24 @@ function credsDialog(title, intro, lines) {
   $('#copyCreds').addEventListener('click', async e => { try { await navigator.clipboard.writeText(text); e.currentTarget.innerHTML = `<i class="fa-solid fa-check"></i> ${tt('Copied')}`; } catch {} });
 }
 async function adminUsers() {
-  const users = await api('/api/admin/users');
+  const all = await api('/api/admin/users');
+  const pending = all.filter(u => u.pending), users = all.filter(u => !u.pending);
+  if (pendingCount !== pending.length) { pendingCount = pending.length; renderNav(); }
+  if (!cohorts.length) cohorts = await api('/api/lms/cohorts');
+  const trackName = id => (curriculum.tracks.find(x => x.id === id) || {}).name || '';
+  const waLink = (phone, text) => `https://wa.me/${String(phone || '').replace(/\D/g, '').replace(/^0/, '20')}${text ? '?text=' + encodeURIComponent(text) : ''}`;
   $('#view').innerHTML = `<h1 class="text-2xl font-extrabold mb-4">${tt('People')}</h1>
+    ${pending.length ? `<div class="card p-5 mb-5 border-amber-300 dark:border-amber-800"><h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-user-clock text-amber-500"></i>${tt('Sign-up requests')} <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">${pending.length}</span></h3>
+      <div class="divide-y divide-slate-100 dark:divide-slate-800">${pending.map(u => {
+        const matching = cohorts.filter(c => c.status !== 'completed').sort((a, b) => (b.track_id === u.requested_track) - (a.track_id === u.requested_track));
+        return `<div class="py-4 first:pt-0 last:pb-0 grid lg:grid-cols-[1fr_auto] gap-3 items-start">
+        <div class="min-w-0"><p class="font-bold" dir="auto">${esc(u.name)}</p>
+          <p class="text-sm text-slate-500"><bdi dir="ltr">${esc(u.email)}</bdi> · <a class="text-blue-600" dir="ltr" href="${esc(waLink(u.phone))}" target="_blank" rel="noopener">${esc(u.phone)}</a></p>
+          <p class="text-xs text-slate-500 mt-1">${u.requested_track ? `<bdi>${tt('Wants: {track}', { track: trackName(u.requested_track) })}</bdi> · ` : ''}${esc(t('Requested {date}', { date: '\u0000' })).replace('\u0000', fmtDate(u.created_at))}</p>
+          ${u.signup_note ? `<p class="text-sm mt-2 rounded-lg bg-slate-50 dark:bg-slate-950 p-2 whitespace-pre-line" dir="auto">${esc(u.signup_note)}</p>` : ''}</div>
+        <div class="flex flex-wrap gap-2 items-center"><select data-approve-cohort="${u.id}" class="field !w-auto !py-1.5 text-sm max-w-[260px]" aria-label="${tt('Enroll in cohort')}"><option value="">${tt("Don't enroll yet")}</option>${matching.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+          <button data-approve="${u.id}" class="btn btn-pri btn-sm"><i class="fa-solid fa-check"></i> ${tt('Approve')}</button>
+          <button data-reject="${u.id}" data-name="${esc(u.name)}" class="btn btn-sec btn-sm">${tt('Reject')}</button></div></div>`; }).join('')}</div></div>` : ''}
     <form id="newUser" class="card p-5 mb-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
       <h3 class="sm:col-span-2 lg:col-span-3 font-bold">${tt('Create an account')}</h3>
       <input name="name" class="field" dir="auto" placeholder="${tt('Full name')}" required aria-label="${tt('Full name')}">
@@ -651,6 +740,18 @@ async function adminUsers() {
       <td class="p-3 text-end whitespace-nowrap">${u.id === me.id ? `<span class="text-xs text-slate-400">${tt('You')}</span>` : `<button data-reset="${u.id}" data-email="${esc(u.email)}" class="btn btn-sec btn-sm">${tt('Reset password')}</button> <button data-toggle="${u.id}" data-active="${u.active}" class="btn btn-sec btn-sm">${tt(u.active ? 'Deactivate' : 'Reactivate')}</button>`}</td></tr>`).join('')}
     </tbody></table></div>`;
   const portalUrl = location.origin + location.pathname;
+  $('#view').querySelectorAll('[data-approve]').forEach(b => b.addEventListener('click', () => busy(b, async () => {
+    const u = pending.find(x => x.id === +b.dataset.approve), sel = $(`[data-approve-cohort="${u.id}"]`).value;
+    await api(`/api/admin/users/${u.id}/approve`, { method: 'POST', body: { cohort_id: sel ? +sel : null } });
+    cohorts = await api('/api/lms/cohorts'); await adminUsers();
+    const msg = lang === 'ar'
+      ? `أهلاً ${u.name}، تم تفعيل حسابك في أكاديمية فكرة تك. سجّل الدخول من هنا ببريدك وكلمة المرور التي اخترتها: ${portalUrl}`
+      : `Hi ${u.name}, your Fekra Tech Academy account is approved. Sign in here with the email and password you chose: ${portalUrl}`;
+    openModal(`<h3 class="text-xl font-bold mb-2">${tt('{name} is approved', { name: u.name })}</h3><p class="text-sm text-slate-500 mb-4">${tt('Let them know they can sign in now:')}</p><p class="rounded-xl bg-slate-50 dark:bg-slate-950 p-4 text-sm mb-4" dir="auto">${esc(msg)}</p>
+      <div class="flex flex-wrap justify-end gap-2"><button class="btn btn-sec" id="copyMsg"><i class="fa-regular fa-copy"></i> ${tt('Copy')}</button>${u.phone ? `<a class="btn btn-sec" href="${esc(waLink(u.phone, msg))}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp text-emerald-600"></i> ${tt('Send on WhatsApp')}</a>` : ''}<button class="btn btn-pri" data-close>${tt('Done')}</button></div>`);
+    $('#copyMsg').addEventListener('click', async e => { try { await navigator.clipboard.writeText(msg); e.currentTarget.innerHTML = `<i class="fa-solid fa-check"></i> ${tt('Copied')}`; } catch {} });
+  })));
+  $('#view').querySelectorAll('[data-reject]').forEach(b => b.addEventListener('click', () => confirmDialog(t('Reject this request?'), t("{name}'s request is deleted. They can sign up again later.", { name: b.dataset.name }), t('Reject'), async () => { await api('/api/admin/users/' + b.dataset.reject, { method: 'DELETE' }); toast(t('Request rejected')); await adminUsers(); })));
   $('#genPw').addEventListener('click', () => { $('#newUser').password.value = genPw(); });
   $('#newUser').addEventListener('submit', e => { e.preventDefault(); const d = formData(e.target); busy(e.submitter, async () => { await api('/api/admin/users', { method: 'POST', body: d }); await adminUsers(); credsDialog(t('Account created'), t('Send these sign-in details to {name}:', { name: d.name }), [`Portal: ${portalUrl}`, `Email: ${d.email}`, `Temporary password: ${d.password}`]); }); });
   $('#view').querySelectorAll('[data-role]').forEach(s => s.addEventListener('change', async () => { try { await api('/api/admin/users/' + s.dataset.role, { method: 'PATCH', body: { role: s.value } }); toast(t('Role updated')); } catch (e) { toast(e.message); } }));
