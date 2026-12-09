@@ -151,7 +151,7 @@
 {
 // ---------------------------------------------------------------- config
 // Railway backend URL (no trailing slash). The portal talks only to this server.
-const PRODUCTION_API = ''; // e.g. 'https://your-app.up.railway.app' — set after the Railway deploy
+const PRODUCTION_API = 'https://fekra-backend-production.up.railway.app';
 const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
 const API = (isLocal && localStorage.getItem('fekraApi')) || (isLocal ? 'http://localhost:3001' : PRODUCTION_API);
 
