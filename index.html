@@ -217,6 +217,7 @@
         <li><a href="./portfolio.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navPortfolio">Portfolio</a></li>
         <li><a href="./services.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navServices">Services (-30%)</a></li>
         <li><a href="#team" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navTeam">Team</a></li>
+        <li><a href="./portal.html" onclick="this.href='./portal.html?lang='+currentLang" class="inline-flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-blue-400"><i class="fa-solid fa-graduation-cap text-blue-600 dark:text-blue-400"></i><span data-i18n="navPortal">Portal</span></a></li>
         <li class="flex items-center gap-2">
           <button onclick="toggleDarkMode()" aria-label="Toggle Dark Mode" class="btn-premium flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 bg-slate-100 dark:bg-slate-800/60 w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700/80 shadow-sm">
             <i class="darkBtnIcon fa-solid fa-moon"></i>
@@ -250,6 +251,7 @@
       <a href="./portfolio.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navPortfolio">Portfolio</a>
       <a href="./services.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navServices">Services (-30%)</a>
       <a href="#team" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navTeam">Team</a>
+      <a href="./portal.html" onclick="this.href='./portal.html?lang='+currentLang" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm"><i class="fa-solid fa-graduation-cap text-blue-600 dark:text-blue-400"></i><span data-i18n="navPortalLong">Student &amp; Instructor Portal</span></a>
       <a href="#contact" onclick="closeMobileMenu()" class="block text-center bg-blue-600 text-white font-bold py-2.5 rounded-xl shadow-md text-sm" data-i18n="navContact">Contact Us</a>
     </div>
   </nav>
@@ -625,6 +627,7 @@
             <li><a href="./courses.html" class="text-slate-300 hover:text-white" data-i18n="ftAllTracks">All tracks & Vibe Coding</a></li>
             <li><a href="./portfolio.html" class="text-slate-300 hover:text-white" data-i18n="navPortfolio">Portfolio</a></li>
             <li><a href="./services.html" class="text-slate-300 hover:text-white" data-i18n="navServices">Services (-30%)</a></li>
+            <li><a href="./portal.html" onclick="this.href='./portal.html?lang='+currentLang" class="text-slate-300 hover:text-white" data-i18n="navPortalLong">Student &amp; Instructor Portal</a></li>
             <li><a href="./policies.html" class="text-slate-300 hover:text-white" data-i18n="ftPolicies">Policies & Terms</a></li>
           </ul>
         </div>
@@ -913,6 +916,8 @@
         navPortfolio: "Portfolio",
         navServices: "Services (-30%)",
         navTeam: "Team",
+        navPortal: "Portal",
+        navPortalLong: "Student & Instructor Portal",
         navContact: "Contact Us",
         heroTitle: "Master the Future",
         heroDesc: "Comprehensive training in Programming, Cybersecurity, Networking, and Design. Build your legacy in code.",
@@ -989,6 +994,8 @@
         navPortfolio: "معرض المشاريع",
         navServices: "الخدمات (-30%)",
         navTeam: "فريقنا",
+        navPortal: "البوابة",
+        navPortalLong: "بوابة الطلاب والمدربين",
         navContact: "تواصل معانا",
         heroTitle: "اصنع مستقبلك",
         heroDesc: "تدريب شامل في البرمجة، الأمن السيبراني، الشبكات، والتصميم. ابني مستقبلك في التكنولوجيا.",
