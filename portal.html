@@ -152,7 +152,7 @@
 {
 // ---------------------------------------------------------------- config
 // Backend URL (no trailing slash). The portal talks only to this server.
-const PRODUCTION_API = 'https://fekra-backend-production.up.railway.app';
+const PRODUCTION_API = 'https://fekra-backend-roan.vercel.app';
 const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
 const API = (isLocal && localStorage.getItem('fekraApi')) || (isLocal ? 'http://localhost:3001' : PRODUCTION_API);
 
@@ -292,11 +292,12 @@ const AR = {
   "Request rejected": "تم رفض الطلب", "{name} is approved": "تمت الموافقة على {name}",
   "Let them know they can sign in now:": "أخبره أنه يستطيع تسجيل الدخول الآن:", "Send on WhatsApp": "إرسال على واتساب",
   "Waiting for approval": "بانتظار الموافقة",
+  "Your admin account is ready. Sign in with the password you just chose.": "حساب المسؤول جاهز. سجّل الدخول بكلمة المرور التي اخترتها الآن.",
   // errors
   "The portal is not connected to the server yet.": "البوابة غير متصلة بالخادم بعد.",
   "Can't reach the server. Check your internet connection and try again.": "تعذّر الوصول إلى الخادم. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
   "Please sign in again.": "يرجى تسجيل الدخول مرة أخرى.",
-  "Waking up the server — this can take up to a minute the first time…": "جارٍ تشغيل الخادم — قد يستغرق ذلك حتى دقيقة في المرة الأولى…",
+  "Connecting to the server — one moment…": "جارٍ الاتصال بالخادم — لحظة واحدة…",
   "Something went wrong. Please try again.": "حدث خطأ ما. حاول مرة أخرى.",
   "Too many failed sign-in attempts. Try again in {n} minutes.": "محاولات دخول فاشلة كثيرة. حاول مرة أخرى بعد {n} دقيقة.",
   "Too many failed sign-in attempts. Try again in 1 minute.": "محاولات دخول فاشلة كثيرة. حاول مرة أخرى بعد دقيقة.",
@@ -403,7 +404,7 @@ async function api(path, opts = {}) {
   if (!API) throw new Error(t('The portal is not connected to the server yet.'));
   let res;
   // the free server sleeps when idle; tell people if waking it takes a while
-  const slow = setTimeout(() => toast(t('Waking up the server — this can take up to a minute the first time…')), 4000);
+  const slow = setTimeout(() => toast(t('Connecting to the server — one moment…')), 4000);
   try {
     res = await fetch(API + path, { method: opts.method || 'GET', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: opts.body ? JSON.stringify(opts.body) : undefined });
   } catch { throw new Error(t("Can't reach the server. Check your internet connection and try again.")); }
@@ -456,8 +457,9 @@ $('#signupForm').addEventListener('submit', e => {
   if (d.password.length < 8) { errEl.textContent = t('Use at least 8 characters.'); errEl.classList.remove('hidden'); return; }
   busy($('#signupBtn'), async () => {
     try {
-      await api('/api/auth/signup', { method: 'POST', body: d });
-      $('#email').value = d.email.trim(); e.target.reset(); pane('sentPane');
+      const r = await api('/api/auth/signup', { method: 'POST', body: d });
+      $('#email').value = d.email.trim(); e.target.reset();
+      if (r.status === 'admin') { pane('loginPane'); toast(t('Your admin account is ready. Sign in with the password you just chose.')); $('#password').focus(); } else pane('sentPane');
     } catch (err) { errEl.textContent = err.message; errEl.classList.remove('hidden'); }
   });
 });
