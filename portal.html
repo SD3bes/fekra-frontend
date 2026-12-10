@@ -239,6 +239,8 @@ const AR = {
   "instapay": "إنستاباي",
   "vodafone_cash": "فودافون كاش",
   "bank_transfer": "تحويل بنكي",
+  "Seat deposit (EGP)": "عربون الحجز (ج.م)",
+  "Deposit paid": "تم دفع العربون",
   "Online (X-Pay)": "أونلاين (X-Pay)",
   "Pay online": "ادفع أونلاين",
   "Card details are entered on X-Pay's secure page, not on this site.": "بيانات البطاقة بتتكتب على صفحة X-Pay الآمنة، مش على الموقع.",
@@ -898,8 +900,9 @@ async function adminBilling() {
   $('#billCsv').addEventListener('click', () => downloadCsv('fekra-billing.csv', [['invoice', 'student', 'for', 'type', 'amount', 'paid', 'left', 'due', 'status'],
     ...d.invoices.map(i => [i.id, i.student_name, i.title, i.mode, i.amount, i.paid, i.balance, i.due_date, i.status])]));
   $('#editPrices').addEventListener('click', () => billForm('Change prices', `<p class="text-sm text-slate-500 mb-3">${tt('Prices are per phase. Private must be the highest, then offline, then online.')}</p>`
-    + MODES.map(m => field(m, `<input name="${m}" type="number" min="1" step="1" required class="field" value="${d.prices[m]}">`)).join(''),
-    f => api('/api/admin/prices', { method: 'PUT', body: Object.fromEntries(MODES.map(m => [m, f[m]])) })));
+    + MODES.map(m => field(m, `<input name="${m}" type="number" min="1" step="1" required class="field" value="${d.prices[m]}">`)).join('')
+      + field('Seat deposit (EGP)', `<input name="deposit" type="number" min="1" step="1" required class="field" value="${d.prices.deposit}">`),
+    f => api('/api/admin/prices', { method: 'PUT', body: Object.fromEntries([...MODES, 'deposit'].map(m => [m, f[m]])) })));
   $('#newInv').addEventListener('click', () => {
     billForm('New invoice', field('Student', `<select name="student_id" required class="field"><option value=""></option>${d.students.map(u => `<option value="${u.id}">${esc(u.name)} · ${esc(u.email)}</option>`).join('')}</select>`)
       + field('Study type', `<select name="mode" class="field">${options([...MODES, 'other'], 'online')}</select>`)
@@ -1481,7 +1484,7 @@ async function adminLeads() {
   const leads = await api('/api/leads');
   $('#view').innerHTML = pageHead('Website leads', 'Enquiries sent from the website.')
     + `<div class="card overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950 text-xs text-slate-500"><tr><th class="p-3 text-start">${tt('Name')}</th><th class="p-3 text-start">${tt('Phone')}</th><th class="p-3 text-start">${tt('Email')}</th><th class="p-3 text-start">${tt('Course')}</th><th class="p-3 text-start">${tt('Date')}</th></tr></thead><tbody>
-    ${leads.map(l => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="p-3 font-semibold" dir="auto">${esc(l.name)}</td><td class="p-3 whitespace-nowrap" dir="ltr" style="text-align:start">${l.phone ? `<a class="text-blue-600" href="${esc(waLink(l.phone))}" target="_blank" rel="noopener">${esc(l.phone)}</a>` : ''}</td><td class="p-3 break-all" dir="ltr" style="text-align:start">${esc(l.email)}</td><td class="p-3" dir="auto">${esc(l.course)}</td><td class="p-3 whitespace-nowrap">${fmtDate(l.created_at)}</td></tr>`).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-500">${tt('No leads yet.')}</td></tr>`}
+    ${leads.map(l => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="p-3 font-semibold" dir="auto">${esc(l.name)}${l.deposit_paid ? `<div class="mt-1">${pill(PILL.green, t('Deposit paid') + ': ' + l.deposit_paid + ' EGP' + (l.deposit_test ? ' (test)' : ''))}</div>` : ''}</td><td class="p-3 whitespace-nowrap" dir="ltr" style="text-align:start">${l.phone ? `<a class="text-blue-600" href="${esc(waLink(l.phone))}" target="_blank" rel="noopener">${esc(l.phone)}</a>` : ''}</td><td class="p-3 break-all" dir="ltr" style="text-align:start">${esc(l.email)}</td><td class="p-3" dir="auto">${esc(l.course)}</td><td class="p-3 whitespace-nowrap">${fmtDate(l.created_at)}</td></tr>`).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-500">${tt('No leads yet.')}</td></tr>`}
     </tbody></table></div>`;
 }
 

@@ -491,6 +491,7 @@
   <section id="prices" class="scroll-mt-24 container mx-auto px-3 sm:px-4 max-w-5xl py-10 w-full">
     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white text-center logo-font uppercase" data-i18n="ptTitle">Price Table</h2>
     <p class="text-center text-sm text-slate-500 dark:text-slate-400 mt-2 mb-6" data-i18n="ptSub">Course prices are per phase (8 sessions). Services are priced per project.</p>
+    <p class="text-center mb-6"><a href="#reserve" class="btn-premium inline-block bg-blue-600 text-white font-bold px-7 py-3 rounded-full hover:bg-blue-700 shadow-lg" data-i18n="rsButton">Reserve my seat</a></p>
     <h3 class="font-bold text-slate-900 dark:text-white mb-2" data-i18n="ptCourses">Courses</h3>
     <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 shadow-sm mb-8">
       <table class="w-full text-xs sm:text-sm">
@@ -517,6 +518,41 @@
       </table>
     </div>
     <p class="mt-3 text-sm"><a href="./services.html" class="font-bold text-blue-600 dark:text-blue-400 hover:underline" data-i18n="ptDetails">Service details</a></p>
+  </section>
+
+  <section id="reserve" class="scroll-mt-24 container mx-auto px-3 sm:px-4 max-w-3xl pb-14 w-full">
+    <div class="rounded-2xl border border-blue-200 dark:border-blue-900/60 bg-white dark:bg-slate-900/60 shadow-lg p-5 sm:p-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white text-center logo-font uppercase" data-i18n="rsTitle">Reserve Your Seat</h2>
+      <p class="text-center text-sm text-slate-500 dark:text-slate-400 mt-2" data-i18n="rsSub">A deposit holds your place in the next cohort and counts toward the phase fee.</p>
+      <p class="text-center mt-3 mb-6"><span class="inline-block rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-bold text-sm px-4 py-1.5"><span data-i18n="rsDeposit">Deposit</span>: <span data-price="deposit">500</span> <span data-i18n="curr">EGP</span></span></p>
+      <p id="rsDone" class="hidden mb-5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm font-semibold p-4 text-center" role="status"></p>
+      <form id="reserveForm" class="grid sm:grid-cols-2 gap-3">
+        <label><span class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1" data-i18n="lblName">Student Full Name</span><input name="name" required maxlength="120" autocomplete="name" class="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-2.5 text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></label>
+        <label><span class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1" data-i18n="rsPhone">WhatsApp number</span><input name="phone" type="tel" required placeholder="010XXXXXXXX" pattern="[0-9+ ]{8,18}" autocomplete="tel" class="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-2.5 text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></label>
+        <label class="sm:col-span-2"><span class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1" data-i18n="rsEmail">Email</span><input name="email" type="email" required maxlength="200" autocomplete="email" class="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-2.5 text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></label>
+        <label><span class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1" data-i18n="ptCourse">Course</span>
+          <select name="track" required class="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-2.5 text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="Vibe Coding &amp; AI-Native Development" data-i18n="vibeTitle">Vibe Coding &amp; AI-Native Development</option>
+            <option value="Programming Masterclass" data-i18n="progTitle">Programming Masterclass</option>
+            <option value="Cybersecurity" data-i18n="cybTitle">Cybersecurity</option>
+            <option value="Networking" data-i18n="netTitle">Networking</option>
+            <option value="Graphic Design" data-i18n="desTitle">Graphic Design</option>
+          </select></label>
+        <label><span class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1" data-i18n="rsMode">How you want to study</span>
+          <select name="mode" required class="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-2.5 text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="online" data-i18n="pt_online">Online Group</option>
+            <option value="offline" data-i18n="pt_offline">Offline Group</option>
+            <option value="private" data-i18n="pt_private">Private</option>
+          </select></label>
+        <label class="sm:col-span-2 flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          <input name="agree" type="checkbox" required class="mt-0.5 w-4 h-4 shrink-0">
+          <span><span data-i18n="agreePrefix">I have read and agree to the </span><a href="./policies.html#refunds" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 font-semibold underline" data-i18n="agreeLink">Enrollment Terms, Refund Policy &amp; Privacy Policy</a></span>
+        </label>
+        <button type="submit" id="rsButton" class="btn-premium sm:col-span-2 w-full bg-blue-600 text-white font-bold py-3.5 rounded-lg hover:bg-blue-700 shadow-lg" data-i18n="rsButton">Reserve my seat</button>
+        <p id="rsError" class="hidden sm:col-span-2 text-center text-sm font-semibold text-red-600" role="alert"></p>
+        <p class="sm:col-span-2 text-center text-[11px] sm:text-xs text-slate-500 dark:text-slate-400" data-i18n="rsNote">Card payments are made on X-Pay's secure page. We never see your card details.</p>
+      </form>
+    </div>
   </section>
 
   <!-- Responsive Reusable Enrollment Modal -->
@@ -634,6 +670,14 @@
 
     const i18n = {
       en: {
+        rsTitle: "Reserve Your Seat",
+        rsSub: "A deposit holds your place in the next cohort and counts toward the phase fee.",
+        rsDeposit: "Deposit",
+        rsPhone: "WhatsApp number",
+        rsEmail: "Email",
+        rsMode: "How you want to study",
+        rsButton: "Reserve my seat",
+        rsNote: "Card payments are made on X-Pay's secure page. We never see your card details.",
         fromPrice: "From",
         navHome: "Home", navTracks: "Tracks & Prices", navPortfolio: "Portfolio", navTools: "Tools", navServices: "Services (-30%)", navTeam: "Team", navPortal: "Portal", navContact: "Contact Us",
         ptTitle: "Price Table",
@@ -695,6 +739,14 @@
         rightsText: "© 2026 Fekra Tech Academy. All rights reserved."
       },
       ar: {
+        rsTitle: "احجز مكانك",
+        rsSub: "العربون بيحجز مكانك في الدفعة الجاية وبيتخصم من مصاريف المرحلة.",
+        rsDeposit: "العربون",
+        rsPhone: "رقم الواتساب",
+        rsEmail: "البريد الإلكتروني",
+        rsMode: "عايز تدرس إزاي",
+        rsButton: "احجز مكاني",
+        rsNote: "الدفع بالبطاقة بيتم على صفحة X-Pay الآمنة، ومش بنشوف بيانات بطاقتك.",
         fromPrice: "تبدأ من",
         navHome: "الرئيسية", navTracks: "المسارات والأسعار", navPortfolio: "معرض المشاريع", navTools: "الأدوات", navServices: "الخدمات (-30%)", navTeam: "فريقنا", navPortal: "البوابة", navContact: "تواصل معانا",
         ptTitle: "جدول الأسعار",
@@ -1157,6 +1209,38 @@
         });
       })
       .catch(() => {});
+  </script>
+  <script>
+    (() => {
+      const api = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:3001' : 'https://fekra-backend-roan.vercel.app';
+      const form = document.getElementById('reserveForm'), done = document.getElementById('rsDone'), error = document.getElementById('rsError');
+      const say = (en, ar) => currentLang === 'ar' ? ar : en;
+      const show = (el, text) => { el.textContent = text; el.classList.remove('hidden'); };
+      if (new URLSearchParams(location.search).get('reserved') === 'paid') {
+        show(done, say('Thank you. Your deposit is being confirmed and we will contact you on WhatsApp.', 'شكراً. جاري تأكيد العربون وهنكلمك على واتساب.'));
+        history.replaceState(null, '', location.pathname + '#reserve');
+      }
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const button = document.getElementById('rsButton');
+        button.disabled = true;
+        done.classList.add('hidden'); error.classList.add('hidden');
+        try {
+          const data = Object.fromEntries(new FormData(form));
+          data.agree = data.agree === 'on';
+          const res = await fetch(api + '/api/reservations', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+          const out = await res.json();
+          if (!res.ok) throw new Error(currentLang === 'ar' ? 'تعذر الحجز. راجع البيانات أو ابعت لنا على واتساب.' : out.error);
+          if (out.url) { location.assign(out.url); return; }
+          form.reset();
+          show(done, say('Your seat request is saved. We will contact you on WhatsApp to arrange the deposit.', 'تم تسجيل طلب الحجز. هنكلمك على واتساب لترتيب العربون.'));
+        } catch (err) {
+          show(error, err instanceof TypeError ? say("We couldn't reach the server. Please message us on WhatsApp.", 'تعذر الاتصال. ابعت لنا على واتساب.') : err.message);
+        } finally {
+          button.disabled = false;
+        }
+      });
+    })();
   </script>
 </body>
 
