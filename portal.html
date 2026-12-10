@@ -44,6 +44,23 @@
     .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
     :focus-visible { outline: 3px solid rgb(37 99 235 / .6); outline-offset: 2px; }
     summary::-webkit-details-marker { display: none; }
+    .nav-item { display: flex; align-items: center; gap: .7rem; width: 100%; padding: .55rem .75rem; border-radius: .65rem; font-size: .875rem; font-weight: 600; color: rgb(51 65 85); transition: background .15s; }
+    .dark .nav-item { color: rgb(203 213 225); }
+    .nav-item:hover { background: rgb(241 245 249); } .dark .nav-item:hover { background: rgb(30 41 59); }
+    .nav-item.on { background: rgb(239 246 255); color: rgb(29 78 216); } .dark .nav-item.on { background: rgb(23 37 84); color: rgb(191 219 254); }
+    .nav-label { padding: .25rem .75rem .4rem; font-size: .75rem; font-weight: 700; color: rgb(100 116 139); }
+    .badge { min-width: 1.5rem; height: 1.5rem; padding: 0 .4rem; border-radius: 999px; background: rgb(245 158 11); color: #fff; font-size: .75rem; font-weight: 700; display: inline-grid; place-items: center; }
+    .chip { display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .6rem; border-radius: 999px; font-size: .75rem; font-weight: 600; border: 1px solid rgb(226 232 240); background: #fff; white-space: nowrap; }
+    .dark .chip { background: rgb(15 23 42); border-color: rgb(51 65 85); }
+    .chip .dot { width: .5rem; height: .5rem; border-radius: 999px; background: var(--c); flex: none; }
+    .chip:has(input:checked) { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
+    .tone-blue { background: rgb(219 234 254); color: rgb(29 78 216); } .dark .tone-blue { background: rgb(23 37 84); color: rgb(147 197 253); }
+    .tone-green { background: rgb(209 250 229); color: rgb(4 120 87); } .dark .tone-green { background: rgb(6 78 59); color: rgb(110 231 183); }
+    .tone-violet { background: rgb(237 233 254); color: rgb(109 40 217); } .dark .tone-violet { background: rgb(46 16 101); color: rgb(196 181 253); }
+    .tone-amber { background: rgb(254 243 199); color: rgb(180 83 9); } .dark .tone-amber { background: rgb(69 26 3); color: rgb(252 211 77); }
+    .tone-red { background: rgb(254 226 226); color: rgb(185 28 28); } .dark .tone-red { background: rgb(69 10 10); color: rgb(252 165 165); }
+    .tone-grey { background: rgb(241 245 249); color: rgb(71 85 105); } .dark .tone-grey { background: rgb(30 41 59); color: rgb(148 163 184); }
+    .card { box-shadow: 0 1px 2px rgb(15 23 42 / .04); }
   </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 min-h-screen antialiased">
@@ -124,7 +141,7 @@
       <div class="ms-auto flex items-center gap-1.5 sm:gap-2">
         <button class="langBtn btn btn-sec btn-sm" lang="ar">عربي</button>
         <button class="themeBtn btn btn-sec btn-sm" data-t-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
-        <div class="text-end leading-tight hidden sm:block px-1"><div id="meName" class="font-semibold text-sm"></div><div id="meRole" class="text-xs text-slate-500"></div></div>
+        <div class="hidden sm:flex items-center gap-2 px-1"><span id="meAvatar" class="w-9 h-9 rounded-full bg-blue-600 text-white grid place-items-center text-xs font-bold" aria-hidden="true"></span><div class="text-start leading-tight"><div id="meName" class="font-semibold text-sm"></div><div id="meRole" class="text-xs text-slate-500"></div></div></div>
         <button id="helpBtn" class="btn btn-sec btn-sm" data-t-label="How the portal works"><i class="fa-solid fa-circle-question"></i><span class="hidden sm:inline" data-t="Help"></span></button>
         <button id="pwBtn" class="btn btn-sec btn-sm" data-t-label="My account"><i class="fa-solid fa-user-gear"></i></button>
         <button id="logoutBtn" class="btn btn-sec btn-sm" data-t-label="Sign out"><i class="fa-solid fa-arrow-right-from-bracket flip"></i><span class="hidden sm:inline" data-t="Sign out"></span></button>
@@ -133,9 +150,9 @@
   </header>
   <div class="max-w-7xl mx-auto px-4 py-6 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] gap-6">
     <aside id="side" class="hidden lg:block mb-6 lg:mb-0">
-      <nav class="card p-3 lg:sticky lg:top-24">
+      <nav class="card p-3 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
         <div id="adminNav"></div>
-        <p class="px-2 pt-2 pb-1 text-xs font-bold text-slate-500" id="sideLabel"></p>
+        <p class="nav-label" id="sideLabel"></p>
         <div id="cohortNav" class="space-y-1"></div>
       </nav>
     </aside>
@@ -360,6 +377,103 @@ const AR = {
   "No assignments yet — add one in the Assignments tab.": "لا توجد تكليفات بعد — أضف تكليفاً من تبويب التكليفات.",
   "Submitted, not graded": "سلّم ولم يُصحَّح", "Missing": "لم يسلّم"
 };
+Object.assign(AR, {
+  // navigation and structure: track -> phase -> sessions
+  "My phases": "مراحلي", "Phases I teach": "المراحل التي أدرّسها", "All phases": "كل المراحل", "No phases yet.": "لا توجد مراحل بعد.",
+  "Dashboard": "لوحة التحكم", "Phases & sessions": "المراحل والمحاضرات", "People & track access": "الأشخاص وصلاحيات المسارات",
+  "Security": "الأمان", "Team role vote": "تصويت أدوار الفريق",
+  "You're not in a phase yet": "لم يتم تسجيلك في مرحلة بعد", "Once the admin assigns you a phase, it appears here.": "بمجرد أن يعيّن لك المسؤول مرحلة، ستظهر هنا.",
+  "8 sessions": "8 محاضرات", "Whole phase": "المرحلة كاملة",
+  // homework and labs
+  "Homework & labs": "الواجبات والمعامل", "Homework": "واجب", "Lab": "معمل", "Labs": "المعامل", "Quizzes": "الاختبارات", "Projects": "المشاريع", "All": "الكل",
+  "Quiz or project": "اختبار أو مشروع", "New homework": "واجب جديد", "New lab": "معمل جديد", "New quiz or project": "اختبار أو مشروع جديد",
+  "Edit homework or lab": "تعديل الواجب أو المعمل", "Add": "إضافة", "Edit": "تعديل", "Delete": "حذف", "Deleted": "تم الحذف",
+  "Students see it inside the session and under Homework & labs, and submit a link to their work.": "يراه الطلاب داخل المحاضرة وفي «الواجبات والمعامل»، ويسلّمون رابط عملهم.",
+  "Added — students can see it now": "تمت الإضافة — يمكن للطلاب رؤيته الآن", "Session {n} lab": "معمل المحاضرة {n}",
+  "Delete this homework or lab?": "حذف هذا الواجب أو المعمل؟", "{n} homework/labs": "{n} واجبات/معامل", "{n} materials": "{n} مواد",
+  "No homework or labs yet.": "لا توجد واجبات أو معامل بعد.", "No homework or labs yet. Add one here or from inside a session.": "لا توجد واجبات أو معامل بعد. أضف من هنا أو من داخل أي محاضرة.",
+  "No homework or labs yet — add them from a session.": "لا توجد واجبات أو معامل بعد — أضفها من داخل المحاضرة.",
+  "Go to homework & labs": "اذهب للواجبات والمعامل", "Open & submit": "فتح وتسليم", "View": "عرض",
+  "Open a session to record the class, take attendance, and set its homework, labs and materials.": "افتح أي محاضرة لتسجيل الحصة وأخذ الحضور وإضافة واجباتها ومعاملها وموادها.",
+  "Nothing set for this session yet. The buttons fill it from the session plan.": "لا يوجد شيء لهذه المحاضرة بعد. الأزرار تملؤه من خطة المحاضرة.",
+  "No slides or links for this session yet.": "لا توجد شرائح أو روابط لهذه المحاضرة بعد.", "Material": "مادة",
+  "Class record & attendance": "سجل الحصة والحضور", "Remove from phase": "إزالة من المرحلة",
+  "Remove {name} from this phase?": "إزالة {name} من هذه المرحلة؟", "Their attendance and submissions stay saved; they just lose access to this phase.": "سيبقى حضوره وتسليماته محفوظة؛ فقط سيفقد الوصول لهذه المرحلة.",
+  // dashboard
+  "Everything happening at the academy, at a glance.": "كل ما يحدث في الأكاديمية في نظرة واحدة.", "Open a phase": "فتح مرحلة", "Running phases": "مراحل جارية",
+  "Students": "الطلاب", "Instructors": "المدربون", "Sign-up requests": "طلبات التسجيل", "Tracks": "المسارات",
+  "Who has access to each track, and how many of its phases are running.": "من لديه صلاحية لكل مسار، وكم مرحلة جارية فيه.",
+  "Needs attention": "يحتاج انتباهك", "All good — nothing needs you right now.": "كل شيء جيد — لا شيء يحتاجك الآن.", "And {n} more.": "و{n} أخرى.",
+  "{name} is waiting for approval": "{name} ينتظر الموافقة", "{phase} has no instructor": "{phase} بدون مدرب",
+  "{phase} has no students yet": "{phase} بدون طلاب بعد", "{name} has no track access": "{name} ليس لديه صلاحية أي مسار",
+  // people and track access
+  "Approve sign-ups, create accounts, and choose which tracks each person can study or teach.": "وافق على طلبات التسجيل، وأنشئ الحسابات، واختر المسارات التي يمكن لكل شخص دراستها أو تدريسها.",
+  "Track access": "صلاحية المسارات", "All tracks (admin)": "كل المسارات (مسؤول)", "No access yet": "بدون صلاحية بعد",
+  "Track access for {name}": "صلاحية المسارات لـ {name}", "Save access": "حفظ الصلاحية", "Track access saved": "تم حفظ الصلاحية",
+  "They can only be chosen to teach phases of these tracks. Removing a track hides its phases from them right away.": "يمكن اختياره لتدريس مراحل هذه المسارات فقط. إزالة مسار تخفي مراحله عنه فوراً.",
+  "They can only be enrolled in phases of these tracks. Removing a track hides its phases from them right away.": "يمكن تسجيله في مراحل هذه المسارات فقط. إزالة مسار تخفي مراحله عنه فوراً.",
+  "Give access to": "منح صلاحية", "Enroll in a phase": "التسجيل في مرحلة", "Everyone": "الجميع", "Admins": "المسؤولون",
+  "Search name or email": "ابحث بالاسم أو البريد", "No one matches.": "لا يوجد تطابق.",
+  // phases
+  "Every track has 4 phases of 8 sessions. Open a phase, choose its instructor and enroll students.": "كل مسار فيه 4 مراحل، كل مرحلة 8 محاضرات. افتح مرحلة واختر مدربها وسجّل الطلاب.",
+  "Group name": "اسم المجموعة", "e.g. Dec 2026 · Sat & Tue": "مثال: ديسمبر 2026 · السبت والثلاثاء", "Open phase": "فتح المرحلة", "Phase opened": "تم فتح المرحلة",
+  "Edit phase": "تعديل المرحلة", "Phase updated": "تم تحديث المرحلة", "Open sessions": "فتح المحاضرات", "no access": "بدون صلاحية", "admin": "مسؤول",
+  "{n} phases open": "{n} مراحل مفتوحة", "No phases yet. Open the first one above.": "لا توجد مراحل بعد. افتح أول مرحلة بالأعلى.",
+  "Only people with access to a track can teach or join its phases. Manage access in People & track access.": "فقط من لديه صلاحية المسار يمكنه تدريس مراحله أو الانضمام إليها. أدر الصلاحيات من «الأشخاص وصلاحيات المسارات».",
+  "No students have access to this track yet. Give access in People & track access.": "لا يوجد طلاب لديهم صلاحية هذا المسار بعد. امنح الصلاحية من «الأشخاص وصلاحيات المسارات».",
+  "{t} instructors and {s} students have access to this track.": "{t} مدربين و{s} طلاب لديهم صلاحية هذا المسار.",
+  // security
+  "How the portal protects your data (the CIA triad), what it recorded, and what you should do.": "كيف تحمي البوابة بياناتك (مثلث CIA)، وما الذي سجّلته، وما المطلوب منك.",
+  "Download backup": "تنزيل نسخة احتياطية", "Backup downloaded — keep it somewhere safe": "تم تنزيل النسخة الاحتياطية — احفظها في مكان آمن",
+  "Sign-ins (24 h)": "تسجيلات الدخول (24 ساعة)", "Failed sign-ins (24 h)": "محاولات دخول فاشلة (24 ساعة)", "Encrypted connection": "اتصال مشفّر", "Days of activity kept": "أيام حفظ سجل النشاط",
+  "Confidentiality": "السرية", "Integrity": "السلامة", "Availability": "التوافر",
+  "Only the right people can see the data.": "فقط الأشخاص المناسبون يرون البيانات.", "Data stays correct, and every change is traceable.": "البيانات تبقى صحيحة، وكل تغيير يمكن تتبعه.", "The portal stays up and the data can be recovered.": "البوابة تعمل دائماً ويمكن استعادة البيانات.",
+  "Passwords are stored scrambled (hashed), never as plain text.": "كلمات المرور محفوظة مشفّرة (Hash) وليست نصاً واضحاً أبداً.",
+  "Sign-in pauses after 5 wrong passwords for 15 minutes.": "يتوقف تسجيل الدخول 15 دقيقة بعد 5 كلمات مرور خاطئة.",
+  "Students and instructors only see phases of the tracks you give them.": "الطلاب والمدربون يرون فقط مراحل المسارات التي تمنحها لهم.",
+  "Students see only their own grades; instructors only the phases they teach.": "الطالب يرى درجاته فقط؛ والمدرب يرى المراحل التي يدرّسها فقط.",
+  "Only the academy website can talk to the server, and all traffic is encrypted (HTTPS).": "موقع الأكاديمية فقط يمكنه التواصل مع الخادم، وكل الاتصال مشفّر (HTTPS).",
+  "Important actions are written to the activity log below: who, what, when and from where.": "الإجراءات المهمة تُسجَّل في سجل النشاط بالأسفل: من وماذا ومتى ومن أين.",
+  "Grade changes record the old and the new score.": "تغيير الدرجات يسجّل الدرجة القديمة والجديدة.",
+  "Changing a password or a role signs that person out on every device.": "تغيير كلمة المرور أو الدور يسجّل خروج الشخص من كل الأجهزة.",
+  "Unsafe links are refused, and points can never drop below a score already given.": "الروابط غير الآمنة مرفوضة، ولا يمكن تقليل الدرجة الكلية عن درجة أُعطيت بالفعل.",
+  "Runs on Vercel and MongoDB Atlas, online around the clock.": "تعمل على Vercel و MongoDB Atlas، متاحة طوال الوقت.",
+  "Download a full backup any time (passwords are never included).": "نزّل نسخة احتياطية كاملة في أي وقت (بدون كلمات المرور أبداً).",
+  "Sign-ups, sign-ins and voting are rate-limited to stop flooding.": "التسجيل والدخول والتصويت لها حد أقصى لمنع الإغراق.",
+  "Works on phones and slow connections.": "تعمل على الهواتف والاتصالات البطيئة.",
+  "Your part (the portal can’t do these for you)": "دورك (لا تستطيع البوابة فعل هذه نيابة عنك)",
+  "Turn on two-step verification for your GitHub, Vercel and MongoDB accounts.": "فعّل التحقق بخطوتين لحساباتك على GitHub و Vercel و MongoDB.",
+  "Download a backup every week and keep it somewhere safe — the free database has no automatic backups.": "نزّل نسخة احتياطية كل أسبوع واحفظها في مكان آمن — قاعدة البيانات المجانية بدون نسخ تلقائية.",
+  "Use a long password for your admin account that you use nowhere else.": "استخدم كلمة مرور طويلة لحساب المسؤول لا تستخدمها في أي مكان آخر.",
+  "Deactivate the accounts of people who leave the academy, and remove track access they no longer need.": "أوقف حسابات من يغادر الأكاديمية، وأزل صلاحيات المسارات التي لم يعد يحتاجها.",
+  "Activity log": "سجل النشاط", "Latest 300 actions. Failed sign-ins are highlighted.": "آخر 300 إجراء. محاولات الدخول الفاشلة مميزة باللون.",
+  "Search person or action": "ابحث عن شخص أو إجراء", "When": "متى", "Who": "من", "Action": "الإجراء", "Details": "التفاصيل", "Network address": "عنوان الشبكة", "Nothing found.": "لا توجد نتائج.",
+  "Signed in": "سجّل الدخول", "Failed sign-in": "محاولة دخول فاشلة", "Claimed the admin account": "فعّل حساب المسؤول", "Requested an account": "طلب حساباً",
+  "Changed own password": "غيّر كلمة مروره", "Signed out everywhere": "سجّل الخروج من كل الأجهزة", "Deleted homework/lab": "حذف واجباً/معملاً", "Added homework/lab": "أضاف واجباً/معملاً",
+  "Reopened submission": "أعاد فتح تسليم", "Graded": "صحّح", "Changed a grade": "غيّر درجة", "Created account": "أنشأ حساباً", "Updated account": "حدّث حساباً",
+  "Approved sign-up": "وافق على تسجيل", "Rejected sign-up": "رفض تسجيلاً", "Opened a phase": "فتح مرحلة", "Updated a phase": "حدّث مرحلة",
+  "Enrolled student": "سجّل طالباً", "Removed student from phase": "أزال طالباً من مرحلة", "Downloaded a backup": "نزّل نسخة احتياطية",
+  "Closed the role vote": "أغلق تصويت الأدوار", "Reopened the role vote": "أعاد فتح تصويت الأدوار", "Removed a role-vote ballot": "حذف صوتاً من تصويت الأدوار",
+  "Enquiries sent from the website.": "الاستفسارات المرسلة من الموقع.",
+  // account
+  "Sign out on all devices": "تسجيل الخروج من كل الأجهزة", "Signed out on all devices": "تم تسجيل الخروج من كل الأجهزة",
+  "Lost a phone or used a shared computer? This signs your account out everywhere, including here.": "فقدت هاتفك أو استخدمت جهازاً مشتركاً؟ هذا يسجّل خروج حسابك من كل مكان، بما فيه هنا.",
+  "Your session ended. Please sign in again.": "انتهت جلستك. يرجى تسجيل الدخول مجدداً.", "Please sign in again.": "يرجى تسجيل الدخول مجدداً.",
+  // server messages about track access
+  "Voting is closed.": "التصويت مغلق.",
+  // help
+  "Overview shows your next session, the work that's due and the latest news from your instructor.": "النظرة العامة تعرض محاضرتك القادمة والأعمال المطلوبة وآخر أخبار المدرب.",
+  "Sessions: each of the 8 sessions shows its topics, its homework and labs, the slides and the recording.": "المحاضرات: كل محاضرة من الثماني تعرض موضوعاتها وواجباتها ومعاملها والشرائح والتسجيل.",
+  "Homework & labs: put your work on GitHub or Google Drive, paste the link and press Submit. You can update it until it's graded.": "الواجبات والمعامل: ضع عملك على GitHub أو Google Drive، والصق الرابط واضغط تسليم. يمكنك التعديل حتى يتم التصحيح.",
+  "Your score and your instructor's feedback appear on each homework or lab once it's graded.": "درجتك وملاحظات المدرب تظهر على كل واجب أو معمل بعد التصحيح.",
+  "Sessions: open a session after class to set the date, mark attendance and add the recording. Its homework, labs and materials are added right there.": "المحاضرات: افتح المحاضرة بعد الحصة لتحديد التاريخ والحضور وإضافة التسجيل. واجباتها ومعاملها وموادها تُضاف من نفس المكان.",
+  "+ Homework and + Lab fill the task from the session plan; change anything, set a due date and save.": "زرّا «+ واجب» و«+ معمل» يملآن المهمة من خطة المحاضرة؛ عدّل ما تريد وحدد موعد التسليم واحفظ.",
+  "Homework & labs tab: every task in the phase. Press Grade to score work and leave feedback; Reopen lets a student resubmit.": "تبويب الواجبات والمعامل: كل مهام المرحلة. اضغط «تصحيح» لإعطاء الدرجة والملاحظات؛ «إعادة فتح» تسمح للطالب بالتسليم مجدداً.",
+  "Announcements reach every student in the phase.": "الإعلانات تصل لكل طلاب المرحلة.",
+  "Dashboard: what needs your attention. Phases & sessions: open a phase for a track, pick its instructor, enroll students.": "لوحة التحكم: ما يحتاج انتباهك. المراحل والمحاضرات: افتح مرحلة لمسار واختر مدربها وسجّل الطلاب.",
+  "People & track access: approve sign-ups, create accounts, and choose which tracks each person can study or teach.": "الأشخاص وصلاحيات المسارات: وافق على التسجيلات وأنشئ الحسابات واختر المسارات التي يدرسها أو يدرّسها كل شخص.",
+  "Security: the activity log, a backup download, and your security checklist.": "الأمان: سجل النشاط وتنزيل النسخة الاحتياطية وقائمة مهام الأمان الخاصة بك."
+});
 
 // ---------------------------------------------------------------- i18n
 let lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
@@ -369,6 +483,7 @@ function tServer(msg) {
   if (lang !== 'ar' || !msg) return msg;
   if (AR[msg]) return AR[msg];
   let m = msg.match(/^Score must be between 0 and (\d+)\.$/); if (m) return t('Score must be between 0 and {n}.', { n: m[1] });
+  m = msg.match(/^(.+) doesn't have access to the (.+) track\. Give access in People first\.$/); if (m) return `${m[1]} ليس لديه صلاحية مسار ${m[2]}. امنح الصلاحية من صفحة الأشخاص أولاً.`;
   m = msg.match(/^Some students already scored (\d+)\. Points can't be lower than that\.$/); if (m) return `بعض الطلاب حصلوا بالفعل على ${m[1]}. لا يمكن أن تكون الدرجة أقل من ذلك.`;
   return msg;
 }
@@ -494,7 +609,7 @@ function passwordDialog(forced) {
     <div class="flex gap-2 justify-end">${forced ? `<button type="button" class="btn btn-sec" id="pwOut">${tt('Sign out')}</button>` : `<button type="button" class="btn btn-sec" data-close>${tt('Cancel')}</button>`}<button class="btn btn-pri">${tt('Save password')}</button></div>
   </form>`);
   $('#pwOut')?.addEventListener('click', signOut);
-  $('#pwForm').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await api('/api/auth/password', { method: 'POST', body: formData(e.target) }); me.must_change_password = 0; closeModal.locked = false; closeModal(); toast(t('Password updated')); maybeWelcome(); }); });
+  $('#pwForm').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { const r = await api('/api/auth/password', { method: 'POST', body: formData(e.target) }); if (r.token) { token = r.token; lsSet('fekraToken', token); } me.must_change_password = 0; closeModal.locked = false; closeModal(); toast(t('Password updated')); maybeWelcome(); }); });
 }
 $('#pwBtn').addEventListener('click', accountDialog);
 $('#helpBtn').addEventListener('click', () => helpDialog(false));
@@ -505,15 +620,17 @@ function accountDialog() {
     <div><label class="block text-sm font-semibold mb-1.5" for="meE">${tt('Email')}</label><input id="meE" class="field opacity-70" dir="ltr" value="${esc(me.email)}" disabled><p class="text-xs text-slate-500 mt-1">${tt('To change your email, message the academy.')}</p></div>
     <div><label class="block text-sm font-semibold mb-1.5" for="meP">${tt('WhatsApp number')}</label><input id="meP" name="phone" type="tel" class="field" dir="ltr" value="${esc(me.phone || '')}" placeholder="010XXXXXXXX"></div>
     <div class="flex flex-wrap justify-between gap-2 pt-2"><button type="button" id="toPw" class="btn btn-sec"><i class="fa-solid fa-key"></i> ${tt('Change password')}</button><button class="btn btn-pri">${tt('Save changes')}</button></div>
-  </form>`);
+  </form>
+  <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800"><p class="text-xs text-slate-500 mb-2">${tt('Lost a phone or used a shared computer? This signs your account out everywhere, including here.')}</p><button type="button" id="outAll" class="btn btn-sec btn-sm"><i class="fa-solid fa-power-off text-red-600"></i> ${tt('Sign out on all devices')}</button></div>`);
+  $('#outAll').addEventListener('click', e => busy(e.currentTarget, async () => { await api('/api/auth/logout-all', { method: 'POST' }); signOut(); toast(t('Signed out on all devices')); }));
   $('#toPw').addEventListener('click', () => passwordDialog(false));
-  $('#meForm').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { me = await api('/api/auth/me', { method: 'PATCH', body: formData(e.target) }); $('#meName').textContent = me.name; closeModal(); toast(t('Profile saved')); }); });
+  $('#meForm').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { me = await api('/api/auth/me', { method: 'PATCH', body: formData(e.target) }); $('#meName').textContent = me.name; $('#meAvatar').textContent = initials(me.name); closeModal(); toast(t('Profile saved')); }); });
 }
 const HELP = {
-  student: ["Overview shows your next session, the work that's due and the latest news from your instructor.", 'Sessions: open any session to see its topics, lab and homework. Slides, notes and the recording are added there after class.', "Assignments: put your work on GitHub or Google Drive, paste the link and press Submit. You can update it until it's graded.", "Your score and your instructor's feedback appear on each assignment once it's graded.", 'Join session opens the online class link at class time.', 'New announcements show a red dot until you read them.', 'Use the person icon at the top to fix your name, WhatsApp number or password.'],
-  instructor: ['Sessions & attendance: after each class, open the session, set the date, mark attendance, add the recording link and notes, then press Save session.', 'Materials: upload slides to Google Drive, set sharing to “Anyone with the link”, and paste the link here.', 'Assignments: create one (or fill it from the session plan), then press Grade to score work and leave feedback. Reopen lets a student resubmit.', "Gradebook: every student's scores and attendance in one table. Export it to Excel any time.", 'Announcements reach every student in the cohort.', 'Phase plan: outcomes, final project and grading for the phase.', 'Use the person icon at the top to fix your name, WhatsApp number or password.']
+  student: ["Overview shows your next session, the work that's due and the latest news from your instructor.", 'Sessions: each of the 8 sessions shows its topics, its homework and labs, the slides and the recording.', "Homework & labs: put your work on GitHub or Google Drive, paste the link and press Submit. You can update it until it's graded.", "Your score and your instructor's feedback appear on each homework or lab once it's graded.", 'Join session opens the online class link at class time.', 'New announcements show a red dot until you read them.', 'Use the person icon at the top to fix your name, WhatsApp number or password.'],
+  instructor: ['Sessions: open a session after class to set the date, mark attendance and add the recording. Its homework, labs and materials are added right there.', '+ Homework and + Lab fill the task from the session plan; change anything, set a due date and save.', 'Homework & labs tab: every task in the phase. Press Grade to score work and leave feedback; Reopen lets a student resubmit.', "Gradebook: every student's scores and attendance in one table. Export it to Excel any time.", 'Announcements reach every student in the phase.', 'Use the person icon at the top to fix your name, WhatsApp number or password.']
 };
-HELP.admin = ['People: approve sign-up requests, create accounts and reset passwords. Cohorts: open cohorts, assign instructors and enroll students.', ...HELP.instructor];
+HELP.admin = ['Dashboard: what needs your attention. Phases & sessions: open a phase for a track, pick its instructor, enroll students.', 'People & track access: approve sign-ups, create accounts, and choose which tracks each person can study or teach.', 'Security: the activity log, a backup download, and your security checklist.', ...HELP.instructor];
 function helpDialog(welcome) {
   openModal(`<div class="flex items-start justify-between gap-3 mb-4"><h3 class="text-xl font-bold">${tt(welcome ? 'Welcome to the Fekra Tech portal' : 'How the portal works')}</h3><button data-close class="btn btn-sec btn-sm" aria-label="${tt('Close')}"><i class="fa-solid fa-xmark"></i></button></div>
     <ol class="space-y-3 mb-5">${HELP[me.role].map((x, i) => `<li class="flex gap-3 text-sm"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-600 text-white grid place-items-center font-bold text-xs">${i + 1}</span><span class="pt-1">${tt(x)}</span></li>`).join('')}</ol>
@@ -532,30 +649,44 @@ document.querySelectorAll('.langBtn').forEach(b => b.addEventListener('click', (
 $('#menuBtn').addEventListener('click', () => $('#side').classList.toggle('hidden'));
 
 // ---------------------------------------------------------------- shell
+const TR = id => (curriculum?.tracks || []).find(x => x.id === id) || { id, name: id, color: '#2563eb', phases: [] };
+const initials = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+const pageHead = (title, sub, actions = '') => `<div class="flex flex-wrap items-end justify-between gap-3 mb-6"><div class="min-w-0"><h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">${tt(title)}</h1>${sub ? `<p class="text-slate-500 dark:text-slate-400 mt-1">${tt(sub)}</p>` : ''}</div>${actions ? `<div class="flex flex-wrap gap-2">${actions}</div>` : ''}</div>`;
+const trackChip = id => { const x = TR(id); return `<span class="chip" style="--c:${esc(x.color)}"><span class="dot"></span><bdi>${esc(x.name)}</bdi></span>`; };
+const trackBoxes = (name, sel = []) => `<div class="flex flex-wrap gap-2">${curriculum.tracks.map(x => `<label class="chip cursor-pointer select-none !py-1.5" style="--c:${esc(x.color)}"><input type="checkbox" name="${name}" value="${esc(x.id)}" ${sel.includes(x.id) ? 'checked' : ''} class="accent-blue-600 w-4 h-4"><span class="dot"></span><bdi>${esc(x.name)}</bdi></label>`).join('')}</div>`;
+const checked = (root, name) => [...root.querySelectorAll(`input[name="${name}"]:checked`)].map(x => x.value);
+const statCard = (icon, n, label, tone = 'blue', go = '') => `<${go ? `button type="button" data-go="${go}"` : 'div'} class="card p-4 text-start flex items-center gap-4 ${go ? 'hover:border-blue-300 dark:hover:border-blue-700 transition-colors' : ''}"><span class="w-11 h-11 rounded-xl grid place-items-center shrink-0 tone-${tone}"><i class="fa-solid ${icon}"></i></span><span class="min-w-0"><span class="block text-2xl font-extrabold text-slate-900 dark:text-white" dir="ltr">${esc(n)}</span><span class="block text-xs font-semibold text-slate-500">${tt(label)}</span></span></${go ? 'button' : 'div'}>`;
+const phaseLabel = c => `${TR(c.track_id).name} · ${t('Phase {n}', { n: c.phase_n })} (${c.name})`;
+
 async function start() {
   if (!me) me = await api('/api/auth/me');
   $('#gateway').classList.add('hidden'); $('#app').classList.remove('hidden');
-  $('#meName').textContent = me.name; $('#meRole').textContent = t(me.role);
+  $('#meName').textContent = me.name; $('#meRole').textContent = t(me.role); $('#meAvatar').textContent = initials(me.name);
   if (!curriculum) curriculum = await api('/api/lms/curriculum');
   cohorts = await api('/api/lms/cohorts');
   if (me.role === 'admin') { try { pendingCount = (await api('/api/admin/users')).filter(u => u.pending).length; } catch {} }
-  if (route.view === 'home') route = cohorts.length ? { view: 'cohort', id: cohorts[0].id } : { view: me.role === 'admin' ? 'admin-cohorts' : 'empty' };
+  if (route.view === 'home') route = me.role === 'admin' ? { view: 'admin-home' } : cohorts.length ? { view: 'cohort', id: cohorts[0].id } : { view: 'empty' };
   await show();
   if (me.must_change_password) passwordDialog(true); else maybeWelcome();
 }
+const navBtn = (v, icon, label, badge = '') => `<button type="button" data-go="${v}" class="nav-item ${route.view === v ? 'on' : ''}"><i class="fa-solid ${icon} w-4 text-center"></i><span class="flex-1 text-start">${tt(label)}</span>${badge}</button>`;
 function renderNav() {
-  $('#sideLabel').textContent = t(me.role === 'student' ? 'My courses' : me.role === 'instructor' ? 'Cohorts I teach' : 'All cohorts');
-  $('#adminNav').innerHTML = me.role === 'admin' ? `<p class="px-2 pb-1 text-xs font-bold text-slate-500">${tt('Admin')}</p>
-    ${[['admin-cohorts', 'fa-layer-group', 'Cohorts'], ['admin-users', 'fa-users', 'People'], ['admin-leads', 'fa-inbox', 'Website leads']].map(([v, i, l]) => `<button data-go="${v}" class="w-full text-start flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 ${route.view === v ? 'bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300' : ''}"><i class="fa-solid ${i} w-4"></i>${tt(l)}${v === 'admin-users' && pendingCount ? `<span class="ms-auto min-w-[1.5rem] h-6 px-1.5 rounded-full bg-amber-500 text-white text-xs font-bold grid place-items-center" title="${tt('Sign-up requests')}">${pendingCount}</span>` : ''}</button>`).join('')}
-    <hr class="my-2 border-slate-200 dark:border-slate-800">` : '';
-  $('#cohortNav').innerHTML = cohorts.length ? cohorts.map(c => `<button data-cohort="${c.id}" class="w-full text-start px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 ${route.view === 'cohort' && route.id === c.id ? 'bg-blue-50 dark:bg-blue-950' : ''}">
-      <span class="flex items-center gap-2 text-sm font-semibold"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${esc(c.track_color)}"></span><span class="truncate" dir="auto">${esc(c.name)}</span></span>
-      <span class="block text-xs text-slate-500 truncate ps-[18px]">${tt('Phase {n}', { n: c.phase_n })} · ${tt(c.status)}</span></button>`).join('')
-    : `<p class="px-3 py-2 text-sm text-slate-500">${tt('No cohorts yet.')}</p>`;
+  $('#sideLabel').textContent = t(me.role === 'student' ? 'My phases' : me.role === 'instructor' ? 'Phases I teach' : 'All phases');
+  $('#adminNav').innerHTML = me.role === 'admin' ? `<p class="nav-label">${tt('Admin')}</p>
+    ${navBtn('admin-home', 'fa-gauge-high', 'Dashboard')}${navBtn('admin-phases', 'fa-layer-group', 'Phases & sessions')}
+    ${navBtn('admin-users', 'fa-users', 'People & track access', pendingCount ? `<span class="badge" title="${tt('Sign-up requests')}">${pendingCount}</span>` : '')}
+    ${navBtn('admin-security', 'fa-shield-halved', 'Security')}${navBtn('admin-leads', 'fa-inbox', 'Website leads')}
+    <a href="./vote.html" target="_blank" rel="noopener" class="nav-item"><i class="fa-solid fa-check-to-slot w-4 text-center"></i><span class="flex-1 text-start">${tt('Team role vote')}</span><i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 flip"></i></a>
+    <hr class="my-3 border-slate-200 dark:border-slate-800">` : '';
+  const groups = [];
+  cohorts.forEach(c => { let g = groups.find(x => x.id === c.track_id); if (!g) groups.push(g = { id: c.track_id, items: [] }); g.items.push(c); });
+  $('#cohortNav').innerHTML = groups.length ? groups.map(g => `<div class="mb-2"><p class="flex items-center gap-2 px-3 pt-2 pb-1 text-xs font-bold text-slate-600 dark:text-slate-300"><span class="w-2 h-2 rounded-full shrink-0" style="background:${esc(TR(g.id).color)}"></span><bdi class="truncate">${esc(TR(g.id).name)}</bdi></p>
+    ${g.items.map(c => `<button type="button" data-cohort="${c.id}" class="nav-item !items-start ${route.view === 'cohort' && route.id === c.id ? 'on' : ''}"><span class="w-6 h-6 shrink-0 rounded-md grid place-items-center text-[11px] font-extrabold bg-slate-100 dark:bg-slate-800">${c.phase_n}</span><span class="min-w-0 flex-1 text-start"><span class="block truncate" dir="auto">${esc(c.phase_title)}</span><span class="block text-xs font-normal text-slate-500 truncate"><bdi>${esc(c.name)}</bdi> · ${tt(c.status)}</span></span></button>`).join('')}</div>`).join('')
+    : `<p class="px-3 py-2 text-sm text-slate-500">${tt('No phases yet.')}</p>`;
 }
 document.addEventListener('click', e => {
   const go = e.target.closest('[data-go]'), co = e.target.closest('[data-cohort]');
-  if (go) { route = { view: go.dataset.go }; show(); }
+  if (go) { route = { view: go.dataset.go }; closeModal(); show(); }
   if (co) { route = { view: 'cohort', id: +co.dataset.cohort }; tab = null; closeModal(); show(); }
   if ((go || co) && innerWidth < 1024) $('#side').classList.add('hidden');
 });
@@ -563,34 +694,36 @@ async function show() {
   renderNav();
   const v = $('#view');
   v.innerHTML = '<div class="card p-10 text-center text-slate-500"><i class="fa-solid fa-spinner fa-spin text-2xl"></i></div>';
+  const views = { 'admin-home': adminHome, 'admin-users': adminUsers, 'admin-phases': adminCohorts, 'admin-security': adminSecurity, 'admin-leads': adminLeads };
   try {
     if (route.view === 'cohort') await (me.role === 'student' ? studentView(route.id) : teachView(route.id));
-    else if (route.view === 'admin-users') await adminUsers();
-    else if (route.view === 'admin-cohorts') await adminCohorts();
-    else if (route.view === 'admin-leads') await adminLeads();
-    else v.innerHTML = `<div class="card p-10 text-center"><i class="fa-solid fa-hourglass-half text-3xl text-blue-600 mb-3"></i><h2 class="text-xl font-bold mb-1">${tt("You're not in a cohort yet")}</h2><p class="text-slate-500">${tt(me.role === 'student' ? 'Once the academy enrolls you, your phase appears here.' : 'Once the admin assigns you a cohort, it appears here.')}</p><p class="text-sm text-slate-500 mt-4">${tt('Questions? Message the academy on WhatsApp:')} ${WA}</p></div>`;
+    else if (views[route.view] && me.role === 'admin') await views[route.view]();
+    else v.innerHTML = `<div class="card p-10 text-center"><i class="fa-solid fa-hourglass-half text-3xl text-blue-600 mb-3"></i><h2 class="text-xl font-bold mb-1">${tt("You're not in a phase yet")}</h2><p class="text-slate-500">${tt(me.role === 'student' ? 'Once the academy enrolls you, your phase appears here.' : 'Once the admin assigns you a phase, it appears here.')}</p><p class="text-sm text-slate-500 mt-4">${tt('Questions? Message the academy on WhatsApp:')} ${WA}</p></div>`;
   } catch (e) { v.innerHTML = `<div class="card p-8 text-center text-red-600">${esc(e.message)}</div>`; }
   scrollTo({ top: 0 });
 }
 
-// ---------------------------------------------------------------- shared cohort pieces
+// ---------------------------------------------------------------- shared phase pieces
 const pill = (cls, text) => `<span class="text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${cls}">${esc(text)}</span>`;
 const PILL = { green: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300', amber: 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300', red: 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300', grey: 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300', blue: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300' };
 const attBadge = s => s ? pill(PILL[{ present: 'green', late: 'amber', absent: 'red', excused: 'grey' }[s]], t(s)) : '';
+const KINDS = ['homework', 'lab', 'quiz', 'project'];
+const KPLURAL = { homework: 'Homework', lab: 'Labs', quiz: 'Quizzes', project: 'Projects' };
 const kindIcon = k => ({ homework: 'fa-pen-to-square', lab: 'fa-flask', quiz: 'fa-circle-question', project: 'fa-diagram-project' })[k] || 'fa-file';
-const materialRow = (m, del) => `<li class="flex items-center gap-3 py-2"><i class="fa-solid ${m.kind === 'video' ? 'fa-circle-play' : m.kind === 'slides' ? 'fa-file-powerpoint' : 'fa-link'} text-blue-600 w-4"></i><a href="${link(m.url)}" target="_blank" rel="noopener" class="font-medium text-blue-700 dark:text-blue-300 hover:underline min-w-0 truncate" dir="auto">${esc(m.title)}</a>${del ? `<button data-delmat="${m.id}" class="ms-auto text-slate-400 hover:text-red-600 p-2" aria-label="${tt('Delete material')}"><i class="fa-solid fa-trash"></i></button>` : ''}</li>`;
+const materialRow = (m, del) => `<li class="flex items-center gap-3 py-2"><i class="fa-solid ${m.kind === 'video' ? 'fa-circle-play' : m.kind === 'slides' ? 'fa-file-powerpoint' : 'fa-link'} text-blue-600 w-4"></i><a href="${link(m.url)}" target="_blank" rel="noopener" class="font-medium text-blue-700 dark:text-blue-300 hover:underline min-w-0 truncate" dir="auto">${esc(m.title)}</a>${del ? `<button type="button" data-delmat="${m.id}" class="ms-auto text-slate-400 hover:text-red-600 p-2" aria-label="${tt('Delete material')}"><i class="fa-solid fa-trash"></i></button>` : ''}</li>`;
 const sessionTitle = s => `${tt('Session {n}', { n: s.n })}: <bdi>${esc(s.title)}</bdi>`;
 const planBlock = s => `<div dir="ltr" class="text-start space-y-1"><p><b>Topics:</b> ${esc(s.topics)}</p><p><b>Lab:</b> ${esc(s.lab)}</p><p><b>Homework:</b> ${esc(s.homework)}</p></div>`;
+const sessionDot = s => `<span class="w-11 h-11 shrink-0 rounded-full grid place-items-center font-extrabold ${s.held_on ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${s.held_on ? '<i class="fa-solid fa-check"></i>' : s.n}</span>`;
 
 function cohortHeader(c, stats) {
   const meta = [esc(c.name), c.instructor_name && tt('Instructor: {name}', { name: c.instructor_name }), c.schedule && esc(c.schedule), c.start_date && esc(t('Starts {date}', { date: '\u0000' })).replace('\u0000', fmtDate(c.start_date))].filter(Boolean).map(x => `<bdi>${x}</bdi>`).join(' · ');
   return `<div class="card overflow-hidden mb-5">
-    <div class="h-2" style="background:${esc(c.track_color)}"></div>
+    <div class="h-1.5" style="background:${esc(c.track_color)}"></div>
     <div class="p-5 sm:p-6">
       <div class="flex flex-wrap items-start gap-4 justify-between">
         <div class="min-w-0">
-          <p class="text-sm font-semibold" style="color:${esc(c.track_color)}"><bdi>${esc(c.track_name)}</bdi> · ${tt('Phase {n}', { n: c.phase_n })}</p>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight mt-1" dir="auto">${esc(c.phase.title)}</h1>
+          <p class="text-sm font-semibold flex flex-wrap items-center gap-1.5"><span style="color:${esc(c.track_color)}"><bdi>${esc(c.track_name)}</bdi></span><i class="fa-solid fa-chevron-right text-[10px] text-slate-400 flip"></i><span class="text-slate-600 dark:text-slate-300">${tt('Phase {n}', { n: c.phase_n })}</span><i class="fa-solid fa-chevron-right text-[10px] text-slate-400 flip"></i><span class="text-slate-500">${tt('8 sessions')}</span></p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight mt-1 tracking-tight" dir="auto">${esc(c.phase.title)}</h1>
           <p class="text-sm text-slate-500 mt-2">${meta}</p>
         </div>
         ${c.meeting_link ? `<a href="${link(c.meeting_link)}" target="_blank" rel="noopener" class="btn btn-pri"><i class="fa-solid fa-video"></i> ${tt('Join session')}</a>` : ''}
@@ -599,7 +732,7 @@ function cohortHeader(c, stats) {
     </div></div>`;
 }
 function tabs(list) {
-  return `<div class="flex gap-1 overflow-x-auto no-scrollbar mb-5 card p-1.5" role="tablist">${list.map(([k, l, n]) => `<button data-tab="${k}" role="tab" aria-selected="${tab === k}" class="tab ${tab === k ? 'on' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">${tt(l)}${n === '•' ? ` <span class="ms-1 inline-block w-2 h-2 rounded-full bg-red-500 align-middle" aria-label="${tt('New')}"></span>` : n ? ` <span class="ms-1 text-xs opacity-80">${esc(n)}</span>` : ''}</button>`).join('')}</div>`;
+  return `<div class="flex gap-1 overflow-x-auto no-scrollbar mb-5 card p-1.5" role="tablist">${list.map(([k, l, n]) => `<button type="button" data-tab="${k}" role="tab" aria-selected="${tab === k}" class="tab ${tab === k ? 'on' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">${tt(l)}${n === '•' ? ` <span class="ms-1 inline-block w-2 h-2 rounded-full bg-red-500 align-middle" aria-label="${tt('New')}"></span>` : n ? ` <span class="ms-1 text-xs opacity-80">${esc(n)}</span>` : ''}</button>`).join('')}</div>`;
 }
 function bindTabs(render) { $('#view').querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; render(); })); const on = $('#view .tab.on'); if (on) on.parentElement.scrollLeft += on.getBoundingClientRect().left - on.parentElement.getBoundingClientRect().left - 8; }
 function aboutPhase(c) {
@@ -611,9 +744,50 @@ function aboutPhase(c) {
   </div>`;
 }
 function announcementsList(c, canDelete, seen = Infinity) {
-  return c.announcements.length ? c.announcements.map(a => `<div class="card p-4 mb-3 ${a.id > seen ? 'border-blue-400 dark:border-blue-700' : ''}"><div class="flex items-start gap-2"><p class="whitespace-pre-line flex-1 min-w-0" dir="auto">${esc(a.body)}</p>${a.id > seen ? pill(PILL.blue, t('New')) : ''}${canDelete ? `<button data-delann="${a.id}" class="text-slate-400 hover:text-red-600 p-1" aria-label="${tt('Delete announcement')}" title="${tt('Delete announcement')}"><i class="fa-solid fa-trash"></i></button>` : ''}</div><p class="text-xs text-slate-500 mt-2">${esc(a.author_name || t('Academy'))} · ${fmtDate(a.created_at)}</p></div>`).join('') : `<div class="card p-8 text-center text-slate-500">${tt('No announcements yet.')}</div>`;
+  return c.announcements.length ? c.announcements.map(a => `<div class="card p-4 mb-3 ${a.id > seen ? 'border-blue-400 dark:border-blue-700' : ''}"><div class="flex items-start gap-2"><p class="whitespace-pre-line flex-1 min-w-0" dir="auto">${esc(a.body)}</p>${a.id > seen ? pill(PILL.blue, t('New')) : ''}${canDelete ? `<button type="button" data-delann="${a.id}" class="text-slate-400 hover:text-red-600 p-1" aria-label="${tt('Delete announcement')}" title="${tt('Delete announcement')}"><i class="fa-solid fa-trash"></i></button>` : ''}</div><p class="text-xs text-slate-500 mt-2">${esc(a.author_name || t('Academy'))} · ${fmtDate(a.created_at)}</p></div>`).join('') : `<div class="card p-8 text-center text-slate-500">${tt('No announcements yet.')}</div>`;
 }
 const dueText = a => [tt(a.kind), a.session_n && tt('Session {n}', { n: a.session_n }), a.due_date && esc(t('Due {date}', { date: '\u0000' })).replace('\u0000', fmtDate(a.due_date)), tt('{n} points', { n: a.max_score })].filter(Boolean).map(x => `<bdi>${x}</bdi>`).join(' · ');
+const studentState = a => { const s = a.submission; return s?.score != null ? `<span class="font-extrabold text-emerald-600" dir="ltr">${esc(s.score)}/${esc(a.max_score)}</span>` : s ? pill(PILL.blue, t('Submitted')) : a.due_date && a.due_date < today() ? pill(PILL.red, t('Overdue')) : pill(PILL.amber, a.due_date ? dueRel(a.due_date) : t('To do')); };
+// group a list of homework/labs by session, in session order; "whole phase" items last
+function bySession(c, list, row) {
+  const out = c.sessions.map(s => [s, list.filter(a => a.session_n === s.n)]).filter(([, l]) => l.length).map(([s, l]) => `<h3 class="text-sm font-bold text-slate-500 mt-5 mb-2 first:mt-0">${sessionTitle(s)}</h3>${l.map(row).join('')}`);
+  const rest = list.filter(a => !a.session_n);
+  if (rest.length) out.push(`<h3 class="text-sm font-bold text-slate-500 mt-5 mb-2">${tt('Whole phase')}</h3>${rest.map(row).join('')}`);
+  return out.join('');
+}
+
+// add or edit homework / a lab (instructors and admins)
+function assignDialog(c, a, preset, done) {
+  const isNew = !a, v = a || { kind: 'homework', max_score: 100, ...preset };
+  openModal(`<div class="flex items-start justify-between gap-3 mb-1"><h3 class="text-xl font-bold">${tt(isNew ? ({ homework: 'New homework', lab: 'New lab' }[v.kind] || 'New quiz or project') : 'Edit homework or lab')}</h3><button type="button" data-close class="btn btn-sec btn-sm" aria-label="${tt('Close')}"><i class="fa-solid fa-xmark"></i></button></div>
+  <p class="text-sm text-slate-500 mb-4">${tt('Students see it inside the session and under Homework & labs, and submit a link to their work.')}</p>
+  <form id="assignForm" class="grid sm:grid-cols-2 gap-3">
+    <div><label class="block text-xs font-bold mb-1" for="afK">${tt('Type')}</label><select id="afK" name="kind" class="field">${KINDS.map(k => `<option value="${k}" ${v.kind === k ? 'selected' : ''}>${tt(k)}</option>`).join('')}</select></div>
+    <div><label class="block text-xs font-bold mb-1" for="afS">${tt('Session')}</label><select id="afS" name="session_n" class="field"><option value="">${tt('Whole phase')}</option>${c.sessions.map(s => `<option value="${s.n}" ${v.session_n === s.n ? 'selected' : ''}>${tt('Session {n}', { n: s.n })}: ${esc(s.title)}</option>`).join('')}</select></div>
+    <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1" for="afT">${tt('Title')}</label><input id="afT" name="title" class="field" dir="auto" value="${esc(v.title || '')}" placeholder="${tt('Title, e.g. Subnetting drill sheet')}" required></div>
+    <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1" for="afD">${tt('Instructions')}</label><textarea id="afD" name="description" rows="4" class="field" dir="auto">${esc(v.description || '')}</textarea></div>
+    <div><label class="block text-xs font-bold mb-1" for="afDue">${tt('Due date')}</label><input id="afDue" type="date" name="due_date" class="field" value="${esc(v.due_date || '')}"></div>
+    <div><label class="block text-xs font-bold mb-1" for="afP">${tt('Points')}</label><input id="afP" type="number" min="1" name="max_score" class="field" value="${esc(v.max_score)}"></div>
+    <div class="sm:col-span-2 flex flex-wrap justify-between gap-2 pt-2">${isNew ? `<button type="button" id="fromPlan" class="btn btn-sec"><i class="fa-solid fa-wand-magic-sparkles"></i> ${tt('Fill from session plan')}</button>` : '<span></span>'}<span class="flex gap-2"><button type="button" class="btn btn-sec" data-close>${tt('Cancel')}</button><button class="btn btn-pri">${tt(isNew ? 'Add' : 'Save changes')}</button></span></div>
+  </form>`);
+  const f = $('#assignForm');
+  const fill = () => { const n = +f.session_n.value; if (!n) { toast(t('Pick a session first')); f.session_n.focus(); return; } const s = c.sessions[n - 1], lab = f.kind.value === 'lab'; f.title.value = t(lab ? 'Session {n} lab' : 'Session {n} homework', { n }); f.description.value = lab ? s.lab : s.homework; };
+  $('#fromPlan')?.addEventListener('click', fill);
+  if (isNew && preset?.session_n && (v.kind === 'homework' || v.kind === 'lab')) fill();
+  f.addEventListener('submit', e => { e.preventDefault(); const d = formData(f); d.session_n = d.session_n ? +d.session_n : null; busy(e.submitter, async () => { await api(isNew ? `/api/lms/cohorts/${c.id}/assignments` : '/api/lms/assignments/' + a.id, { method: isNew ? 'POST' : 'PATCH', body: d }); closeModal(); await done(t(isNew ? 'Added — students can see it now' : 'Assignment updated')); }); });
+}
+function materialDialog(c, n, done) {
+  openModal(`<div class="flex items-start justify-between gap-3 mb-4"><h3 class="text-xl font-bold">${tt('Add material')}</h3><button type="button" data-close class="btn btn-sec btn-sm" aria-label="${tt('Close')}"><i class="fa-solid fa-xmark"></i></button></div>
+  <form id="matForm" class="space-y-3">
+    <div><label class="block text-xs font-bold mb-1" for="mfT">${tt('Title')}</label><input id="mfT" name="title" class="field" dir="auto" placeholder="${tt('Title, e.g. Session 1 slides')}" required></div>
+    <div><label class="block text-xs font-bold mb-1" for="mfU">${tt('Link')}</label><input id="mfU" name="url" type="url" class="field" dir="ltr" placeholder="https://drive.google.com/…" required></div>
+    <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold mb-1" for="mfK">${tt('Type')}</label><select id="mfK" name="kind" class="field"><option value="slides">${tt('Slides')}</option><option value="link">${tt('Link / document')}</option><option value="video">${tt('Video')}</option></select></div>
+    <div><label class="block text-xs font-bold mb-1" for="mfS">${tt('Session')}</label><select id="mfS" name="session_n" class="field"><option value="">${tt('General (whole phase)')}</option>${c.sessions.map(s => `<option value="${s.n}" ${n === s.n ? 'selected' : ''}>${tt('Session {n}', { n: s.n })}</option>`).join('')}</select></div></div>
+    <p class="text-xs text-slate-500"><i class="fa-brands fa-google-drive"></i> ${tt('Tip: on Google Drive, set sharing to “Anyone with the link” so students can open it.')}</p>
+    <div class="flex justify-end gap-2 pt-2"><button type="button" class="btn btn-sec" data-close>${tt('Cancel')}</button><button class="btn btn-pri">${tt('Add material')}</button></div>
+  </form>`);
+  $('#matForm').addEventListener('submit', e => { e.preventDefault(); const d = formData(e.target); d.session_n = d.session_n ? +d.session_n : null; busy(e.submitter, async () => { await api(`/api/lms/cohorts/${c.id}/materials`, { method: 'POST', body: d }); closeModal(); await done(t('Material added')); }); });
+}
 
 // ---------------------------------------------------------------- student
 async function studentView(id) {
@@ -633,58 +807,59 @@ async function studentView(id) {
         <div class="card p-5"><h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-calendar-day text-blue-600"></i>${tt('Next session')}</h3>
           ${next ? `<p class="font-bold text-slate-900 dark:text-white">${sessionTitle(next)}</p>${c.schedule ? `<p class="text-sm text-slate-500 mt-1" dir="auto">${esc(c.schedule)}</p>` : ''}
             <p class="text-sm mt-3"><b>${tt('Prepare:')}</b> <span dir="ltr">${esc(next.topics)}</span></p>
-            <div class="flex flex-wrap gap-2 mt-4">${c.meeting_link ? `<a href="${link(c.meeting_link)}" target="_blank" rel="noopener" class="btn btn-pri btn-sm"><i class="fa-solid fa-video"></i> ${tt('Join session')}</a>` : ''}<button data-opensession="${next.n}" class="btn btn-sec btn-sm">${tt('View session')}</button></div>`
+            <div class="flex flex-wrap gap-2 mt-4">${c.meeting_link ? `<a href="${link(c.meeting_link)}" target="_blank" rel="noopener" class="btn btn-pri btn-sm"><i class="fa-solid fa-video"></i> ${tt('Join session')}</a>` : ''}<button type="button" data-opensession="${next.n}" class="btn btn-sec btn-sm">${tt('View session')}</button></div>`
           : `<p class="text-slate-600 dark:text-slate-300">${tt('All 8 sessions are done — focus on your final project.')}</p>`}</div>
         <div class="card p-5"><h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-list-check text-blue-600"></i>${tt('Work to do')}</h3>
-          ${todo.length ? `<ul class="space-y-2 mb-4">${todo.slice(0, 4).map(a => `<li class="flex items-center gap-2 text-sm"><i class="fa-solid ${kindIcon(a.kind)} text-slate-400 w-4"></i><span class="flex-1 min-w-0 truncate font-medium" dir="auto">${esc(a.title)}</span>${a.due_date ? pill(daysUntil(a.due_date) < 0 ? PILL.red : daysUntil(a.due_date) <= 2 ? PILL.amber : PILL.grey, dueRel(a.due_date)) : ''}</li>`).join('')}</ul><button data-tabgo="assignments" class="btn btn-pri btn-sm">${tt('Go to assignments')}</button>`
+          ${todo.length ? `<ul class="space-y-2 mb-4">${todo.slice(0, 4).map(a => `<li class="flex items-center gap-2 text-sm"><i class="fa-solid ${kindIcon(a.kind)} text-slate-400 w-4"></i><span class="flex-1 min-w-0 truncate font-medium" dir="auto">${esc(a.title)}</span>${a.due_date ? pill(daysUntil(a.due_date) < 0 ? PILL.red : daysUntil(a.due_date) <= 2 ? PILL.amber : PILL.grey, dueRel(a.due_date)) : ''}</li>`).join('')}</ul><button type="button" data-tabgo="assignments" class="btn btn-pri btn-sm">${tt('Go to homework & labs')}</button>`
           : `<p class="text-slate-600 dark:text-slate-300"><i class="fa-solid fa-circle-check text-emerald-600"></i> ${tt("Nothing due — you're all caught up.")}</p>`}</div>
         <div class="card p-5"><h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-bullhorn flip text-blue-600"></i>${tt('Latest announcement')}${latest && latest.id > seen ? pill(PILL.blue, t('New')) : ''}</h3>
-          ${latest ? `<p class="whitespace-pre-line text-sm line-clamp-4" dir="auto">${esc(latest.body)}</p><p class="text-xs text-slate-500 mt-2">${esc(latest.author_name || t('Academy'))} · ${fmtDate(latest.created_at)}</p><button data-tabgo="news" class="btn btn-sec btn-sm mt-3">${tt('See all')}</button>` : `<p class="text-slate-500 text-sm">${tt('No announcements yet.')}</p>`}</div>
+          ${latest ? `<p class="whitespace-pre-line text-sm line-clamp-4" dir="auto">${esc(latest.body)}</p><p class="text-xs text-slate-500 mt-2">${esc(latest.author_name || t('Academy'))} · ${fmtDate(latest.created_at)}</p><button type="button" data-tabgo="news" class="btn btn-sec btn-sm mt-3">${tt('See all')}</button>` : `<p class="text-slate-500 text-sm">${tt('No announcements yet.')}</p>`}</div>
         <div class="card p-5"><h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-comment-dots text-blue-600"></i>${tt('Recent feedback')}</h3>
           ${graded.length ? `<ul class="space-y-3">${graded.map(a => `<li class="text-sm"><div class="flex items-center gap-2"><span class="flex-1 min-w-0 truncate font-medium" dir="auto">${esc(a.title)}</span><b class="text-emerald-600" dir="ltr">${esc(a.submission.score)}/${esc(a.max_score)}</b></div>${a.submission.feedback ? `<p class="text-slate-500 mt-0.5" dir="auto">${esc(a.submission.feedback)}</p>` : ''}</li>`).join('')}</ul>` : `<p class="text-slate-500 text-sm">${tt('No grades yet.')}</p>`}</div>
       </div>`;
     } else if (tab === 'sessions') {
       body = c.sessions.map(s => {
-        const mats = c.materials.filter(m => m.session_n === s.n);
-        const done = !!s.held_on;
+        const mats = c.materials.filter(m => m.session_n === s.n), work = c.assignments.filter(a => a.session_n === s.n);
         return `<details data-n="${s.n}" class="card mb-3 group scroll-mt-24" ${s.n === nextN ? 'open' : ''}>
-          <summary class="cursor-pointer list-none p-4 flex items-center gap-4">
-            <span class="w-11 h-11 shrink-0 rounded-full grid place-items-center font-extrabold ${done ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${done ? '<i class="fa-solid fa-check"></i>' : s.n}</span>
-            <span class="min-w-0 flex-1"><span class="block font-bold text-slate-900 dark:text-white">${sessionTitle(s)}</span><span class="block text-xs text-slate-500">${done ? esc(t('Held {date}', { date: '\u0000' })).replace('\u0000', fmtDate(s.held_on)) : tt('Upcoming')}</span></span>
+          <summary class="cursor-pointer list-none p-4 flex items-center gap-4">${sessionDot(s)}
+            <span class="min-w-0 flex-1"><span class="block font-bold text-slate-900 dark:text-white">${sessionTitle(s)}</span><span class="block text-xs text-slate-500">${s.held_on ? esc(t('Held {date}', { date: '\u0000' })).replace('\u0000', fmtDate(s.held_on)) : tt('Upcoming')}${work.length ? ' · ' + tt('{n} homework/labs', { n: work.length }) : ''}</span></span>
             ${attBadge(s.attendance)}<i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
           </summary>
           <div class="px-4 pb-4 sm:ps-[76px] space-y-3 text-sm">
             ${planBlock(s)}
             ${s.notes ? `<div class="rounded-xl bg-blue-50 dark:bg-blue-950/40 p-3"><b>${tt('Instructor notes:')}</b> <span class="whitespace-pre-line" dir="auto">${esc(s.notes)}</span></div>` : ''}
+            ${work.length ? `<div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3"><h4 class="font-bold mb-1">${tt('Homework & labs')}</h4><ul class="divide-y divide-slate-100 dark:divide-slate-800">${work.map(a => `<li class="flex flex-wrap items-center gap-2 py-2"><i class="fa-solid ${kindIcon(a.kind)} text-blue-600 w-4"></i><span class="flex-1 min-w-0 font-medium truncate" dir="auto">${esc(a.title)}</span>${studentState(a)}<button type="button" data-gotoassign="${a.id}" class="btn btn-sec btn-sm">${tt(a.submission ? 'View' : 'Open & submit')}</button></li>`).join('')}</ul></div>` : ''}
             ${s.recording_url ? `<a class="btn btn-sec btn-sm" href="${link(s.recording_url)}" target="_blank" rel="noopener"><i class="fa-solid fa-circle-play"></i> ${tt('Watch recording')}</a>` : ''}
-            ${mats.length ? `<ul class="divide-y divide-slate-100 dark:divide-slate-800">${mats.map(m => materialRow(m)).join('')}</ul>` : ''}
+            ${mats.length ? `<div><h4 class="font-bold">${tt('Materials')}</h4><ul class="divide-y divide-slate-100 dark:divide-slate-800">${mats.map(m => materialRow(m)).join('')}</ul></div>` : ''}
           </div></details>`;
       }).join('');
       const gen = c.materials.filter(m => !m.session_n);
       if (gen.length) body += `<div class="card p-4"><h3 class="font-bold mb-1">${tt('General materials')}</h3><ul class="divide-y divide-slate-100 dark:divide-slate-800">${gen.map(m => materialRow(m)).join('')}</ul></div>`;
     } else if (tab === 'assignments') {
-      body = c.assignments.length ? c.assignments.map(a => {
-        const s = a.submission, late = !s && a.due_date && a.due_date < today();
-        const state = s?.score != null ? `<span class="font-extrabold text-emerald-600" dir="ltr">${esc(s.score)}/${esc(a.max_score)}</span>` : s ? pill(PILL.blue, t('Submitted')) : late ? pill(PILL.red, t('Overdue')) : pill(PILL.amber, a.due_date ? dueRel(a.due_date) : t('To do'));
-        return `<div class="card p-5 mb-3">
-          <div class="flex items-start gap-3"><i class="fa-solid ${kindIcon(a.kind)} text-blue-600 mt-1"></i><div class="flex-1 min-w-0"><h3 class="font-bold text-slate-900 dark:text-white" dir="auto">${esc(a.title)}</h3><p class="text-xs text-slate-500">${dueText(a)}</p></div>${state}</div>
+      const card = a => {
+        const s = a.submission;
+        return `<div id="as-${a.id}" class="card p-5 mb-3 scroll-mt-24">
+          <div class="flex items-start gap-3"><span class="w-9 h-9 rounded-lg grid place-items-center tone-blue shrink-0"><i class="fa-solid ${kindIcon(a.kind)}"></i></span><div class="flex-1 min-w-0"><h3 class="font-bold text-slate-900 dark:text-white" dir="auto">${esc(a.title)}</h3><p class="text-xs text-slate-500">${dueText(a)}</p></div>${studentState(a)}</div>
           ${a.description ? `<p class="mt-3 text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line" dir="auto">${esc(a.description)}</p>` : ''}
           ${s?.feedback ? `<div class="mt-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 p-3 text-sm"><b>${tt('Feedback:')}</b> <span dir="auto">${esc(s.feedback)}</span></div>` : ''}
           ${s?.score == null ? `<form data-submit="${a.id}" class="mt-4 grid sm:grid-cols-[1fr_1fr_auto] gap-2">
             <input name="link" type="url" class="field" dir="ltr" placeholder="${tt('Link to your work (GitHub, Drive…)')}" value="${esc(s?.link || '')}" aria-label="${tt('Link to your work')}">
             <input name="note" class="field" dir="auto" placeholder="${tt('Note for your instructor (optional)')}" value="${esc(s?.note || '')}" aria-label="${tt('Note')}">
-            <button class="btn btn-pri">${tt(s ? 'Update' : 'Submit')}</button></form><p class="text-xs text-slate-500 mt-2"><i class="fa-brands fa-google-drive"></i> ${tt('Tip: on Google Drive, set sharing to \u201cAnyone with the link\u201d so your instructor can open it.')}</p>${s ? `<p class="text-xs text-slate-500 mt-2">${esc(t("Submitted {date}. You can update it until it's graded.", { date: '\u0000' })).replace('\u0000', fmtDate(s.submitted_at))}</p>` : ''}` : ''}
+            <button class="btn btn-pri">${tt(s ? 'Update' : 'Submit')}</button></form><p class="text-xs text-slate-500 mt-2"><i class="fa-brands fa-google-drive"></i> ${tt('Tip: on Google Drive, set sharing to “Anyone with the link” so your instructor can open it.')}</p>${s ? `<p class="text-xs text-slate-500 mt-2">${esc(t("Submitted {date}. You can update it until it's graded.", { date: '\u0000' })).replace('\u0000', fmtDate(s.submitted_at))}</p>` : ''}` : ''}
         </div>`;
-      }).join('') : `<div class="card p-8 text-center text-slate-500">${tt('No assignments yet.')}</div>`;
+      };
+      body = c.assignments.length ? bySession(c, c.assignments, card) : `<div class="card p-8 text-center text-slate-500">${tt('No homework or labs yet.')}</div>`;
     } else if (tab === 'news') { body = announcementsList(c, false, seen); if (c.announcements.length) lsSet(seenKey, String(Math.max(...c.announcements.map(a => a.id)))); }
     else body = aboutPhase(c);
     const unreadNow = tab === 'news' ? 0 : unread;
     $('#view').innerHTML = cohortHeader(c, [[`${p.sessions_held}/8`, 'Sessions held'], [p.attendance_rate == null ? '—' : p.attendance_rate + '%', 'Attendance'], [p.average_score == null ? '—' : p.average_score + '%', 'Average grade'], [`${p.submitted}/${p.assignments}`, 'Work submitted']])
-      + tabs([['home', 'Overview'], ['sessions', 'Sessions'], ['assignments', 'Assignments', pending || ''], ['news', 'Announcements', unreadNow ? '•' : ''], ['about', 'About this phase']]) + body;
+      + tabs([['home', 'Overview'], ['sessions', 'Sessions'], ['assignments', 'Homework & labs', pending || ''], ['news', 'Announcements', unreadNow ? '•' : ''], ['about', 'About this phase']]) + body;
     bindTabs(render);
-    $('#view').querySelectorAll('[data-tabgo]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tabgo; render(); scrollTo({ top: 0 }); }));
-    $('#view').querySelectorAll('[data-opensession]').forEach(b => b.addEventListener('click', () => { tab = 'sessions'; openN = +b.dataset.opensession; render(); $(`#view details[data-n="${b.dataset.opensession}"]`)?.scrollIntoView({ block: 'start' }); }));
-    $('#view').querySelectorAll('[data-submit]').forEach(f => f.addEventListener('submit', e => {
+    const V = $('#view');
+    V.querySelectorAll('[data-tabgo]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tabgo; render(); scrollTo({ top: 0 }); }));
+    V.querySelectorAll('[data-opensession]').forEach(b => b.addEventListener('click', () => { tab = 'sessions'; openN = +b.dataset.opensession; render(); $(`#view details[data-n="${b.dataset.opensession}"]`)?.scrollIntoView({ block: 'start' }); }));
+    V.querySelectorAll('[data-gotoassign]').forEach(b => b.addEventListener('click', () => { tab = 'assignments'; render(); const el = $('#as-' + b.dataset.gotoassign); if (el) { el.scrollIntoView({ block: 'start' }); el.querySelector('input')?.focus({ preventScroll: true }); } }));
+    V.querySelectorAll('[data-submit]').forEach(f => f.addEventListener('submit', e => {
       e.preventDefault();
       busy(e.submitter, async () => { await api(`/api/lms/assignments/${f.dataset.submit}/submit`, { method: 'POST', body: formData(f) }); toast(t('Submitted — nice work')); await studentView(id); });
     }));
@@ -699,82 +874,78 @@ async function teachView(id) {
   const att = {}; c.attendance.forEach(a => { (att[a.session_n] ||= {})[a.user_id] = a.status; });
   const ungraded = c.assignments.reduce((n, a) => n + a.ungraded_count, 0);
   const isAdmin = me.role === 'admin';
-  const reload = async msg => { if (msg) toast(msg); const open = [...$('#view').querySelectorAll('details[open] [data-session]')].map(f => f.dataset.session); await teachView(id); open.forEach(n => { const f = $(`#view [data-session="${n}"]`); if (f) f.closest('details').open = true; }); };
-  const sessOpts = c.sessions.map(s => `<option value="${s.n}">${tt('Session {n}', { n: s.n })}: ${esc(s.title)}</option>`).join('');
+  const reload = async msg => { if (msg) toast(msg); const open = [...$('#view').querySelectorAll('details[open][data-n]')].map(d => d.dataset.n); await teachView(id); open.forEach(n => { const d = $(`#view details[data-n="${n}"]`); if (d) d.open = true; }); };
   const nextN = (c.sessions.find(s => !s.held_on) || {}).n;
-  let gb = null;
+  let gb = null, kf = 'all';
   const gbCell = (a, st) => { const x = st.scores[a.id]; if (x?.score != null) return `<b class="${100 * x.score / a.max_score >= 50 ? 'text-emerald-600' : 'text-red-600'}" dir="ltr">${esc(x.score)}</b>`; if (x) return pill(PILL.amber, t('To grade')); return a.due_date && a.due_date < today() ? pill(PILL.red, t('Missing')) : '<span class="text-slate-400">—</span>'; };
   const exportCsv = () => {
     const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const head = [t('Student'), t('Email'), t('Phone'), ...gb.assignments.map(a => `${a.title} (/${a.max_score})`), t('Average') + ' %', t('Attendance') + ' %', ...c.sessions.map(s => t('Session {n}', { n: s.n }))];
     const rows = gb.students.map(st => [st.name, st.email, st.phone, ...gb.assignments.map(a => { const x = st.scores[a.id]; return x?.score != null ? x.score : x ? t('Submitted, not graded') : ''; }), st.average ?? '', st.attendance_rate ?? '', ...c.sessions.map(s => st.attendance[s.n] ? t(st.attendance[s.n]) : '')]);
     const csv = '﻿' + [head, ...rows].map(r => r.map(q).join(',')).join('\r\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = `${c.name.replace(/[\\/:*?"<>|]+/g, '-')} - gradebook.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = `${c.track_name} - ${t('Phase {n}', { n: c.phase_n })} - ${c.name}`.replace(/[\\/:*?"<>|]+/g, '-') + ' - gradebook.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
+  const assignRow = a => `<li class="flex flex-wrap items-center gap-2 py-2.5"><span class="w-8 h-8 rounded-lg grid place-items-center tone-blue shrink-0"><i class="fa-solid ${kindIcon(a.kind)} text-sm"></i></span>
+    <span class="flex-1 min-w-[160px]"><span class="block font-semibold text-sm" dir="auto">${esc(a.title)}</span><span class="block text-xs text-slate-500">${dueText(a)} · ${tt('{a}/{b} submitted', { a: a.submitted_count, b: c.students.length })}${a.ungraded_count ? ` · <b class="text-amber-600">${tt('{n} to grade', { n: a.ungraded_count })}</b>` : ''}</span></span>
+    <button type="button" data-grade="${a.id}" class="btn btn-pri btn-sm"><i class="fa-solid fa-check-to-slot"></i> ${tt('Grade')}</button>
+    <button type="button" data-editassign="${a.id}" class="btn btn-sec btn-sm" aria-label="${tt('Edit')}" title="${tt('Edit')}"><i class="fa-solid fa-pen"></i></button>
+    <button type="button" data-delassign="${a.id}" class="btn btn-sec btn-sm" aria-label="${tt('Delete')}" title="${tt('Delete')}"><i class="fa-solid fa-trash"></i></button></li>`;
   const render = () => {
     let body = '';
     if (tab === 'sessions') {
-      body = c.sessions.map(s => {
+      body = `<p class="text-sm text-slate-500 mb-3">${tt('Open a session to record the class, take attendance, and set its homework, labs and materials.')}</p>` + c.sessions.map(s => {
         const came = Object.values(att[s.n] || {}).filter(x => x === 'present' || x === 'late').length;
-        return `<details class="card mb-3 group" ${s.n === nextN ? 'open' : ''}>
-        <summary class="cursor-pointer list-none p-4 flex items-center gap-4">
-          <span class="w-11 h-11 shrink-0 rounded-full grid place-items-center font-extrabold ${s.held_on ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${s.held_on ? '<i class="fa-solid fa-check"></i>' : s.n}</span>
-          <span class="min-w-0 flex-1"><span class="block font-bold text-slate-900 dark:text-white">${sessionTitle(s)}</span><span class="block text-xs text-slate-500">${s.held_on ? esc(t('Held {date}', { date: '\u0000' })).replace('\u0000', fmtDate(s.held_on)) + ' · ' + tt('{a}/{b} attended', { a: came, b: c.students.length }) : tt('Not held yet')}</span></span>
+        const work = c.assignments.filter(a => a.session_n === s.n), mats = c.materials.filter(m => m.session_n === s.n);
+        return `<details data-n="${s.n}" class="card mb-3 group" ${s.n === nextN ? 'open' : ''}>
+        <summary class="cursor-pointer list-none p-4 flex items-center gap-4">${sessionDot(s)}
+          <span class="min-w-0 flex-1"><span class="block font-bold text-slate-900 dark:text-white">${sessionTitle(s)}</span><span class="block text-xs text-slate-500">${s.held_on ? esc(t('Held {date}', { date: '\u0000' })).replace('\u0000', fmtDate(s.held_on)) + ' · ' + tt('{a}/{b} attended', { a: came, b: c.students.length }) : tt('Not held yet')} · ${tt('{n} homework/labs', { n: work.length })} · ${tt('{n} materials', { n: mats.length })}</span></span>
           <i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
         </summary>
-        <form data-session="${s.n}" class="px-4 pb-5 sm:ps-[76px] space-y-4">
-          <div class="text-sm text-slate-600 dark:text-slate-300">${planBlock(s)}</div>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-bold mb-1" for="h${s.n}">${tt('Date held')}</label><input id="h${s.n}" type="date" name="held_on" class="field" value="${esc(s.held_on || '')}"></div>
-            <div><label class="block text-xs font-bold mb-1" for="r${s.n}">${tt('Recording link')}</label><input id="r${s.n}" type="url" name="recording_url" class="field" dir="ltr" placeholder="https://" value="${esc(s.recording_url || '')}"></div>
+        <div class="px-4 pb-5 sm:ps-[76px] space-y-4">
+          <div class="text-sm text-slate-600 dark:text-slate-300 rounded-xl bg-slate-50 dark:bg-slate-950 p-3">${planBlock(s)}</div>
+          <div class="grid lg:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3"><div class="flex flex-wrap items-center gap-2 mb-1"><h4 class="font-bold text-sm flex-1"><i class="fa-solid fa-pen-to-square text-blue-600"></i> ${tt('Homework & labs')}</h4><button type="button" data-newassign="homework" data-n="${s.n}" class="btn btn-sec btn-sm"><i class="fa-solid fa-plus"></i> ${tt('Homework')}</button><button type="button" data-newassign="lab" data-n="${s.n}" class="btn btn-sec btn-sm"><i class="fa-solid fa-plus"></i> ${tt('Lab')}</button></div>
+              ${work.length ? `<ul class="divide-y divide-slate-100 dark:divide-slate-800">${work.map(assignRow).join('')}</ul>` : `<p class="text-sm text-slate-500 py-2">${tt('Nothing set for this session yet. The buttons fill it from the session plan.')}</p>`}</div>
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3"><div class="flex flex-wrap items-center gap-2 mb-1"><h4 class="font-bold text-sm flex-1"><i class="fa-solid fa-folder-open text-blue-600"></i> ${tt('Materials')}</h4><button type="button" data-newmat="${s.n}" class="btn btn-sec btn-sm"><i class="fa-solid fa-plus"></i> ${tt('Material')}</button></div>
+              ${mats.length ? `<ul class="divide-y divide-slate-100 dark:divide-slate-800">${mats.map(m => materialRow(m, true)).join('')}</ul>` : `<p class="text-sm text-slate-500 py-2">${tt('No slides or links for this session yet.')}</p>`}</div>
           </div>
-          <div><label class="block text-xs font-bold mb-1" for="n${s.n}">${tt('Session notes (shared with students)')}</label><textarea id="n${s.n}" name="notes" rows="2" class="field" dir="auto">${esc(s.notes || '')}</textarea></div>
-          ${c.students.length ? `<div><div class="flex items-center justify-between mb-2"><span class="text-xs font-bold">${tt('Attendance')}</span><button type="button" data-allpresent class="text-xs font-semibold text-blue-600 p-1">${tt('Mark all present')}</button></div>
-            <div class="divide-y divide-slate-100 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800">${c.students.map(st => `<div class="flex items-center gap-3 p-2.5"><span class="flex-1 min-w-0 truncate text-sm font-medium" dir="auto">${esc(st.name)}</span>
-              <select name="att-${st.id}" class="field !w-auto !py-1.5 text-sm" aria-label="${tt('Attendance for {name}', { name: st.name })}"><option value="">—</option>${['present', 'late', 'absent', 'excused'].map(o => `<option value="${o}" ${att[s.n]?.[st.id] === o ? 'selected' : ''}>${tt(o)}</option>`).join('')}</select></div>`).join('')}</div></div>` : `<p class="text-sm text-slate-500">${tt('No students enrolled yet.')}</p>`}
-          <button class="btn btn-pri">${tt('Save session')}</button>
-        </form></details>`; }).join('');
+          <form data-session="${s.n}" class="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-4">
+            <h4 class="font-bold text-sm"><i class="fa-solid fa-clipboard-user text-blue-600"></i> ${tt('Class record & attendance')}</h4>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div><label class="block text-xs font-bold mb-1" for="h${s.n}">${tt('Date held')}</label><input id="h${s.n}" type="date" name="held_on" class="field" value="${esc(s.held_on || '')}"></div>
+              <div><label class="block text-xs font-bold mb-1" for="r${s.n}">${tt('Recording link')}</label><input id="r${s.n}" type="url" name="recording_url" class="field" dir="ltr" placeholder="https://" value="${esc(s.recording_url || '')}"></div>
+            </div>
+            <div><label class="block text-xs font-bold mb-1" for="n${s.n}">${tt('Session notes (shared with students)')}</label><textarea id="n${s.n}" name="notes" rows="2" class="field" dir="auto">${esc(s.notes || '')}</textarea></div>
+            ${c.students.length ? `<div><div class="flex items-center justify-between mb-2"><span class="text-xs font-bold">${tt('Attendance')}</span><button type="button" data-allpresent class="text-xs font-semibold text-blue-600 p-1">${tt('Mark all present')}</button></div>
+              <div class="divide-y divide-slate-100 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800">${c.students.map(st => `<div class="flex items-center gap-3 p-2.5"><span class="flex-1 min-w-0 truncate text-sm font-medium" dir="auto">${esc(st.name)}</span>
+                <select name="att-${st.id}" class="field !w-auto !py-1.5 text-sm" aria-label="${tt('Attendance for {name}', { name: st.name })}"><option value="">—</option>${['present', 'late', 'absent', 'excused'].map(o => `<option value="${o}" ${att[s.n]?.[st.id] === o ? 'selected' : ''}>${tt(o)}</option>`).join('')}</select></div>`).join('')}</div></div>` : `<p class="text-sm text-slate-500">${tt('No students enrolled yet.')}</p>`}
+            <button class="btn btn-pri">${tt('Save session')}</button>
+          </form>
+        </div></details>`; }).join('');
     } else if (tab === 'assignments') {
-      body = `<form id="newAssign" class="card p-5 mb-4 grid sm:grid-cols-2 gap-3">
-        <h3 class="sm:col-span-2 font-bold">${tt('New assignment')}</h3>
-        <input name="title" class="field sm:col-span-2" dir="auto" placeholder="${tt('Title, e.g. Subnetting drill sheet')}" required aria-label="${tt('Title')}">
-        <textarea name="description" rows="2" class="field sm:col-span-2" dir="auto" placeholder="${tt('Instructions')}" aria-label="${tt('Instructions')}"></textarea>
-        <select name="kind" class="field" aria-label="${tt('Type')}">${['homework', 'lab', 'quiz', 'project'].map(k => `<option value="${k}">${tt(k)}</option>`).join('')}</select>
-        <select name="session_n" class="field" aria-label="${tt('Session')}"><option value="">${tt('Any session')}</option>${sessOpts}</select>
-        <div><label class="block text-xs font-bold mb-1" for="ad">${tt('Due date')}</label><input id="ad" type="date" name="due_date" class="field"></div>
-        <div><label class="block text-xs font-bold mb-1" for="ap">${tt('Points')}</label><input id="ap" type="number" name="max_score" class="field" value="100" min="1"></div>
-        <div class="sm:col-span-2 flex flex-wrap gap-2"><button class="btn btn-pri"><i class="fa-solid fa-plus"></i> ${tt('Add assignment')}</button><button type="button" id="fromPlan" class="btn btn-sec">${tt('Fill from session plan')}</button></div>
-      </form>` + (c.assignments.length ? c.assignments.map(a => `<div class="card p-4 mb-3 flex flex-wrap items-center gap-3">
-        <i class="fa-solid ${kindIcon(a.kind)} text-blue-600"></i>
-        <div class="flex-1 min-w-0"><h3 class="font-bold" dir="auto">${esc(a.title)}</h3><p class="text-xs text-slate-500">${dueText(a)} · ${tt('{a}/{b} submitted', { a: a.submitted_count, b: c.students.length })}${a.ungraded_count ? ` · <b class="text-amber-600">${tt('{n} to grade', { n: a.ungraded_count })}</b>` : ''}</p></div>
-        <button data-grade="${a.id}" class="btn btn-pri btn-sm"><i class="fa-solid fa-check-to-slot"></i> ${tt('Grade')}</button>
-        <button data-editassign="${a.id}" class="btn btn-sec btn-sm" aria-label="${tt('Edit assignment')}" title="${tt('Edit assignment')}"><i class="fa-solid fa-pen"></i></button>
-        <button data-delassign="${a.id}" class="btn btn-sec btn-sm" aria-label="${tt('Delete assignment')}" title="${tt('Delete assignment')}"><i class="fa-solid fa-trash"></i></button></div>`).join('') : `<div class="card p-8 text-center text-slate-500">${tt('No assignments yet.')}</div>`);
+      const list = c.assignments.filter(a => kf === 'all' || a.kind === kf);
+      body = `<div class="flex flex-wrap items-center gap-2 mb-4"><div class="flex gap-1 overflow-x-auto no-scrollbar card p-1">${['all', ...KINDS].map(k => `<button type="button" data-kf="${k}" class="tab !min-h-[34px] !py-1 ${kf === k ? 'on' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">${tt(k === 'all' ? 'All' : KPLURAL[k])} <span class="text-xs opacity-70">${k === 'all' ? c.assignments.length : c.assignments.filter(a => a.kind === k).length}</span></button>`).join('')}</div><span class="flex-1"></span>
+        <button type="button" data-newassign="homework" class="btn btn-pri btn-sm"><i class="fa-solid fa-plus"></i> ${tt('Homework')}</button><button type="button" data-newassign="lab" class="btn btn-pri btn-sm"><i class="fa-solid fa-plus"></i> ${tt('Lab')}</button><button type="button" data-newassign="quiz" class="btn btn-sec btn-sm"><i class="fa-solid fa-plus"></i> ${tt('Quiz or project')}</button></div>`
+        + (list.length ? `<div class="card px-4 py-3">${bySession(c, list, a => `<ul>${assignRow(a)}</ul>`)}</div>` : `<div class="card p-8 text-center text-slate-500">${tt('No homework or labs yet. Add one here or from inside a session.')}</div>`);
     } else if (tab === 'materials') {
-      body = `<form id="newMat" class="card p-5 mb-4 grid sm:grid-cols-2 gap-3">
-        <h3 class="sm:col-span-2 font-bold">${tt('Add material')}</h3>
-        <input name="title" class="field" dir="auto" placeholder="${tt('Title, e.g. Session 1 slides')}" required aria-label="${tt('Title')}">
-        <input name="url" type="url" class="field" dir="ltr" placeholder="https://drive.google.com/…" required aria-label="${tt('Link')}">
-        <select name="kind" class="field" aria-label="${tt('Type')}"><option value="slides">${tt('Slides')}</option><option value="link">${tt('Link / document')}</option><option value="video">${tt('Video')}</option></select>
-        <select name="session_n" class="field" aria-label="${tt('Session')}"><option value="">${tt('General (whole phase)')}</option>${c.sessions.map(s => `<option value="${s.n}">${tt('Session {n}', { n: s.n })}</option>`).join('')}</select>
-        <div class="sm:col-span-2 flex flex-wrap items-center gap-3"><button class="btn btn-pri"><i class="fa-solid fa-plus"></i> ${tt('Add material')}</button><span class="text-xs text-slate-500"><i class="fa-brands fa-google-drive"></i> ${tt('Tip: on Google Drive, set sharing to \u201cAnyone with the link\u201d so students can open it.')}</span></div></form>
+      body = `<div class="flex justify-end mb-3"><button type="button" data-newmat="" class="btn btn-pri btn-sm"><i class="fa-solid fa-plus"></i> ${tt('Add material')}</button></div>
         <div class="card p-4">${c.materials.length ? `<ul class="divide-y divide-slate-100 dark:divide-slate-800">${c.materials.map(m => `<li class="text-xs font-bold text-slate-500 pt-2">${m.session_n ? tt('Session {n}', { n: m.session_n }) : tt('General')}</li>` + materialRow(m, true)).join('')}</ul>` : `<p class="text-center text-slate-500 py-4">${tt('No materials yet. Upload files to Google Drive and paste the share links here.')}</p>`}</div>`;
     } else if (tab === 'news') {
       body = `<form id="newNews" class="card p-5 mb-4"><label class="block font-bold mb-2" for="nb">${tt('Post an announcement')}</label><textarea id="nb" name="body" rows="3" class="field mb-3" dir="auto" placeholder="${tt('e.g. Reminder: bring your laptop with VirtualBox installed on Saturday.')}" required></textarea><button class="btn btn-pri"><i class="fa-solid fa-bullhorn flip"></i> ${tt('Post to students')}</button></form>` + announcementsList(c, true);
     } else if (tab === 'grades') {
       if (!gb) { body = '<div class="card p-10 text-center text-slate-500"><i class="fa-solid fa-spinner fa-spin text-2xl"></i></div>'; api(`/api/lms/cohorts/${id}/gradebook`).then(r => { gb = r; if (tab === 'grades') render(); }).catch(e => toast(e.message)); }
       else if (!gb.students.length) body = `<div class="card p-8 text-center text-slate-500">${tt('No students enrolled yet.')}</div>`;
-      else body = `<div class="flex flex-wrap items-center justify-between gap-3 mb-3"><p class="text-sm text-slate-500">${gb.assignments.length ? '' : tt('No assignments yet — add one in the Assignments tab.')}</p><button id="exportCsv" class="btn btn-sec btn-sm"><i class="fa-solid fa-file-excel text-emerald-600"></i> ${tt('Export to Excel (CSV)')}</button></div>
+      else body = `<div class="flex flex-wrap items-center justify-between gap-3 mb-3"><p class="text-sm text-slate-500">${gb.assignments.length ? '' : tt('No homework or labs yet — add them from a session.')}</p><button type="button" id="exportCsv" class="btn btn-sec btn-sm"><i class="fa-solid fa-file-excel text-emerald-600"></i> ${tt('Export to Excel (CSV)')}</button></div>
         <div class="card overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950"><tr><th class="p-3 text-start sticky start-0 bg-slate-50 dark:bg-slate-950">${tt('Student')}</th>${gb.assignments.map(a => `<th class="p-3 text-center font-semibold min-w-[110px]"><span class="block truncate max-w-[160px] mx-auto" dir="auto" title="${esc(a.title)}">${esc(a.title)}</span><span class="block text-xs font-normal text-slate-500" dir="ltr">/${esc(a.max_score)}</span></th>`).join('')}<th class="p-3 text-center">${tt('Average')}</th><th class="p-3 text-center">${tt('Attendance')}</th></tr></thead>
         <tbody>${gb.students.map(st => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="p-3 font-semibold sticky start-0 bg-white dark:bg-slate-900 whitespace-nowrap" dir="auto">${esc(st.name)}</td>${gb.assignments.map(a => `<td class="p-3 text-center">${gbCell(a, st)}</td>`).join('')}<td class="p-3 text-center font-bold" dir="ltr">${st.average == null ? '—' : st.average + '%'}</td><td class="p-3 text-center" dir="ltr">${st.attendance_rate == null ? '—' : st.attendance_rate + '%'}</td></tr>`).join('')}</tbody></table></div>`;
     } else if (tab === 'students') {
       body = `<div class="card overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950"><tr><th class="p-3 text-start">${tt('Student')}</th><th class="p-3 text-start">${tt('Contact')}</th><th class="p-3 text-end">${tt('Attendance')}</th>${isAdmin ? '<th class="p-3"></th>' : ''}</tr></thead><tbody>${c.students.map(st => {
         const marks = Object.values(att).map(x => x[st.id]).filter(Boolean); const ok = marks.filter(m => m === 'present' || m === 'late').length;
-        return `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="p-3 font-semibold" dir="auto">${esc(st.name)}</td><td class="p-3 text-slate-500"><span dir="ltr">${esc(st.email)}</span>${st.phone ? `<br><a dir="ltr" class="text-blue-600" href="https://wa.me/${esc(String(st.phone).replace(/\D/g, '').replace(/^0/, '20'))}" target="_blank" rel="noopener">${esc(st.phone)}</a>` : ''}</td><td class="p-3 text-end whitespace-nowrap" dir="ltr">${marks.length ? Math.round(100 * ok / marks.length) + '%' : '—'}</td>${isAdmin ? `<td class="p-3 text-end"><button data-unenroll="${st.id}" data-name="${esc(st.name)}" class="btn btn-sec btn-sm">${tt('Remove from cohort')}</button></td>` : ''}</tr>`;
+        return `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="p-3 font-semibold" dir="auto">${esc(st.name)}</td><td class="p-3 text-slate-500"><span dir="ltr">${esc(st.email)}</span>${st.phone ? `<br><a dir="ltr" class="text-blue-600" href="https://wa.me/${esc(String(st.phone).replace(/\D/g, '').replace(/^0/, '20'))}" target="_blank" rel="noopener">${esc(st.phone)}</a>` : ''}</td><td class="p-3 text-end whitespace-nowrap" dir="ltr">${marks.length ? Math.round(100 * ok / marks.length) + '%' : '—'}</td>${isAdmin ? `<td class="p-3 text-end"><button type="button" data-unenroll="${st.id}" data-name="${esc(st.name)}" class="btn btn-sec btn-sm">${tt('Remove from phase')}</button></td>` : ''}</tr>`;
       }).join('') || `<tr><td colspan="4" class="p-6 text-center text-slate-500">${tt('No students enrolled yet.')}</td></tr>`}</tbody></table></div>`;
     } else body = aboutPhase(c);
-    $('#view').innerHTML = cohortHeader(c, [[c.students.length, 'Students'], [`${c.sessions.filter(s => s.held_on).length}/8`, 'Sessions held'], [c.assignments.length, 'Assignments'], [ungraded, 'Waiting to grade']])
-      + tabs([['sessions', 'Sessions & attendance'], ['assignments', 'Assignments', ungraded || ''], ['grades', 'Gradebook'], ['materials', 'Materials', c.materials.length || ''], ['news', 'Announcements'], ['students', 'Students', c.students.length], ['about', 'Phase plan']]) + body;
+    $('#view').innerHTML = cohortHeader(c, [[c.students.length, 'Students'], [`${c.sessions.filter(s => s.held_on).length}/8`, 'Sessions held'], [c.assignments.length, 'Homework & labs'], [ungraded, 'Waiting to grade']])
+      + tabs([['sessions', 'Sessions'], ['assignments', 'Homework & labs', ungraded || ''], ['grades', 'Gradebook'], ['materials', 'Materials', c.materials.length || ''], ['news', 'Announcements'], ['students', 'Students', c.students.length], ['about', 'Phase plan']]) + body;
     bindTabs(render);
     const V = $('#view');
     V.querySelectorAll('[data-session]').forEach(f => {
@@ -784,163 +955,239 @@ async function teachView(id) {
         if (attendance.length && !d.held_on) d.held_on = today();
         busy(e.submitter, async () => { await api(`/api/lms/cohorts/${id}/sessions/${f.dataset.session}`, { method: 'PUT', body: { held_on: d.held_on, recording_url: d.recording_url, notes: d.notes, attendance } }); await reload(t('Session saved')); }); });
     });
-    V.querySelector('#newAssign')?.addEventListener('submit', e => { e.preventDefault(); const d = formData(e.target); d.session_n = d.session_n ? +d.session_n : null; busy(e.submitter, async () => { await api(`/api/lms/cohorts/${id}/assignments`, { method: 'POST', body: d }); await reload(t('Assignment added')); }); });
-    V.querySelector('#fromPlan')?.addEventListener('click', () => { const f = $('#newAssign'), n = +f.session_n.value; if (!n) { toast(t('Pick a session first')); f.session_n.focus(); return; } const s = c.sessions[n - 1]; f.title.value = t('Session {n} homework', { n }); f.description.value = s.homework; f.kind.value = 'homework'; });
-    V.querySelector('#newMat')?.addEventListener('submit', e => { e.preventDefault(); const d = formData(e.target); d.session_n = d.session_n ? +d.session_n : null; busy(e.submitter, async () => { await api(`/api/lms/cohorts/${id}/materials`, { method: 'POST', body: d }); await reload(t('Material added')); }); });
+    V.querySelectorAll('[data-kf]').forEach(b => b.addEventListener('click', () => { kf = b.dataset.kf; render(); }));
+    V.querySelectorAll('[data-newassign]').forEach(b => b.addEventListener('click', () => assignDialog(c, null, { kind: b.dataset.newassign, session_n: b.dataset.n ? +b.dataset.n : null }, reload)));
+    V.querySelectorAll('[data-newmat]').forEach(b => b.addEventListener('click', () => materialDialog(c, b.dataset.newmat ? +b.dataset.newmat : null, reload)));
     V.querySelector('#newNews')?.addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await api(`/api/lms/cohorts/${id}/announcements`, { method: 'POST', body: formData(e.target) }); await reload(t('Announcement posted')); }); });
     V.querySelectorAll('[data-delmat]').forEach(b => b.addEventListener('click', () => busy(b, async () => { await api('/api/lms/materials/' + b.dataset.delmat, { method: 'DELETE' }); await reload(t('Material removed')); })));
-    V.querySelectorAll('[data-delassign]').forEach(b => b.addEventListener('click', () => confirmDialog(t('Delete this assignment?'), t("Students' submissions and grades for it are deleted too. This can't be undone."), t('Delete'), async () => { await api('/api/lms/assignments/' + b.dataset.delassign, { method: 'DELETE' }); await reload(t('Assignment deleted')); })));
-    V.querySelectorAll('[data-unenroll]').forEach(b => b.addEventListener('click', () => confirmDialog(t('Remove {name} from this cohort?', { name: b.dataset.name }), t('Their attendance and submissions stay saved; they just lose access to this cohort.'), t('Remove'), async () => { await api(`/api/admin/cohorts/${id}/enrollments/${b.dataset.unenroll}`, { method: 'DELETE' }); cohorts = await api('/api/lms/cohorts'); renderNav(); await reload(t('Student removed')); })));
-    V.querySelectorAll('[data-grade]').forEach(b => b.addEventListener('click', () => busy(b, () => gradeDialog(+b.dataset.grade))));
+    V.querySelectorAll('[data-delassign]').forEach(b => b.addEventListener('click', () => confirmDialog(t('Delete this homework or lab?'), t("Students' submissions and grades for it are deleted too. This can't be undone."), t('Delete'), async () => { await api('/api/lms/assignments/' + b.dataset.delassign, { method: 'DELETE' }); await reload(t('Deleted')); })));
+    V.querySelectorAll('[data-unenroll]').forEach(b => b.addEventListener('click', () => confirmDialog(t('Remove {name} from this phase?', { name: b.dataset.name }), t('Their attendance and submissions stay saved; they just lose access to this phase.'), t('Remove'), async () => { await api(`/api/admin/cohorts/${id}/enrollments/${b.dataset.unenroll}`, { method: 'DELETE' }); cohorts = await api('/api/lms/cohorts'); renderNav(); await reload(t('Student removed')); })));
+    V.querySelectorAll('[data-grade]').forEach(b => b.addEventListener('click', () => busy(b, () => gradeDialog(+b.dataset.grade, reload))));
     V.querySelector('#exportCsv')?.addEventListener('click', exportCsv);
     V.querySelectorAll('[data-delann]').forEach(b => b.addEventListener('click', () => confirmDialog(t('Delete this announcement?'), t("Students won't see it anymore."), t('Delete'), async () => { await api('/api/lms/announcements/' + b.dataset.delann, { method: 'DELETE' }); await reload(t('Announcement deleted')); })));
-    V.querySelectorAll('[data-editassign]').forEach(b => b.addEventListener('click', () => {
-      const a = c.assignments.find(x => x.id === +b.dataset.editassign);
-      openModal(`<h3 class="text-xl font-bold mb-4">${tt('Edit assignment')}</h3><form id="editAssign" class="grid sm:grid-cols-2 gap-3">
-        <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1" for="eaT">${tt('Title')}</label><input id="eaT" name="title" class="field" dir="auto" value="${esc(a.title)}" required></div>
-        <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1" for="eaD">${tt('Instructions')}</label><textarea id="eaD" name="description" rows="3" class="field" dir="auto">${esc(a.description || '')}</textarea></div>
-        <div><label class="block text-xs font-bold mb-1" for="eaK">${tt('Type')}</label><select id="eaK" name="kind" class="field">${['homework', 'lab', 'quiz', 'project'].map(k => `<option value="${k}" ${a.kind === k ? 'selected' : ''}>${tt(k)}</option>`).join('')}</select></div>
-        <div><label class="block text-xs font-bold mb-1" for="eaS">${tt('Session')}</label><select id="eaS" name="session_n" class="field"><option value="">${tt('Any session')}</option>${c.sessions.map(s => `<option value="${s.n}" ${a.session_n === s.n ? 'selected' : ''}>${tt('Session {n}', { n: s.n })}</option>`).join('')}</select></div>
-        <div><label class="block text-xs font-bold mb-1" for="eaDue">${tt('Due date')}</label><input id="eaDue" type="date" name="due_date" class="field" value="${esc(a.due_date || '')}"></div>
-        <div><label class="block text-xs font-bold mb-1" for="eaP">${tt('Points')}</label><input id="eaP" type="number" min="1" name="max_score" class="field" value="${esc(a.max_score)}"></div>
-        <div class="sm:col-span-2 flex justify-end gap-2 pt-2"><button type="button" class="btn btn-sec" data-close>${tt('Cancel')}</button><button class="btn btn-pri">${tt('Save changes')}</button></div></form>`);
-      $('#editAssign').addEventListener('submit', e => { e.preventDefault(); const d = formData(e.target); d.session_n = d.session_n ? +d.session_n : null; busy(e.submitter, async () => { await api('/api/lms/assignments/' + a.id, { method: 'PATCH', body: d }); closeModal(); await reload(t('Assignment updated')); }); });
-    }));
+    V.querySelectorAll('[data-editassign]').forEach(b => b.addEventListener('click', () => assignDialog(c, c.assignments.find(x => x.id === +b.dataset.editassign), null, reload)));
   };
   if (!['sessions', 'assignments', 'grades', 'materials', 'news', 'students', 'about'].includes(tab)) tab = 'sessions';
   render();
-
-  async function gradeDialog(aid) {
-    const { assignment: a, submissions } = await api(`/api/lms/assignments/${aid}/submissions`);
-    let changed = false;
-    openModal(`<div class="flex items-start justify-between gap-3 mb-4"><div class="min-w-0"><h3 class="text-xl font-bold" dir="auto">${esc(a.title)}</h3><p class="text-sm text-slate-500">${tt('Out of {n} points', { n: a.max_score })}</p><p class="text-xs text-slate-500 mt-1">${tt('Save a score to grade. Reopen lets the student change their work and submit again.')}</p></div><button data-close class="btn btn-sec btn-sm" aria-label="${tt('Close')}"><i class="fa-solid fa-xmark"></i></button></div>
-      <div class="space-y-3 max-h-[65vh] overflow-y-auto">${submissions.map(s => s.id ? `<form data-sub="${s.id}" class="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
-        <div class="flex items-center gap-2"><b class="flex-1" dir="auto">${esc(s.name)}</b>${s.score != null ? `<span data-gradedpill>${pill(PILL.green, t('Graded'))}</span>` : ''}<span class="text-xs text-slate-500">${fmtDate(s.submitted_at)}</span></div>
-        ${s.link ? `<a href="${link(s.link)}" target="_blank" rel="noopener" class="text-sm text-blue-600 break-all" dir="ltr">${esc(s.link)}</a>` : ''}${s.note ? `<p class="text-sm text-slate-600 dark:text-slate-300" dir="auto">${esc(s.note)}</p>` : ''}
-        <div class="grid grid-cols-[90px_1fr_auto] gap-2"><input name="score" type="number" min="0" max="${esc(a.max_score)}" class="field" placeholder="${tt('Score')}" value="${esc(s.score ?? '')}" aria-label="${tt('Score for {name}', { name: s.name })}"><input name="feedback" class="field" dir="auto" placeholder="${tt('Feedback')}" value="${esc(s.feedback || '')}" aria-label="${tt('Feedback')}"><button class="btn btn-pri btn-sm">${tt(s.score != null ? 'Update' : 'Save')}</button></div>${s.score != null ? `<div class="flex justify-end"><button type="button" data-reopen class="text-xs font-semibold text-blue-600 dark:text-blue-400 p-1"><i class="fa-solid fa-rotate-left"></i> ${tt('Reopen')}</button></div>` : ''}</form>`
-        : `<div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 text-sm flex justify-between gap-2"><span dir="auto">${esc(s.name)}</span><span class="text-slate-500">${tt('Not submitted')}</span></div>`).join('') || `<p class="text-slate-500">${tt('No students enrolled.')}</p>`}</div>`);
-    $('#modalBody').querySelectorAll('[data-sub]').forEach(f => {
-      f.addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await api(`/api/lms/submissions/${f.dataset.sub}/grade`, { method: 'PUT', body: formData(f) }); changed = true; toast(t('Grade saved')); }); });
-      f.querySelector('[data-reopen]')?.addEventListener('click', e => { const btn = e.currentTarget; busy(btn, async () => {
-        await api(`/api/lms/submissions/${f.dataset.sub}/grade`, { method: 'PUT', body: { score: '', feedback: f.feedback.value } });
-        changed = true; f.score.value = ''; f.querySelector('[data-gradedpill]')?.remove(); f.querySelector('button:not([type])').textContent = t('Save'); btn.closest('div').remove(); toast(t('Reopened — the student can resubmit'));
-      }); });
-    });
-    // refresh counts behind the dialog once it closes
-    const obs = new MutationObserver(() => { if ($('#modal').classList.contains('hidden')) { obs.disconnect(); if (changed) reload(); } });
-    obs.observe($('#modal'), { attributes: true, attributeFilter: ['class'] });
-  }
+}
+async function gradeDialog(aid, reload) {
+  const { assignment: a, submissions } = await api(`/api/lms/assignments/${aid}/submissions`);
+  let changed = false;
+  openModal(`<div class="flex items-start justify-between gap-3 mb-4"><div class="min-w-0"><h3 class="text-xl font-bold" dir="auto">${esc(a.title)}</h3><p class="text-sm text-slate-500">${tt('Out of {n} points', { n: a.max_score })}</p><p class="text-xs text-slate-500 mt-1">${tt('Save a score to grade. Reopen lets the student change their work and submit again.')}</p></div><button type="button" data-close class="btn btn-sec btn-sm" aria-label="${tt('Close')}"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="space-y-3 max-h-[65vh] overflow-y-auto">${submissions.map(s => s.id ? `<form data-sub="${s.id}" class="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
+      <div class="flex items-center gap-2"><b class="flex-1" dir="auto">${esc(s.name)}</b>${s.score != null ? `<span data-gradedpill>${pill(PILL.green, t('Graded'))}</span>` : ''}<span class="text-xs text-slate-500">${fmtDate(s.submitted_at)}</span></div>
+      ${s.link ? `<a href="${link(s.link)}" target="_blank" rel="noopener" class="text-sm text-blue-600 break-all" dir="ltr">${esc(s.link)}</a>` : ''}${s.note ? `<p class="text-sm text-slate-600 dark:text-slate-300" dir="auto">${esc(s.note)}</p>` : ''}
+      <div class="grid grid-cols-[90px_1fr_auto] gap-2"><input name="score" type="number" min="0" max="${esc(a.max_score)}" class="field" placeholder="${tt('Score')}" value="${esc(s.score ?? '')}" aria-label="${tt('Score for {name}', { name: s.name })}"><input name="feedback" class="field" dir="auto" placeholder="${tt('Feedback')}" value="${esc(s.feedback || '')}" aria-label="${tt('Feedback')}"><button class="btn btn-pri btn-sm">${tt(s.score != null ? 'Update' : 'Save')}</button></div>${s.score != null ? `<div class="flex justify-end"><button type="button" data-reopen class="text-xs font-semibold text-blue-600 dark:text-blue-400 p-1"><i class="fa-solid fa-rotate-left"></i> ${tt('Reopen')}</button></div>` : ''}</form>`
+      : `<div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 text-sm flex justify-between gap-2"><span dir="auto">${esc(s.name)}</span><span class="text-slate-500">${tt('Not submitted')}</span></div>`).join('') || `<p class="text-slate-500">${tt('No students enrolled.')}</p>`}</div>`);
+  $('#modalBody').querySelectorAll('[data-sub]').forEach(f => {
+    f.addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await api(`/api/lms/submissions/${f.dataset.sub}/grade`, { method: 'PUT', body: formData(f) }); changed = true; toast(t('Grade saved')); }); });
+    f.querySelector('[data-reopen]')?.addEventListener('click', e => { const btn = e.currentTarget; busy(btn, async () => {
+      await api(`/api/lms/submissions/${f.dataset.sub}/grade`, { method: 'PUT', body: { score: '', feedback: f.feedback.value } });
+      changed = true; f.score.value = ''; f.querySelector('[data-gradedpill]')?.remove(); f.querySelector('button:not([type])').textContent = t('Save'); btn.closest('div').remove(); toast(t('Reopened — the student can resubmit'));
+    }); });
+  });
+  // refresh counts behind the dialog once it closes
+  const obs = new MutationObserver(() => { if ($('#modal').classList.contains('hidden')) { obs.disconnect(); if (changed) reload(); } });
+  obs.observe($('#modal'), { attributes: true, attributeFilter: ['class'] });
 }
 
 // ---------------------------------------------------------------- admin
 const genPw = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+const waLink = (phone, text) => `https://wa.me/${String(phone || '').replace(/\D/g, '').replace(/^0/, '20')}${text ? '?text=' + encodeURIComponent(text) : ''}`;
 function credsDialog(title, intro, lines) {
   const text = lines.join('\n');
-  openModal(`<h3 class="text-xl font-bold mb-2">${esc(title)}</h3>${intro ? `<p class="text-sm text-slate-500 mb-4">${esc(intro)}</p>` : ''}<pre class="rounded-xl bg-slate-50 dark:bg-slate-950 p-4 font-mono text-sm whitespace-pre-wrap break-all mb-4 text-start" dir="ltr">${esc(text)}</pre><div class="flex justify-end gap-2"><button class="btn btn-sec" id="copyCreds"><i class="fa-regular fa-copy"></i> ${tt('Copy')}</button><button class="btn btn-pri" data-close>${tt('Done')}</button></div>`);
+  openModal(`<h3 class="text-xl font-bold mb-2">${esc(title)}</h3>${intro ? `<p class="text-sm text-slate-500 mb-4">${esc(intro)}</p>` : ''}<pre class="rounded-xl bg-slate-50 dark:bg-slate-950 p-4 font-mono text-sm whitespace-pre-wrap break-all mb-4 text-start" dir="ltr">${esc(text)}</pre><div class="flex justify-end gap-2"><button type="button" class="btn btn-sec" id="copyCreds"><i class="fa-regular fa-copy"></i> ${tt('Copy')}</button><button type="button" class="btn btn-pri" data-close>${tt('Done')}</button></div>`);
   $('#copyCreds').addEventListener('click', async e => { try { await navigator.clipboard.writeText(text); e.currentTarget.innerHTML = `<i class="fa-solid fa-check"></i> ${tt('Copied')}`; } catch {} });
 }
+
+async function adminHome() {
+  const users = await api('/api/admin/users');
+  cohorts = await api('/api/lms/cohorts');
+  const act = users.filter(u => u.active && !u.pending), pend = users.filter(u => u.pending);
+  pendingCount = pend.length; renderNav();
+  const students = act.filter(u => u.role === 'student'), teachers = act.filter(u => u.role === 'instructor');
+  const open = cohorts.filter(c => c.status !== 'completed');
+  const issues = [
+    ...pend.map(u => ['fa-user-clock', 'amber', t('{name} is waiting for approval', { name: u.name }), 'admin-users']),
+    ...open.filter(c => !c.instructor_id).map(c => ['fa-chalkboard-user', 'red', t('{phase} has no instructor', { phase: phaseLabel(c) }), 'admin-phases']),
+    ...open.filter(c => !c.student_count).map(c => ['fa-user-graduate', 'grey', t('{phase} has no students yet', { phase: phaseLabel(c) }), 'admin-phases']),
+    ...[...students, ...teachers].filter(u => !(u.tracks || []).length).map(u => ['fa-key', 'amber', t('{name} has no track access', { name: u.name }), 'admin-users'])
+  ];
+  $('#view').innerHTML = pageHead('Dashboard', 'Everything happening at the academy, at a glance.', `<button type="button" data-go="admin-phases" class="btn btn-pri"><i class="fa-solid fa-plus"></i> ${tt('Open a phase')}</button>`)
+    + `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">${statCard('fa-layer-group', cohorts.filter(c => c.status === 'active').length, 'Running phases', 'blue', 'admin-phases')}${statCard('fa-user-graduate', students.length, 'Students', 'green', 'admin-users')}${statCard('fa-chalkboard-user', teachers.length, 'Instructors', 'violet', 'admin-users')}${statCard('fa-user-clock', pend.length, 'Sign-up requests', pend.length ? 'amber' : 'grey', 'admin-users')}</div>
+    <div class="grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-4 items-start">
+      <div class="card overflow-hidden"><div class="p-4 border-b border-slate-200 dark:border-slate-800"><h2 class="font-bold">${tt('Tracks')}</h2><p class="text-xs text-slate-500">${tt('Who has access to each track, and how many of its phases are running.')}</p></div>
+        <div class="overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950 text-xs text-slate-500"><tr><th class="p-3 text-start">${tt('Track')}</th><th class="p-3 text-center">${tt('Running phases')}</th><th class="p-3 text-center">${tt('Students')}</th><th class="p-3 text-center">${tt('Instructors')}</th></tr></thead><tbody>
+        ${curriculum.tracks.map(x => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="p-3">${trackChip(x.id)}</td><td class="p-3 text-center font-bold" dir="ltr">${cohorts.filter(c => c.track_id === x.id && c.status === 'active').length}</td><td class="p-3 text-center" dir="ltr">${students.filter(u => (u.tracks || []).includes(x.id)).length}</td><td class="p-3 text-center" dir="ltr">${teachers.filter(u => (u.tracks || []).includes(x.id)).length}</td></tr>`).join('')}
+        </tbody></table></div></div>
+      <div class="card p-4"><h2 class="font-bold mb-3">${tt('Needs attention')}</h2>${issues.length ? `<ul class="space-y-1">${issues.slice(0, 10).map(([i, tone, text, go]) => `<li><button type="button" data-go="${go}" class="w-full flex items-center gap-3 text-start p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800"><span class="w-8 h-8 rounded-lg grid place-items-center tone-${tone} shrink-0"><i class="fa-solid ${i} text-sm"></i></span><span class="text-sm flex-1 min-w-0" dir="auto">${esc(text)}</span><i class="fa-solid fa-chevron-right text-xs text-slate-400 flip"></i></button></li>`).join('')}</ul>${issues.length > 10 ? `<p class="text-xs text-slate-500 mt-2">${tt('And {n} more.', { n: issues.length - 10 })}</p>` : ''}` : `<p class="text-sm text-slate-500"><i class="fa-solid fa-circle-check text-emerald-600"></i> ${tt('All good — nothing needs you right now.')}</p>`}</div>
+    </div>`;
+}
+
+function accessDialog(u, done) {
+  openModal(`<div class="flex items-start justify-between gap-3 mb-1"><h3 class="text-xl font-bold">${tt('Track access for {name}', { name: u.name })}</h3><button type="button" data-close class="btn btn-sec btn-sm" aria-label="${tt('Close')}"><i class="fa-solid fa-xmark"></i></button></div>
+    <p class="text-sm text-slate-500 mb-4">${tt(u.role === 'instructor' ? 'They can only be chosen to teach phases of these tracks. Removing a track hides its phases from them right away.' : 'They can only be enrolled in phases of these tracks. Removing a track hides its phases from them right away.')}</p>
+    <form id="accForm">${trackBoxes('tracks', u.tracks || [])}<div class="flex justify-end gap-2 pt-5"><button type="button" class="btn btn-sec" data-close>${tt('Cancel')}</button><button class="btn btn-pri">${tt('Save access')}</button></div></form>`);
+  $('#accForm').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await api('/api/admin/users/' + u.id, { method: 'PATCH', body: { tracks: checked(e.target, 'tracks') } }); closeModal(); toast(t('Track access saved')); await done(); }); });
+}
+
+let peopleQ = '', peopleRole = 'all';
 async function adminUsers() {
   const all = await api('/api/admin/users');
   const pending = all.filter(u => u.pending), users = all.filter(u => !u.pending);
   if (pendingCount !== pending.length) { pendingCount = pending.length; renderNav(); }
-  if (!cohorts.length) cohorts = await api('/api/lms/cohorts');
-  const trackName = id => (curriculum.tracks.find(x => x.id === id) || {}).name || '';
-  const waLink = (phone, text) => `https://wa.me/${String(phone || '').replace(/\D/g, '').replace(/^0/, '20')}${text ? '?text=' + encodeURIComponent(text) : ''}`;
-  $('#view').innerHTML = `<h1 class="text-2xl font-extrabold mb-4">${tt('People')}</h1>
-    ${pending.length ? `<div class="card p-5 mb-5 border-amber-300 dark:border-amber-800"><h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-user-clock text-amber-500"></i>${tt('Sign-up requests')} <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">${pending.length}</span></h3>
+  cohorts = await api('/api/lms/cohorts');
+  const portalUrl = location.origin + location.pathname;
+  const accessCell = u => u.role === 'admin' ? `<span class="text-xs text-slate-500">${tt('All tracks (admin)')}</span>` : `<div class="flex flex-wrap items-center gap-1.5">${(u.tracks || []).map(trackChip).join('') || `<span class="text-xs font-semibold text-amber-600">${tt('No access yet')}</span>`}<button type="button" data-access="${u.id}" class="text-xs font-semibold text-blue-600 dark:text-blue-400 px-1.5 py-1 rounded hover:bg-blue-50 dark:hover:bg-blue-950"><i class="fa-solid fa-key"></i> ${tt('Edit')}</button></div>`;
+  const row = u => `<tr class="border-t border-slate-100 dark:border-slate-800 ${u.active ? '' : 'opacity-50'}"><td class="p-3"><div class="flex items-center gap-3"><span class="w-9 h-9 rounded-full grid place-items-center text-xs font-bold tone-${u.role === 'admin' ? 'violet' : u.role === 'instructor' ? 'blue' : 'green'} shrink-0">${esc(initials(u.name))}</span><div class="min-w-0"><div class="font-semibold" dir="auto">${esc(u.name)}</div><div class="text-xs text-slate-500 break-all" dir="ltr" style="text-align:start">${esc(u.email)}</div></div></div></td>
+    <td class="p-3">${u.id === me.id ? tt(u.role) : `<select data-role="${u.id}" class="field !w-auto !py-1 text-sm" aria-label="${tt('Role')}">${['student', 'instructor', 'admin'].map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${tt(r)}</option>`).join('')}</select>`}</td>
+    <td class="p-3 min-w-[220px]">${accessCell(u)}</td>
+    <td class="p-3">${u.active ? (u.must_change_password ? pill(PILL.amber, t('Invited')) : pill(PILL.green, t('Active'))) : pill(PILL.grey, t('Deactivated'))}</td>
+    <td class="p-3 text-end whitespace-nowrap">${u.id === me.id ? `<span class="text-xs text-slate-400">${tt('You')}</span>` : `<button type="button" data-reset="${u.id}" data-email="${esc(u.email)}" class="btn btn-sec btn-sm">${tt('Reset password')}</button> <button type="button" data-toggle="${u.id}" data-active="${u.active}" class="btn btn-sec btn-sm">${tt(u.active ? 'Deactivate' : 'Reactivate')}</button>`}</td></tr>`;
+  $('#view').innerHTML = pageHead('People & track access', 'Approve sign-ups, create accounts, and choose which tracks each person can study or teach.')
+    + (pending.length ? `<div class="card p-5 mb-5 border-amber-300 dark:border-amber-800"><h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-user-clock text-amber-500"></i>${tt('Sign-up requests')} <span class="badge">${pending.length}</span></h3>
       <div class="divide-y divide-slate-100 dark:divide-slate-800">${pending.map(u => {
         const matching = cohorts.filter(c => c.status !== 'completed').sort((a, b) => (b.track_id === u.requested_track) - (a.track_id === u.requested_track));
-        return `<div class="py-4 first:pt-0 last:pb-0 grid lg:grid-cols-[1fr_auto] gap-3 items-start">
+        return `<div class="py-4 first:pt-0 last:pb-0 grid lg:grid-cols-[1fr_auto] gap-3 items-start" data-pend="${u.id}">
         <div class="min-w-0"><p class="font-bold" dir="auto">${esc(u.name)}</p>
           <p class="text-sm text-slate-500"><bdi dir="ltr">${esc(u.email)}</bdi> · <a class="text-blue-600" dir="ltr" href="${esc(waLink(u.phone))}" target="_blank" rel="noopener">${esc(u.phone)}</a></p>
-          <p class="text-xs text-slate-500 mt-1">${u.requested_track ? `<bdi>${tt('Wants: {track}', { track: trackName(u.requested_track) })}</bdi> · ` : ''}${esc(t('Requested {date}', { date: '\u0000' })).replace('\u0000', fmtDate(u.created_at))}</p>
-          ${u.signup_note ? `<p class="text-sm mt-2 rounded-lg bg-slate-50 dark:bg-slate-950 p-2 whitespace-pre-line" dir="auto">${esc(u.signup_note)}</p>` : ''}</div>
-        <div class="flex flex-wrap gap-2 items-center"><select data-approve-cohort="${u.id}" class="field !w-auto !py-1.5 text-sm max-w-[260px]" aria-label="${tt('Enroll in cohort')}"><option value="">${tt("Don't enroll yet")}</option>${matching.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
-          <button data-approve="${u.id}" class="btn btn-pri btn-sm"><i class="fa-solid fa-check"></i> ${tt('Approve')}</button>
-          <button data-reject="${u.id}" data-name="${esc(u.name)}" class="btn btn-sec btn-sm">${tt('Reject')}</button></div></div>`; }).join('')}</div></div>` : ''}
-    <form id="newUser" class="card p-5 mb-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-      <h3 class="sm:col-span-2 lg:col-span-3 font-bold">${tt('Create an account')}</h3>
+          <p class="text-xs text-slate-500 mt-1">${u.requested_track ? `<bdi>${tt('Wants: {track}', { track: TR(u.requested_track).name })}</bdi> · ` : ''}${esc(t('Requested {date}', { date: '\u0000' })).replace('\u0000', fmtDate(u.created_at))}</p>
+          ${u.signup_note ? `<p class="text-sm mt-2 rounded-lg bg-slate-50 dark:bg-slate-950 p-2 whitespace-pre-line" dir="auto">${esc(u.signup_note)}</p>` : ''}
+          <p class="text-xs font-bold mt-3 mb-1.5">${tt('Give access to')}</p>${trackBoxes('pt', u.requested_track ? [u.requested_track] : [])}</div>
+        <div class="flex flex-wrap gap-2 items-center"><select data-approve-cohort="${u.id}" class="field !w-auto !py-1.5 text-sm max-w-[260px]" aria-label="${tt('Enroll in a phase')}"><option value="">${tt("Don't enroll yet")}</option>${matching.map(c => `<option value="${c.id}">${esc(phaseLabel(c))}</option>`).join('')}</select>
+          <button type="button" data-approve="${u.id}" class="btn btn-pri btn-sm"><i class="fa-solid fa-check"></i> ${tt('Approve')}</button>
+          <button type="button" data-reject="${u.id}" data-name="${esc(u.name)}" class="btn btn-sec btn-sm">${tt('Reject')}</button></div></div>`; }).join('')}</div></div>` : '')
+    + `<details class="card mb-5 group" ${users.length < 2 ? 'open' : ''}><summary class="cursor-pointer list-none p-5 flex items-center gap-3"><span class="w-9 h-9 rounded-lg grid place-items-center tone-blue"><i class="fa-solid fa-user-plus"></i></span><span class="font-bold flex-1">${tt('Create an account')}</span><i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i></summary>
+      <form id="newUser" class="px-5 pb-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
       <input name="name" class="field" dir="auto" placeholder="${tt('Full name')}" required aria-label="${tt('Full name')}">
       <input name="email" type="email" class="field" dir="ltr" placeholder="${tt('Email')}" required aria-label="${tt('Email')}">
       <input name="phone" type="tel" class="field" dir="ltr" placeholder="${tt('Phone (optional)')}" aria-label="${tt('Phone (optional)')}">
-      <select name="role" class="field" aria-label="${tt('Role')}">${['student', 'instructor', 'admin'].map(r => `<option value="${r}">${tt(r)}</option>`).join('')}</select>
+      <select name="role" id="nuRole" class="field" aria-label="${tt('Role')}">${['student', 'instructor', 'admin'].map(r => `<option value="${r}">${tt(r)}</option>`).join('')}</select>
       <div class="flex gap-2"><input name="password" class="field" dir="ltr" placeholder="${tt('Temporary password')}" required minlength="8" value="${genPw()}" aria-label="${tt('Temporary password')}"><button type="button" id="genPw" class="btn btn-sec" title="${tt('Generate password')}" aria-label="${tt('Generate password')}"><i class="fa-solid fa-dice"></i></button></div>
       <button class="btn btn-pri"><i class="fa-solid fa-user-plus"></i> ${tt('Create account')}</button>
+      <div id="nuTracks" class="sm:col-span-2 lg:col-span-3"><p class="text-xs font-bold mb-1.5">${tt('Track access')}</p>${trackBoxes('tracks')}</div>
       <p class="sm:col-span-2 lg:col-span-3 text-xs text-slate-500">${tt('Send the person their email and temporary password privately (e.g. WhatsApp). They choose their own password at first sign-in.')}</p>
-    </form>
-    <div class="card overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950"><tr><th class="p-3 text-start">${tt('Name')}</th><th class="p-3 text-start">${tt('Email')}</th><th class="p-3 text-start">${tt('Role')}</th><th class="p-3 text-start">${tt('Status')}</th><th class="p-3"></th></tr></thead><tbody>
-    ${users.map(u => `<tr class="border-t border-slate-100 dark:border-slate-800 ${u.active ? '' : 'opacity-50'}"><td class="p-3 font-semibold" dir="auto">${esc(u.name)}</td><td class="p-3 text-slate-500 break-all" dir="ltr" style="text-align:start">${esc(u.email)}</td>
-      <td class="p-3">${u.id === me.id ? tt(u.role) : `<select data-role="${u.id}" class="field !w-auto !py-1 text-sm" aria-label="${tt('Role')}">${['student', 'instructor', 'admin'].map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${tt(r)}</option>`).join('')}</select>`}</td>
-      <td class="p-3">${u.active ? (u.must_change_password ? pill(PILL.amber, t('Invited')) : pill(PILL.green, t('Active'))) : pill(PILL.grey, t('Deactivated'))}</td>
-      <td class="p-3 text-end whitespace-nowrap">${u.id === me.id ? `<span class="text-xs text-slate-400">${tt('You')}</span>` : `<button data-reset="${u.id}" data-email="${esc(u.email)}" class="btn btn-sec btn-sm">${tt('Reset password')}</button> <button data-toggle="${u.id}" data-active="${u.active}" class="btn btn-sec btn-sm">${tt(u.active ? 'Deactivate' : 'Reactivate')}</button>`}</td></tr>`).join('')}
-    </tbody></table></div>`;
-  const portalUrl = location.origin + location.pathname;
-  $('#view').querySelectorAll('[data-approve]').forEach(b => b.addEventListener('click', () => busy(b, async () => {
+    </form></details>
+    <div class="card overflow-hidden"><div class="p-3 flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800"><div class="flex gap-1 overflow-x-auto no-scrollbar">${['all', 'student', 'instructor', 'admin'].map(r => `<button type="button" data-prole="${r}" class="tab !min-h-[34px] !py-1 ${peopleRole === r ? 'on' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">${tt({ all: 'Everyone', student: 'Students', instructor: 'Instructors', admin: 'Admins' }[r])} <span class="text-xs opacity-70">${r === 'all' ? users.length : users.filter(u => u.role === r).length}</span></button>`).join('')}</div>
+      <span class="flex-1"></span><label class="relative"><i class="fa-solid fa-magnifying-glass absolute start-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i><input id="peopleQ" type="search" class="field !py-2 !ps-9 !w-64 max-w-full" placeholder="${tt('Search name or email')}" value="${esc(peopleQ)}" aria-label="${tt('Search name or email')}"></label></div>
+      <div class="overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950 text-xs text-slate-500"><tr><th class="p-3 text-start">${tt('Name')}</th><th class="p-3 text-start">${tt('Role')}</th><th class="p-3 text-start">${tt('Track access')}</th><th class="p-3 text-start">${tt('Status')}</th><th class="p-3"></th></tr></thead><tbody id="peopleRows"></tbody></table></div></div>`;
+  const draw = () => {
+    const q = peopleQ.trim().toLowerCase();
+    const list = users.filter(u => (peopleRole === 'all' || u.role === peopleRole) && (!q || (u.name + ' ' + u.email).toLowerCase().includes(q)));
+    $('#peopleRows').innerHTML = list.map(row).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-500">${tt('No one matches.')}</td></tr>`;
+  };
+  draw();
+  const V = $('#view');
+  $('#peopleQ').addEventListener('input', e => { peopleQ = e.target.value; draw(); });
+  V.querySelectorAll('[data-prole]').forEach(b => b.addEventListener('click', () => { peopleRole = b.dataset.prole; V.querySelectorAll('[data-prole]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.classList.toggle('hover:bg-slate-100', !on); }); draw(); }));
+  const syncRole = () => $('#nuTracks').classList.toggle('hidden', $('#nuRole').value === 'admin');
+  $('#nuRole').addEventListener('change', syncRole);
+  $('#peopleRows').addEventListener('click', e => {
+    const acc = e.target.closest('[data-access]'), tog = e.target.closest('[data-toggle]'), rst = e.target.closest('[data-reset]');
+    if (acc) accessDialog(users.find(u => u.id === +acc.dataset.access), adminUsers);
+    if (tog) busy(tog, async () => { await api('/api/admin/users/' + tog.dataset.toggle, { method: 'PATCH', body: { active: tog.dataset.active !== '1' } }); await adminUsers(); });
+    if (rst) busy(rst, async () => { const pw = genPw(); await api('/api/admin/users/' + rst.dataset.reset, { method: 'PATCH', body: { password: pw } }); credsDialog(t('New temporary password'), t("They'll be asked to choose their own at next sign-in."), [`Portal: ${portalUrl}`, `Email: ${rst.dataset.email}`, `Temporary password: ${pw}`]); });
+  });
+  $('#peopleRows').addEventListener('change', async e => { const s = e.target.closest('[data-role]'); if (!s) return; try { await api('/api/admin/users/' + s.dataset.role, { method: 'PATCH', body: { role: s.value } }); toast(t('Role updated')); await adminUsers(); } catch (err) { toast(err.message); } });
+  V.querySelectorAll('[data-approve]').forEach(b => b.addEventListener('click', () => busy(b, async () => {
     const u = pending.find(x => x.id === +b.dataset.approve), sel = $(`[data-approve-cohort="${u.id}"]`).value;
-    await api(`/api/admin/users/${u.id}/approve`, { method: 'POST', body: { cohort_id: sel ? +sel : null } });
+    await api(`/api/admin/users/${u.id}/approve`, { method: 'POST', body: { cohort_id: sel ? +sel : null, tracks: checked($(`[data-pend="${u.id}"]`), 'pt') } });
     cohorts = await api('/api/lms/cohorts'); await adminUsers();
     const msg = lang === 'ar'
       ? `أهلاً ${u.name}، تم تفعيل حسابك في أكاديمية فكرة تك. سجّل الدخول من هنا ببريدك وكلمة المرور التي اخترتها: ${portalUrl}`
       : `Hi ${u.name}, your Fekra Tech Academy account is approved. Sign in here with the email and password you chose: ${portalUrl}`;
     openModal(`<h3 class="text-xl font-bold mb-2">${tt('{name} is approved', { name: u.name })}</h3><p class="text-sm text-slate-500 mb-4">${tt('Let them know they can sign in now:')}</p><p class="rounded-xl bg-slate-50 dark:bg-slate-950 p-4 text-sm mb-4" dir="auto">${esc(msg)}</p>
-      <div class="flex flex-wrap justify-end gap-2"><button class="btn btn-sec" id="copyMsg"><i class="fa-regular fa-copy"></i> ${tt('Copy')}</button>${u.phone ? `<a class="btn btn-sec" href="${esc(waLink(u.phone, msg))}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp text-emerald-600"></i> ${tt('Send on WhatsApp')}</a>` : ''}<button class="btn btn-pri" data-close>${tt('Done')}</button></div>`);
+      <div class="flex flex-wrap justify-end gap-2"><button type="button" class="btn btn-sec" id="copyMsg"><i class="fa-regular fa-copy"></i> ${tt('Copy')}</button>${u.phone ? `<a class="btn btn-sec" href="${esc(waLink(u.phone, msg))}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp text-emerald-600"></i> ${tt('Send on WhatsApp')}</a>` : ''}<button type="button" class="btn btn-pri" data-close>${tt('Done')}</button></div>`);
     $('#copyMsg').addEventListener('click', async e => { try { await navigator.clipboard.writeText(msg); e.currentTarget.innerHTML = `<i class="fa-solid fa-check"></i> ${tt('Copied')}`; } catch {} });
   })));
-  $('#view').querySelectorAll('[data-reject]').forEach(b => b.addEventListener('click', () => confirmDialog(t('Reject this request?'), t("{name}'s request is deleted. They can sign up again later.", { name: b.dataset.name }), t('Reject'), async () => { await api('/api/admin/users/' + b.dataset.reject, { method: 'DELETE' }); toast(t('Request rejected')); await adminUsers(); })));
+  V.querySelectorAll('[data-reject]').forEach(b => b.addEventListener('click', () => confirmDialog(t('Reject this request?'), t("{name}'s request is deleted. They can sign up again later.", { name: b.dataset.name }), t('Reject'), async () => { await api('/api/admin/users/' + b.dataset.reject, { method: 'DELETE' }); toast(t('Request rejected')); await adminUsers(); })));
   $('#genPw').addEventListener('click', () => { $('#newUser').password.value = genPw(); });
-  $('#newUser').addEventListener('submit', e => { e.preventDefault(); const d = formData(e.target); busy(e.submitter, async () => { await api('/api/admin/users', { method: 'POST', body: d }); await adminUsers(); credsDialog(t('Account created'), t('Send these sign-in details to {name}:', { name: d.name }), [`Portal: ${portalUrl}`, `Email: ${d.email}`, `Temporary password: ${d.password}`]); }); });
-  $('#view').querySelectorAll('[data-role]').forEach(s => s.addEventListener('change', async () => { try { await api('/api/admin/users/' + s.dataset.role, { method: 'PATCH', body: { role: s.value } }); toast(t('Role updated')); } catch (e) { toast(e.message); } }));
-  $('#view').querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => busy(b, async () => { await api('/api/admin/users/' + b.dataset.toggle, { method: 'PATCH', body: { active: b.dataset.active !== '1' } }); await adminUsers(); })));
-  $('#view').querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => busy(b, async () => { const pw = genPw(); await api('/api/admin/users/' + b.dataset.reset, { method: 'PATCH', body: { password: pw } }); credsDialog(t('New temporary password'), t("They'll be asked to choose their own at next sign-in."), [`Portal: ${portalUrl}`, `Email: ${b.dataset.email}`, `Temporary password: ${pw}`]); })));
+  $('#newUser').addEventListener('submit', e => { e.preventDefault(); const d = formData(e.target); d.tracks = d.role === 'admin' ? [] : checked(e.target, 'tracks'); delete d.pt; busy(e.submitter, async () => { await api('/api/admin/users', { method: 'POST', body: d }); await adminUsers(); credsDialog(t('Account created'), t('Send these sign-in details to {name}:', { name: d.name }), [`Portal: ${portalUrl}`, `Email: ${d.email}`, `Temporary password: ${d.password}`]); }); });
 }
 
 async function adminCohorts() {
   const users = await api('/api/admin/users');
   cohorts = await api('/api/lms/cohorts'); renderNav();
-  const teachers = users.filter(u => u.active && u.role !== 'student'), students = users.filter(u => u.active && u.role === 'student');
-  const teacherOpts = sel => teachers.map(x => `<option value="${x.id}" ${sel === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
-  $('#view').innerHTML = `<h1 class="text-2xl font-extrabold mb-4">${tt('Cohorts')}</h1>
-    <form id="newCohort" class="card p-5 mb-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-      <h3 class="sm:col-span-2 lg:col-span-3 font-bold">${tt('Open a new cohort')}</h3>
-      <select name="track_id" id="ncTrack" class="field" aria-label="${tt('Track')}">${curriculum.tracks.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select>
-      <select name="phase_n" id="ncPhase" class="field" aria-label="${tt('Phase')}"></select>
-      <select name="instructor_id" class="field" aria-label="${tt('Instructor')}"><option value="">${tt('No instructor yet')}</option>${teacherOpts()}</select>
-      <input name="name" class="field" dir="auto" placeholder="${tt('Name, e.g. Cyber P1 · Dec 2026 · Sat/Tue')}" aria-label="${tt('Cohort name')}">
+  const act = users.filter(u => u.active && !u.pending);
+  const teachersFor = tid => act.filter(u => u.role === 'admin' || (u.role === 'instructor' && (u.tracks || []).includes(tid)));
+  const studentsFor = tid => act.filter(u => u.role === 'student' && (u.tracks || []).includes(tid));
+  const teacherOpts = (tid, sel) => { const list = teachersFor(tid); const cur = sel && !list.some(x => x.id === sel) ? users.find(x => x.id === sel) : null; return (cur ? `<option value="${cur.id}" selected>${esc(cur.name)} (${tt('no access')})</option>` : '') + list.map(x => `<option value="${x.id}" ${sel === x.id ? 'selected' : ''}>${esc(x.name)}${x.role === 'admin' ? ' · ' + tt('admin') : ''}</option>`).join(''); };
+  const phaseCard = c => { const st = studentsFor(c.track_id); return `<div class="card p-4 mb-3">
+    <div class="flex flex-wrap items-center gap-3"><span class="w-10 h-10 rounded-xl grid place-items-center font-extrabold text-white shrink-0" style="background:${esc(c.track_color)}">${c.phase_n}</span>
+      <div class="flex-1 min-w-[200px]"><h3 class="font-bold" dir="auto">${tt('Phase {n}', { n: c.phase_n })}: ${esc(c.phase_title)}</h3><p class="text-xs text-slate-500"><bdi>${esc(c.name)}</bdi> · ${tt('8 sessions')} · ${tt('{n} students', { n: c.student_count })}${c.schedule ? ' · <bdi>' + esc(c.schedule) + '</bdi>' : ''}${c.start_date ? ' · ' + esc(t('Starts {date}', { date: '\u0000' })).replace('\u0000', fmtDate(c.start_date)) : ''}</p></div>
+      <select data-status="${c.id}" class="field !w-auto !py-1.5 text-sm" aria-label="${tt('Status')}">${['planned', 'active', 'completed'].map(s => `<option value="${s}" ${c.status === s ? 'selected' : ''}>${tt(s)}</option>`).join('')}</select>
+      <select data-teacher="${c.id}" class="field !w-auto !py-1.5 text-sm max-w-[220px]" aria-label="${tt('Instructor')}"><option value="">${tt('No instructor')}</option>${teacherOpts(c.track_id, c.instructor_id)}</select>
+      <button type="button" data-edit="${c.id}" class="btn btn-sec btn-sm"><i class="fa-solid fa-pen"></i> ${tt('Edit')}</button>
+      <button type="button" data-cohort="${c.id}" class="btn btn-pri btn-sm">${tt('Open sessions')} <i class="fa-solid fa-arrow-right flip"></i></button></div>
+    <form data-enroll="${c.id}" class="mt-3 flex flex-wrap gap-2">${st.length ? `<select name="user_id" class="field !w-auto flex-1 min-w-[200px] !py-1.5 text-sm" aria-label="${tt('Student to enroll')}"><option value="">${tt('Enroll a student…')}</option>${st.map(s => `<option value="${s.id}">${esc(s.name)} · ${esc(s.email)}</option>`).join('')}</select><button class="btn btn-sec btn-sm"><i class="fa-solid fa-user-plus"></i> ${tt('Enroll')}</button>` : `<p class="text-xs text-slate-500"><i class="fa-solid fa-key text-amber-500"></i> ${tt('No students have access to this track yet. Give access in People & track access.')}</p>`}</form></div>`; };
+  const tracksShown = curriculum.tracks.filter(x => cohorts.some(c => c.track_id === x.id));
+  $('#view').innerHTML = pageHead('Phases & sessions', 'Every track has 4 phases of 8 sessions. Open a phase, choose its instructor and enroll students.')
+    + `<details class="card mb-5 group" ${cohorts.length ? '' : 'open'}><summary class="cursor-pointer list-none p-5 flex items-center gap-3"><span class="w-9 h-9 rounded-lg grid place-items-center tone-blue"><i class="fa-solid fa-plus"></i></span><span class="font-bold flex-1">${tt('Open a phase')}</span><i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i></summary>
+      <form id="newCohort" class="px-5 pb-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div><label class="block text-xs font-bold mb-1" for="ncTrack">${tt('Track')}</label><select name="track_id" id="ncTrack" class="field">${curriculum.tracks.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></div>
+      <div><label class="block text-xs font-bold mb-1" for="ncPhase">${tt('Phase')}</label><select name="phase_n" id="ncPhase" class="field"></select></div>
+      <div><label class="block text-xs font-bold mb-1" for="ncTeach">${tt('Instructor')}</label><select name="instructor_id" id="ncTeach" class="field"></select></div>
+      <div><label class="block text-xs font-bold mb-1" for="ncName">${tt('Group name')}</label><input id="ncName" name="name" class="field" dir="auto" placeholder="${tt('e.g. Dec 2026 · Sat & Tue')}"></div>
       <div><label class="block text-xs font-bold mb-1" for="ncStart">${tt('Start date')}</label><input id="ncStart" type="date" name="start_date" class="field"></div>
       <div><label class="block text-xs font-bold mb-1" for="ncSched">${tt('Schedule')}</label><input id="ncSched" name="schedule" class="field" dir="auto" placeholder="${tt('Sat & Tue · 6–8 pm')}"></div>
-      <input name="meeting_link" type="url" class="field sm:col-span-2" dir="ltr" placeholder="${tt('Online meeting link (optional)')}" aria-label="${tt('Meeting link')}">
-      <button class="btn btn-pri"><i class="fa-solid fa-plus"></i> ${tt('Open cohort')}</button>
-    </form>
-    ${cohorts.map(c => `<div class="card p-5 mb-3">
-      <div class="flex flex-wrap items-center gap-3"><span class="w-3 h-3 rounded-full shrink-0" style="background:${esc(c.track_color)}"></span><div class="flex-1 min-w-[180px]"><h3 class="font-bold" dir="auto">${esc(c.name)}</h3><p class="text-xs text-slate-500"><span dir="auto">${esc(c.track_name)}</span> · ${tt('Phase {n}', { n: c.phase_n })}: <span dir="auto">${esc(c.phase_title)}</span> · ${tt('{n} students', { n: c.student_count })}</p></div>
-      <select data-status="${c.id}" class="field !w-auto !py-1.5 text-sm" aria-label="${tt('Status')}">${['planned', 'active', 'completed'].map(s => `<option value="${s}" ${c.status === s ? 'selected' : ''}>${tt(s)}</option>`).join('')}</select>
-      <select data-teacher="${c.id}" class="field !w-auto !py-1.5 text-sm" aria-label="${tt('Instructor')}"><option value="">${tt('No instructor')}</option>${teacherOpts(c.instructor_id)}</select>
-      <button data-edit="${c.id}" class="btn btn-sec btn-sm"><i class="fa-solid fa-pen"></i> ${tt('Edit')}</button>
-      <button data-cohort="${c.id}" class="btn btn-sec btn-sm">${tt('Open')}</button></div>
-      <form data-enroll="${c.id}" class="mt-3 flex flex-wrap gap-2"><select name="user_id" class="field !w-auto flex-1 min-w-[200px]" aria-label="${tt('Student to enroll')}"><option value="">${tt('Enroll a student…')}</option>${students.map(s => `<option value="${s.id}">${esc(s.name)} · ${esc(s.email)}</option>`).join('')}</select><button class="btn btn-pri btn-sm">${tt('Enroll')}</button></form>
-    </div>`).join('') || `<div class="card p-8 text-center text-slate-500">${tt('No cohorts yet. Open the first one above.')}</div>`}`;
-  const fillPhases = () => { const tr = curriculum.tracks.find(x => x.id === $('#ncTrack').value); $('#ncPhase').innerHTML = tr.phases.map(p => `<option value="${p.n}">${tt('Phase {n}', { n: p.n })}: ${esc(p.title)}</option>`).join(''); };
-  $('#ncTrack').addEventListener('change', fillPhases); fillPhases();
-  $('#newCohort').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await api('/api/admin/cohorts', { method: 'POST', body: formData(e.target) }); toast(t('Cohort opened')); await adminCohorts(); }); });
-  $('#view').querySelectorAll('[data-status]').forEach(s => s.addEventListener('change', async () => { try { await api('/api/admin/cohorts/' + s.dataset.status, { method: 'PATCH', body: { status: s.value } }); toast(t('Status updated')); cohorts = await api('/api/lms/cohorts'); renderNav(); } catch (e) { toast(e.message); } }));
-  $('#view').querySelectorAll('[data-teacher]').forEach(s => s.addEventListener('change', async () => { try { await api('/api/admin/cohorts/' + s.dataset.teacher, { method: 'PATCH', body: { instructor_id: s.value ? +s.value : null } }); toast(t('Instructor updated')); } catch (e) { toast(e.message); } }));
-  $('#view').querySelectorAll('[data-enroll]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const uid = +f.user_id.value; if (!uid) { f.user_id.focus(); return; } busy(e.submitter, async () => { await api(`/api/admin/cohorts/${f.dataset.enroll}/enrollments`, { method: 'POST', body: { user_id: uid } }); toast(t('Student enrolled')); await adminCohorts(); }); }));
-  $('#view').querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => {
+      <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1" for="ncLink">${tt('Online meeting link (optional)')}</label><input id="ncLink" name="meeting_link" type="url" class="field" dir="ltr" placeholder="https://meet.google.com/…"></div>
+      <div class="flex items-end"><button class="btn btn-pri w-full"><i class="fa-solid fa-plus"></i> ${tt('Open phase')}</button></div>
+      <p id="ncHint" class="sm:col-span-2 lg:col-span-3 text-xs text-slate-500"></p>
+    </form></details>`
+    + `<p class="text-sm text-slate-600 dark:text-slate-300 flex gap-2 mb-5"><i class="fa-solid fa-circle-info text-blue-600 mt-0.5"></i><span>${tt('Only people with access to a track can teach or join its phases. Manage access in People & track access.')}</span></p>`
+    + (tracksShown.map(x => `<section class="mb-7"><h2 class="flex items-center gap-2 font-bold text-lg mb-3"><span class="w-3 h-3 rounded-full" style="background:${esc(x.color)}"></span><bdi>${esc(x.name)}</bdi><span class="text-sm font-normal text-slate-500">· ${tt('{n} phases open', { n: cohorts.filter(c => c.track_id === x.id).length })}</span></h2>${cohorts.filter(c => c.track_id === x.id).sort((a, b) => a.phase_n - b.phase_n || b.id - a.id).map(phaseCard).join('')}</section>`).join('') || `<div class="card p-8 text-center text-slate-500">${tt('No phases yet. Open the first one above.')}</div>`);
+  const fillForm = () => {
+    const tid = $('#ncTrack').value, x = TR(tid);
+    $('#ncPhase').innerHTML = x.phases.map(p => `<option value="${p.n}">${tt('Phase {n}', { n: p.n })}: ${esc(p.title)}</option>`).join('');
+    $('#ncTeach').innerHTML = `<option value="">${tt('No instructor yet')}</option>` + teacherOpts(tid);
+    const nT = teachersFor(tid).filter(u => u.role === 'instructor').length, nS = studentsFor(tid).length;
+    $('#ncHint').textContent = t('{t} instructors and {s} students have access to this track.', { t: nT, s: nS });
+  };
+  $('#ncTrack').addEventListener('change', fillForm); fillForm();
+  const V = $('#view');
+  $('#newCohort').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await api('/api/admin/cohorts', { method: 'POST', body: formData(e.target) }); toast(t('Phase opened')); await adminCohorts(); }); });
+  V.querySelectorAll('[data-status]').forEach(s => s.addEventListener('change', async () => { try { await api('/api/admin/cohorts/' + s.dataset.status, { method: 'PATCH', body: { status: s.value } }); toast(t('Status updated')); cohorts = await api('/api/lms/cohorts'); renderNav(); } catch (e) { toast(e.message); } }));
+  V.querySelectorAll('[data-teacher]').forEach(s => s.addEventListener('change', async () => { try { await api('/api/admin/cohorts/' + s.dataset.teacher, { method: 'PATCH', body: { instructor_id: s.value ? +s.value : null } }); toast(t('Instructor updated')); } catch (e) { toast(e.message); await adminCohorts(); } }));
+  V.querySelectorAll('[data-enroll]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const uid = +f.user_id.value; if (!uid) { f.user_id.focus(); return; } busy(e.submitter, async () => { await api(`/api/admin/cohorts/${f.dataset.enroll}/enrollments`, { method: 'POST', body: { user_id: uid } }); toast(t('Student enrolled')); await adminCohorts(); }); }));
+  V.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => {
     const c = cohorts.find(x => x.id === +b.dataset.edit);
-    openModal(`<h3 class="text-xl font-bold mb-4">${tt('Edit cohort')}</h3><form id="editCohort" class="space-y-3">
-      <div><label class="block text-xs font-bold mb-1" for="ecN">${tt('Cohort name')}</label><input id="ecN" name="name" class="field" dir="auto" value="${esc(c.name)}"></div>
+    openModal(`<h3 class="text-xl font-bold mb-1">${tt('Edit phase')}</h3><p class="text-sm text-slate-500 mb-4"><bdi>${esc(c.track_name)}</bdi> · ${tt('Phase {n}', { n: c.phase_n })}: <bdi>${esc(c.phase_title)}</bdi></p><form id="editCohort" class="space-y-3">
+      <div><label class="block text-xs font-bold mb-1" for="ecN">${tt('Group name')}</label><input id="ecN" name="name" class="field" dir="auto" value="${esc(c.name)}"></div>
       <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold mb-1" for="ecD">${tt('Start date')}</label><input id="ecD" type="date" name="start_date" class="field" value="${esc(c.start_date || '')}"></div><div><label class="block text-xs font-bold mb-1" for="ecS">${tt('Schedule')}</label><input id="ecS" name="schedule" class="field" dir="auto" value="${esc(c.schedule || '')}"></div></div>
       <div><label class="block text-xs font-bold mb-1" for="ecL">${tt('Meeting link')}</label><input id="ecL" type="url" name="meeting_link" class="field" dir="ltr" value="${esc(c.meeting_link || '')}"></div>
       <div class="flex justify-end gap-2 pt-2"><button type="button" class="btn btn-sec" data-close>${tt('Cancel')}</button><button class="btn btn-pri">${tt('Save changes')}</button></div></form>`);
-    $('#editCohort').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await api('/api/admin/cohorts/' + c.id, { method: 'PATCH', body: formData(e.target) }); closeModal(); toast(t('Cohort updated')); await adminCohorts(); }); });
+    $('#editCohort').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await api('/api/admin/cohorts/' + c.id, { method: 'PATCH', body: formData(e.target) }); closeModal(); toast(t('Phase updated')); await adminCohorts(); }); });
+  }));
+}
+
+const CIA = [
+  ['fa-user-lock', 'Confidentiality', 'Only the right people can see the data.', ['Passwords are stored scrambled (hashed), never as plain text.', 'Sign-in pauses after 5 wrong passwords for 15 minutes.', 'Students and instructors only see phases of the tracks you give them.', 'Students see only their own grades; instructors only the phases they teach.', 'Only the academy website can talk to the server, and all traffic is encrypted (HTTPS).']],
+  ['fa-scale-balanced', 'Integrity', 'Data stays correct, and every change is traceable.', ['Important actions are written to the activity log below: who, what, when and from where.', 'Grade changes record the old and the new score.', 'Changing a password or a role signs that person out on every device.', 'Unsafe links are refused, and points can never drop below a score already given.']],
+  ['fa-server', 'Availability', 'The portal stays up and the data can be recovered.', ['Runs on Vercel and MongoDB Atlas, online around the clock.', 'Download a full backup any time (passwords are never included).', 'Sign-ups, sign-ins and voting are rate-limited to stop flooding.', 'Works on phones and slow connections.']]
+];
+async function adminSecurity() {
+  let q = '', log = await api('/api/admin/audit?limit=300');
+  const rows = () => log.rows.length ? log.rows.map(r => `<tr class="border-t border-slate-100 dark:border-slate-800 ${r.action === 'Failed sign-in' ? 'bg-red-50/60 dark:bg-red-950/20' : ''}"><td class="p-3 whitespace-nowrap text-slate-500">${fmtDate(r.at)} <span dir="ltr">${esc((r.at || '').slice(11, 16))}</span></td><td class="p-3"><span class="font-semibold" dir="auto">${esc(r.user_name || '—')}</span>${r.role ? `<span class="block text-xs text-slate-500">${tt(r.role)}</span>` : ''}</td><td class="p-3 font-semibold">${tt(r.action)}</td><td class="p-3 text-slate-600 dark:text-slate-300" dir="auto">${esc(r.target)}${r.detail ? `<span class="block text-xs text-slate-500">${esc(r.detail)}</span>` : ''}</td><td class="p-3 text-xs text-slate-500" dir="ltr">${esc(r.ip)}</td></tr>`).join('') : `<tr><td colspan="5" class="p-6 text-center text-slate-500">${tt('Nothing found.')}</td></tr>`;
+  $('#view').innerHTML = pageHead('Security', 'How the portal protects your data (the CIA triad), what it recorded, and what you should do.', `<button type="button" id="backupBtn" class="btn btn-pri"><i class="fa-solid fa-download"></i> ${tt('Download backup')}</button>`)
+    + `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">${statCard('fa-right-to-bracket', log.signins_24h, 'Sign-ins (24 h)', 'green')}${statCard('fa-triangle-exclamation', log.failed_24h, 'Failed sign-ins (24 h)', log.failed_24h > 10 ? 'red' : log.failed_24h ? 'amber' : 'grey')}${statCard('fa-lock', 'HTTPS', 'Encrypted connection', 'blue')}${statCard('fa-clock-rotate-left', '365', 'Days of activity kept', 'violet')}</div>
+    <div class="grid lg:grid-cols-3 gap-4 mb-6">${CIA.map(([i, h, sub, items]) => `<div class="card p-5"><div class="flex items-center gap-3 mb-2"><span class="w-10 h-10 rounded-xl grid place-items-center tone-blue"><i class="fa-solid ${i}"></i></span><div><h2 class="font-bold">${tt(h)}</h2><p class="text-xs text-slate-500">${tt(sub)}</p></div></div><ul class="space-y-2 mt-3">${items.map(x => `<li class="flex gap-2 text-sm"><i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i><span>${tt(x)}</span></li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="card p-5 mb-6 border-amber-300 dark:border-amber-800"><h2 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-list-check text-amber-500"></i>${tt('Your part (the portal can’t do these for you)')}</h2><ul class="grid md:grid-cols-2 gap-2 text-sm">${['Turn on two-step verification for your GitHub, Vercel and MongoDB accounts.', 'Download a backup every week and keep it somewhere safe — the free database has no automatic backups.', 'Use a long password for your admin account that you use nowhere else.', 'Deactivate the accounts of people who leave the academy, and remove track access they no longer need.'].map(x => `<li class="flex gap-2"><i class="fa-regular fa-square text-amber-500 mt-0.5"></i><span>${tt(x)}</span></li>`).join('')}</ul></div>
+    <div class="card overflow-hidden"><div class="p-4 flex flex-wrap items-center gap-3 border-b border-slate-200 dark:border-slate-800"><div class="flex-1 min-w-[200px]"><h2 class="font-bold">${tt('Activity log')}</h2><p class="text-xs text-slate-500">${tt('Latest 300 actions. Failed sign-ins are highlighted.')}</p></div><label class="relative"><i class="fa-solid fa-magnifying-glass absolute start-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i><input id="auditQ" type="search" class="field !py-2 !ps-9 !w-64 max-w-full" placeholder="${tt('Search person or action')}" aria-label="${tt('Search person or action')}"></label></div>
+      <div class="overflow-x-auto max-h-[70vh]"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950 text-xs text-slate-500 sticky top-0"><tr><th class="p-3 text-start">${tt('When')}</th><th class="p-3 text-start">${tt('Who')}</th><th class="p-3 text-start">${tt('Action')}</th><th class="p-3 text-start">${tt('Details')}</th><th class="p-3 text-start">${tt('Network address')}</th></tr></thead><tbody id="auditRows">${rows()}</tbody></table></div></div>`;
+  let h;
+  $('#auditQ').addEventListener('input', e => { q = e.target.value.trim(); clearTimeout(h); h = setTimeout(async () => { try { log = await api('/api/admin/audit?limit=300' + (q ? '&q=' + encodeURIComponent(q) : '')); $('#auditRows').innerHTML = rows(); } catch (err) { toast(err.message); } }, 350); });
+  $('#backupBtn').addEventListener('click', e => busy(e.currentTarget, async () => {
+    const data = await api('/api/admin/backup');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = `fekra-portal-backup-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast(t('Backup downloaded — keep it somewhere safe'));
   }));
 }
 
 async function adminLeads() {
   const leads = await api('/api/leads');
-  $('#view').innerHTML = `<h1 class="text-2xl font-extrabold mb-1">${tt('Website leads')}</h1><p class="text-slate-500 mb-4">${tt('Enquiries sent to the API from the website.')}</p>
-    <div class="card overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950"><tr><th class="p-3 text-start">${tt('Name')}</th><th class="p-3 text-start">${tt('Phone')}</th><th class="p-3 text-start">${tt('Email')}</th><th class="p-3 text-start">${tt('Course')}</th><th class="p-3 text-start">${tt('Date')}</th></tr></thead><tbody>
-    ${leads.map(l => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="p-3 font-semibold" dir="auto">${esc(l.name)}</td><td class="p-3 whitespace-nowrap" dir="ltr" style="text-align:start">${esc(l.phone)}</td><td class="p-3 break-all" dir="ltr" style="text-align:start">${esc(l.email)}</td><td class="p-3" dir="auto">${esc(l.course)}</td><td class="p-3 whitespace-nowrap">${fmtDate(l.created_at)}</td></tr>`).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-500">${tt('No leads yet.')}</td></tr>`}
+  $('#view').innerHTML = pageHead('Website leads', 'Enquiries sent from the website.')
+    + `<div class="card overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950 text-xs text-slate-500"><tr><th class="p-3 text-start">${tt('Name')}</th><th class="p-3 text-start">${tt('Phone')}</th><th class="p-3 text-start">${tt('Email')}</th><th class="p-3 text-start">${tt('Course')}</th><th class="p-3 text-start">${tt('Date')}</th></tr></thead><tbody>
+    ${leads.map(l => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="p-3 font-semibold" dir="auto">${esc(l.name)}</td><td class="p-3 whitespace-nowrap" dir="ltr" style="text-align:start">${l.phone ? `<a class="text-blue-600" href="${esc(waLink(l.phone))}" target="_blank" rel="noopener">${esc(l.phone)}</a>` : ''}</td><td class="p-3 break-all" dir="ltr" style="text-align:start">${esc(l.email)}</td><td class="p-3" dir="auto">${esc(l.course)}</td><td class="p-3 whitespace-nowrap">${fmtDate(l.created_at)}</td></tr>`).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-500">${tt('No leads yet.')}</td></tr>`}
     </tbody></table></div>`;
 }
 
