@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise Campus Network Simulator | Fekra Tech</title>
+<link rel="icon" href="../../favicon.ico">
+<link rel="stylesheet" href="../demo.css">
+<style>
+  svg { display: block; width: 100%; min-width: 760px; height: auto; }
+  .link { stroke: #475569; stroke-width: 3; }
+  .hit { stroke: transparent; stroke-width: 18; cursor: pointer; }
+  .link.down { stroke: var(--bad); stroke-dasharray: 8 7; }
+  .link.path { stroke: var(--ok); stroke-width: 5; }
+  .node rect { fill: #1e293b; stroke: #64748b; stroke-width: 1.5; }
+  .node text { fill: #e2e8f0; font: 600 13px Inter, sans-serif; text-anchor: middle; }
+  .node .small { fill: #94a3b8; font-size: 10.5px; font-weight: 500; }
+  .node.device { cursor: pointer; }
+  .node.down rect { stroke: var(--bad); fill: #3f0d18; }
+  .node.active rect { stroke: var(--ok); stroke-width: 3; }
+  #packet { fill: #facc15; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../../portfolio.html">&larr; Back to Portfolio</a><span class="sub" style="margin:0">Browser simulation of the Cisco design</span></div>
+  <h1>High-Availability Enterprise Campus Network</h1>
+  <p class="sub">Pick two endpoints and send a ping. Click any cable, core switch or access switch to cut it, then ping again to watch the traffic fail over. Access lists keep HR, Engineering and Guest apart.</p>
+
+  <div class="panel">
+    <div class="row">
+      <label>Source <select id="src"></select></label>
+      <label>Destination <select id="dst"></select></label>
+      <button id="ping">Send ping</button>
+      <button id="reset" class="ghost">Restore all links</button>
+    </div>
+    <p id="result" aria-live="polite" style="margin:14px 0 0;font-weight:600">Ready.</p>
+    <p id="hops" class="sub" style="margin:0"></p>
+  </div>
+
+  <div class="panel scroll" style="margin-top:16px"><svg id="map" viewBox="0 0 960 520" role="img" aria-label="Campus network topology"></svg></div>
+
+  <h2>Addressing and access policy</h2>
+  <div class="panel scroll">
+    <table>
+      <tr><th>VLAN</th><th>Department</th><th>Subnet</th><th>HSRP gateway</th><th>Policy</th></tr>
+      <tr><td>10</td><td>HR</td><td>192.168.10.0/24</td><td>192.168.10.1</td><td>No access to Engineering</td></tr>
+      <tr><td>20</td><td>Engineering</td><td>192.168.20.0/24</td><td>192.168.20.1</td><td>No access to HR</td></tr>
+      <tr><td>30</td><td>Guest</td><td>192.168.30.0/24</td><td>192.168.30.1</td><td>Internet only</td></tr>
+      <tr><td>99</td><td>Servers</td><td>192.168.99.0/24</td><td>192.168.99.1</td><td>Open to HR and Engineering</td></tr>
+    </table>
+  </div>
+
+  <h2>Cisco IOS configurations</h2>
+  <div class="panel">
+    <div class="row">
+      <label>Device
+        <select id="cfg">
+          <option value="core1">CORE-1</option><option value="core2">CORE-2</option>
+          <option value="acc1">ACC-1</option><option value="acc2">ACC-2</option><option value="acc3">ACC-3</option>
+          <option value="edge">R-EDGE</option>
+        </select>
+      </label>
+      <a id="dl" class="btn ghost" download>Download .txt</a>
+    </div>
+    <pre id="cfgText">Loading…</pre>
+  </div>
+</div>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+// id: [x, y, label, detail, type, vlan]
+const nodes = {
+  net:   [480, 40,  'Internet', '203.0.113.0/30', 'net'],
+  edge:  [480, 120, 'R-EDGE', 'NAT + OSPF', 'router'],
+  core1: [320, 220, 'CORE-1', 'HSRP active', 'switch'],
+  core2: [640, 220, 'CORE-2', 'HSRP standby', 'switch'],
+  acc1:  [160, 340, 'ACC-1', 'Access', 'switch'],
+  acc2:  [480, 340, 'ACC-2', 'Access', 'switch'],
+  acc3:  [800, 340, 'ACC-3', 'Access', 'switch'],
+  hr1:   [90, 460,  'HR-PC1', '192.168.10.11', 'host', 10],
+  eng1:  [230, 460, 'ENG-PC1', '192.168.20.11', 'host', 20],
+  eng2:  [410, 460, 'ENG-PC2', '192.168.20.12', 'host', 20],
+  guest: [550, 460, 'GUEST', '192.168.30.11', 'host', 30],
+  hr2:   [730, 460, 'HR-PC2', '192.168.10.12', 'host', 10],
+  srv:   [870, 460, 'SERVER', '192.168.99.10', 'host', 99],
+};
+const links = [
+  ['net','edge'], ['edge','core1'], ['edge','core2'], ['core1','core2'],
+  ['core1','acc1'], ['core1','acc2'], ['core1','acc3'], ['core2','acc1'], ['core2','acc2'], ['core2','acc3'],
+  ['acc1','hr1'], ['acc1','eng1'], ['acc2','eng2'], ['acc2','guest'], ['acc3','hr2'], ['acc3','srv'],
+].map(([a, b]) => ({ a, b, up: true }));
+const down = new Set();
+const $ = id => document.getElementById(id);
+let timer;
+
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  parent.appendChild(e);
+  return e;
+}
+
+const map = $('map');
+links.forEach(l => {
+  const [x1, y1] = nodes[l.a], [x2, y2] = nodes[l.b];
+  l.line = el('line', { x1, y1, x2, y2, class: 'link' }, map);
+  const hit = el('line', { x1, y1, x2, y2, class: 'hit' }, map);
+  hit.addEventListener('click', () => { l.up = !l.up; refresh(); });
+});
+Object.entries(nodes).forEach(([id, n]) => {
+  const [x, y, label, detail, type] = n;
+  const g = el('g', { class: 'node' + (type === 'switch' ? ' device' : '') }, map);
+  el('rect', { x: x - 56, y: y - 24, width: 112, height: 48, rx: 10 }, g);
+  el('text', { x, y: y - 2 }, g).textContent = label;
+  el('text', { x, y: y + 14, class: 'small' }, g).textContent = detail;
+  if (type === 'switch') g.addEventListener('click', () => { down.has(id) ? down.delete(id) : down.add(id); refresh(); });
+  n.g = g;
+});
+const packet = el('circle', { id: 'packet', r: 8, cx: -20, cy: -20 }, map);
+
+function refresh() {
+  clearInterval(timer);
+  packet.setAttribute('cx', -20);
+  links.forEach(l => l.line.setAttribute('class', 'link' + (l.up && !down.has(l.a) && !down.has(l.b) ? '' : ' down')));
+  Object.entries(nodes).forEach(([id, n]) => {
+    n.g.classList.toggle('down', down.has(id));
+    n.g.classList.remove('active');
+  });
+  $('result').textContent = 'Ready.';
+  $('result').className = '';
+  $('hops').textContent = '';
+}
+
+// Shortest path; only switches and the edge router forward traffic.
+function route(from, to) {
+  const queue = [[from]], seen = new Set([from]);
+  while (queue.length) {
+    const path = queue.shift(), last = path[path.length - 1];
+    if (last === to) return path;
+    if (last !== from && !['switch', 'router'].includes(nodes[last][4])) continue;
+    for (const l of links) {
+      if (!l.up || (l.a !== last && l.b !== last)) continue;
+      const next = l.a === last ? l.b : l.a;
+      if (!seen.has(next) && !down.has(next)) { seen.add(next); queue.push([...path, next]); }
+    }
+  }
+  return null;
+}
+
+function aclDeny(a, b) {
+  if (a === 30 && b) return 'ACL GUEST-IN: guests can only reach the Internet.';
+  if (b === 30 && a) return 'ACL GUEST-IN: the guest reply to an internal host is dropped.';
+  if ((a === 10 && b === 20) || (a === 20 && b === 10)) return 'ACL: HR and Engineering are isolated from each other.';
+  return null;
+}
+
+function simulate(src, dst) {
+  const a = nodes[src][5], b = dst === 'net' ? null : nodes[dst][5];
+  if (src === dst) return { ok: false, reason: 'Choose two different endpoints.' };
+  if (a === b) {
+    const path = route(src, dst);
+    return path ? { ok: true, path, note: `Same VLAN ${a}: switched at layer 2.` } : { ok: false, reason: 'Destination unreachable: no working path.' };
+  }
+  for (const gw of ['core1', 'core2']) {
+    if (down.has(gw)) continue;
+    const first = route(src, gw), second = route(gw, dst);
+    if (!first || !second) continue;
+    const deny = aclDeny(a, b);
+    if (deny) return { ok: false, path: first, reason: deny };
+    return { ok: true, path: first.concat(second.slice(1)), note: `Routed by ${nodes[gw][2]}` + (gw === 'core2' ? ' (HSRP failover).' : '.') };
+  }
+  return { ok: false, reason: 'Destination unreachable: no gateway has a working path.' };
+}
+
+function ping() {
+  refresh();
+  const r = simulate($('src').value, $('dst').value);
+  const finish = () => {
+    $('result').textContent = r.ok ? `Reply received. ${r.note}` : r.reason;
+    $('result').className = r.ok ? 'ok' : 'bad';
+  };
+  if (!r.path) return finish();
+  $('hops').textContent = 'Path: ' + r.path.map(id => nodes[id][2]).join(' → ');
+  $('result').textContent = 'Sending…';
+  let i = 0;
+  const step = () => {
+    if (i >= r.path.length) { clearInterval(timer); return finish(); }
+    const id = r.path[i], n = nodes[id];
+    packet.setAttribute('cx', n[0]); packet.setAttribute('cy', n[1] - 24);
+    n.g.classList.add('active');
+    if (i) links.find(l => (l.a === id && l.b === r.path[i - 1]) || (l.b === id && l.a === r.path[i - 1])).line.classList.add('path');
+    i++;
+  };
+  step();
+  timer = setInterval(step, 350);
+}
+
+Object.entries(nodes).forEach(([id, n]) => {
+  const name = `${n[2]} (${n[3]})`;
+  if (n[4] === 'host') $('src').add(new Option(name, id));
+  if (n[4] === 'host' || n[4] === 'net') $('dst').add(new Option(name, id));
+});
+$('src').value = 'hr1'; $('dst').value = 'srv';
+$('ping').addEventListener('click', ping);
+$('reset').addEventListener('click', () => { links.forEach(l => l.up = true); down.clear(); refresh(); });
+
+async function showConfig() {
+  const url = `configs/${$('cfg').value}.txt`;
+  $('dl').href = url;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error();
+    $('cfgText').textContent = await res.text();
+  } catch { $('cfgText').textContent = 'Could not load this configuration.'; }
+}
+$('cfg').addEventListener('change', showConfig);
+showConfig();
+</script>
+</body>
+</html>

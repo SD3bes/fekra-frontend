@@ -1,0 +1,27 @@
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #020617; --panel: #0f172a; --line: #1e293b; --text: #e2e8f0; --muted: #94a3b8;
+  --accent: #3b82f6; --ok: #10b981; --bad: #f43f5e;
+}
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 Inter, system-ui, sans-serif; }
+a { color: var(--accent); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.top a { text-decoration: none; font-weight: 600; font-size: 14px; }
+h1 { font-size: clamp(24px, 4vw, 34px); line-height: 1.2; margin: 28px 0 8px; }
+h2 { font-size: 18px; margin: 32px 0 12px; }
+.sub { color: var(--muted); max-width: 70ch; margin: 0 0 20px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+label { font-size: 12px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+select, input[type=text] { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font: inherit; min-width: 180px; }
+button, .btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer; text-decoration: none; display: inline-block; }
+button.ghost, .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ok { color: var(--ok); } .bad { color: var(--bad); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); }
+pre { background: #000; border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow: auto; max-height: 420px; font: 12px/1.55 "Fira Code", Consolas, monospace; }

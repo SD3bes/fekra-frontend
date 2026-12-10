@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Money Apparel Brand Guidelines | Fekra Tech</title>
+<link rel="icon" href="assets/monogram.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<style>
+  :root { --bg: #14120f; --panel: #1d1a16; --line: #35302a; --text: #f4efe4; --muted: #b3a994; --accent: #b08d57; }
+  h1, h2, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
+  h1 { font-size: clamp(34px, 6vw, 56px); }
+  h2 { font-size: 28px; margin-top: 44px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+  figure.light img { background: #f4efe4; }
+  figcaption { display: flex; justify-content: space-between; gap: 8px; padding: 10px 14px; font-size: 13px; color: var(--muted); }
+  .swatch { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); color: var(--text); padding: 0; text-align: left; }
+  .swatch i { display: block; height: 110px; }
+  .swatch span { display: block; padding: 10px 14px; font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../../portfolio.html">&larr; Back to Portfolio</a><span class="sub" style="margin:0">Brand manual, version 1.0</span></div>
+  <h1>Old Money Apparel</h1>
+  <p class="sub">An identity built on restraint: classic proportions, natural colours and a monogram that works as small as a button. The voice is calm and confident, never loud.</p>
+
+  <h2>Logo system</h2>
+  <div class="grid">
+    <figure class="light"><img src="assets/monogram.svg" alt="Interlocked O and M monogram inside a double ring"><figcaption>Monogram <a href="assets/monogram.svg" download>SVG</a></figcaption></figure>
+    <figure class="light"><img src="assets/wordmark.svg" alt="Old Money Apparel wordmark"><figcaption>Wordmark <a href="assets/wordmark.svg" download>SVG</a></figcaption></figure>
+    <figure><img src="assets/crest.svg" alt="Crest lockup on navy"><figcaption>Crest lockup <a href="assets/crest.svg" download>SVG</a></figcaption></figure>
+  </div>
+  <p class="sub" style="margin-top:12px">Keep clear space of one quarter of the ring diameter on all sides. Minimum size: 12 mm in print, 32 px on screen. Do not stretch, tilt, add shadows or recolour outside the palette.</p>
+
+  <h2>Colour palette</h2>
+  <div class="grid" id="palette"></div>
+  <p class="sub" id="copied" aria-live="polite">Click a colour to copy its code.</p>
+
+  <h2>Typography</h2>
+  <div class="grid">
+    <div class="panel"><p class="serif" style="font-size:44px;margin:0">Aa Bb Cc 123</p><p class="sub"><b>Cormorant Garamond</b>, 500 and 600. Headlines, logo and campaign lines. Capitals are letter-spaced.</p></div>
+    <div class="panel"><p style="font-size:34px;margin:0">Aa Bb Cc 123</p><p class="sub"><b>Inter</b>, 400 and 600. Body copy, product details and prices.</p></div>
+  </div>
+
+  <h2>Applications</h2>
+  <div class="grid">
+    <figure><img src="assets/tshirt.svg" alt="Ivory t-shirt with a small chest monogram"><figcaption>Essential tee <a href="assets/tshirt.svg" download>SVG</a></figcaption></figure>
+    <figure><img src="assets/tote.svg" alt="Canvas tote bag with monogram"><figcaption>Canvas tote <a href="assets/tote.svg" download>SVG</a></figcaption></figure>
+    <figure><img src="assets/hangtag.svg" alt="Navy hang tag with price"><figcaption>Hang tag <a href="assets/hangtag.svg" download>SVG</a></figcaption></figure>
+    <figure><img src="assets/box.svg" alt="Navy gift box with gold ribbon"><figcaption>Packaging <a href="assets/box.svg" download>SVG</a></figcaption></figure>
+    <figure><img src="assets/social-post.svg" alt="Social post for the autumn collection"><figcaption>Social post <a href="assets/social-post.svg" download>SVG</a></figcaption></figure>
+  </div>
+</div>
+<script>
+[['Heritage Navy', '#14213D'], ['Ivory', '#F4EFE4'], ['Antique Gold', '#B08D57'], ['Racing Green', '#1F3D2B'], ['Claret', '#5E1B24'], ['Ink', '#1C1A17']].forEach(([name, hex]) => {
+  const b = document.createElement('button');
+  b.className = 'swatch';
+  b.innerHTML = `<i style="background:${hex}"></i><span><b>${name}</b><br>${hex}</span>`;
+  b.onclick = async () => {
+    const out = document.getElementById('copied');
+    try { await navigator.clipboard.writeText(hex); out.textContent = `Copied ${hex}.`; }
+    catch { out.textContent = `Colour code: ${hex}`; }
+  };
+  document.getElementById('palette').appendChild(b);
+});
+</script>
+</body>
+</html>

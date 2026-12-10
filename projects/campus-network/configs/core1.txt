@@ -1,0 +1,87 @@
+hostname CORE-1
+ip routing
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,99 root primary
+!
+vlan 10
+ name HR
+vlan 20
+ name ENGINEERING
+vlan 30
+ name GUEST
+vlan 99
+ name SERVERS
+!
+interface range GigabitEthernet0/1 - 2
+ description EtherChannel to CORE-2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface range FastEthernet0/1 - 3
+ description Trunks to access switches
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,99
+!
+interface FastEthernet0/24
+ description Uplink to R-EDGE
+ no switchport
+ ip address 10.0.0.2 255.255.255.252
+!
+ip access-list extended HR-IN
+ deny   ip 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255
+ permit ip any any
+ip access-list extended ENG-IN
+ deny   ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit ip any any
+ip access-list extended GUEST-IN
+ permit udp any eq bootpc any eq bootps
+ deny   ip 192.168.30.0 0.0.0.255 192.168.0.0 0.0.255.255
+ permit ip any any
+!
+interface Vlan10
+ ip address 192.168.10.2 255.255.255.0
+ standby version 2
+ standby 10 ip 192.168.10.1
+ standby 10 priority 110
+ standby 10 preempt
+ ip access-group HR-IN in
+ no shutdown
+!
+interface Vlan20
+ ip address 192.168.20.2 255.255.255.0
+ standby version 2
+ standby 20 ip 192.168.20.1
+ standby 20 priority 110
+ standby 20 preempt
+ ip access-group ENG-IN in
+ no shutdown
+!
+interface Vlan30
+ ip address 192.168.30.2 255.255.255.0
+ standby version 2
+ standby 30 ip 192.168.30.1
+ standby 30 priority 110
+ standby 30 preempt
+ ip access-group GUEST-IN in
+ no shutdown
+!
+interface Vlan99
+ ip address 192.168.99.2 255.255.255.0
+ standby version 2
+ standby 99 ip 192.168.99.1
+ standby 99 priority 110
+ standby 99 preempt
+ no shutdown
+!
+router ospf 1
+ router-id 1.1.1.1
+ passive-interface Vlan10
+ passive-interface Vlan20
+ passive-interface Vlan30
+ passive-interface Vlan99
+ network 10.0.0.0 0.0.0.255 area 0
+ network 192.168.0.0 0.0.255.255 area 0
+!
+end

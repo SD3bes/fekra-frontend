@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Grading Engine | Fekra Tech</title>
+<link rel="icon" href="../../favicon.ico">
+<link rel="stylesheet" href="../demo.css">
+<style>
+  .opt { flex-direction: row; align-items: center; gap: 10px; font-size: 15px; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; margin: 8px 0; cursor: pointer; }
+  .opt:has(input:checked) { border-color: var(--accent); background: #172554; }
+  .score { font-size: 56px; font-weight: 800; margin: 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .cards div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .cards b { display: block; font-size: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../../portfolio.html">&larr; Back to Portfolio</a><a href="grading-engine.zip" download>Download the Python desktop app (.zip)</a></div>
+  <h1>Automated Student Assessment &amp; Grading Engine</h1>
+  <p class="sub">The browser version of the Python + Tkinter + SQLite desktop app: random questions, shuffled options, a countdown, instant grading and class statistics. Results here stay in your browser only.</p>
+
+  <div class="panel" id="stage"></div>
+
+  <h2>Class performance</h2>
+  <div class="cards" id="stats"></div>
+  <div class="panel scroll">
+    <table><thead><tr><th>Student</th><th>Correct</th><th>Score</th><th>Time</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="row" style="margin-top:12px">
+      <button id="export" class="ghost">Export CSV</button>
+      <button id="clear" class="ghost">Clear results</button>
+    </div>
+  </div>
+
+  <h2>Python source</h2>
+  <div class="panel"><pre id="source">Loading…</pre></div>
+</div>
+<script>
+const SIZE = 10, LIMIT = 300, PASS = 60, KEY = 'fekra-grading-results';
+const $ = id => document.getElementById(id);
+let bank = [], timer, memory = [];
+
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || memory; } catch { return memory; } };
+const store = list => { memory = list; try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} };
+
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function make(tag, text, parent, cls) {
+  const e = document.createElement(tag);
+  if (text !== null) e.textContent = text;
+  if (cls) e.className = cls;
+  parent.appendChild(e);
+  return e;
+}
+
+function home() {
+  clearInterval(timer);
+  const s = $('stage'); s.textContent = '';
+  const row = make('div', null, s, 'row');
+  const lab = make('label', 'Student name', row);
+  const input = make('input', null, lab); input.type = 'text'; input.maxLength = 40;
+  const start = make('button', `Start quiz (${SIZE} questions, ${LIMIT / 60} min)`, row);
+  const go = () => input.value.trim() ? quiz(input.value.trim()) : input.focus();
+  start.onclick = go;
+  input.onkeydown = e => { if (e.key === 'Enter') go(); };
+}
+
+function quiz(name) {
+  const items = shuffle(bank).slice(0, SIZE).map(q => {
+    const options = shuffle(q.options);
+    return { ...q, options, answer: options.indexOf(q.options[q.answer]) };
+  });
+  const answers = Array(items.length).fill(null), started = Date.now();
+  let i = 0;
+  const s = $('stage');
+  const elapsed = () => Math.min(LIMIT, Math.floor((Date.now() - started) / 1000));
+  const clockText = () => { const left = LIMIT - elapsed(); return `Time left ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; };
+
+  function finish() {
+    clearInterval(timer);
+    const correct = items.filter((q, n) => answers[n] === q.answer).length;
+    const percent = Math.round(1000 * correct / items.length) / 10, seconds = elapsed();
+    store([...load(), { name, correct, total: items.length, percent, seconds }]);
+    s.textContent = '';
+    make('p', `${percent}%`, s, 'score ' + (percent >= PASS ? 'ok' : 'bad'));
+    make('p', `${percent >= PASS ? 'Passed' : 'Not passed yet'}: ${correct} of ${items.length} correct in ${seconds} s.`, s);
+    items.forEach((q, n) => {
+      if (answers[n] !== q.answer) make('p', `${q.q} Correct answer: ${q.options[q.answer]}`, s, 'sub');
+    });
+    make('button', 'New attempt', s).onclick = home;
+    report();
+  }
+
+  function show() {
+    const q = items[i];
+    s.textContent = '';
+    make('strong', clockText(), s).id = 'clock';
+    make('p', `Question ${i + 1} of ${items.length} · ${q.topic}`, s, 'sub').style.margin = '6px 0';
+    make('h2', q.q, s).style.margin = '0 0 8px';
+    q.options.forEach((text, n) => {
+      const lab = make('label', null, s, 'opt');
+      const radio = make('input', null, lab); radio.type = 'radio'; radio.name = 'a'; radio.checked = answers[i] === n;
+      radio.onchange = () => answers[i] = n;
+      make('span', text, lab);
+    });
+    const row = make('div', null, s, 'row');
+    const prev = make('button', 'Previous', row, 'ghost'); prev.disabled = !i; prev.onclick = () => { i--; show(); };
+    if (i < items.length - 1) make('button', 'Next', row).onclick = () => { i++; show(); };
+    make('button', 'Submit', row, i < items.length - 1 ? 'ghost' : '').onclick = finish;
+  }
+
+  show();
+  timer = setInterval(() => elapsed() >= LIMIT ? finish() : ($('clock').textContent = clockText()), 500);
+}
+
+function report() {
+  const list = load().slice().sort((a, b) => b.percent - a.percent || a.seconds - b.seconds);
+  const n = list.length;
+  const avg = n ? (list.reduce((t, r) => t + r.percent, 0) / n).toFixed(1) : 0;
+  const pass = n ? Math.round(100 * list.filter(r => r.percent >= PASS).length / n) : 0;
+  $('stats').textContent = '';
+  [['Attempts', n], ['Average', avg + '%'], ['Best', (n ? list[0].percent : 0) + '%'], ['Pass rate', pass + '%']].forEach(([k, v]) => {
+    const card = make('div', k, $('stats'));
+    make('b', v, card);
+  });
+  $('rows').textContent = '';
+  list.forEach(r => {
+    const tr = make('tr', null, $('rows'));
+    [r.name, `${r.correct}/${r.total}`, r.percent + '%', r.seconds + ' s'].forEach(v => make('td', v, tr));
+  });
+  if (!n) make('td', 'No attempts yet.', make('tr', null, $('rows'))).colSpan = 4;
+}
+
+$('export').onclick = () => {
+  const cell = v => { let t = String(v); if (/^[=+\-@]/.test(t)) t = "'" + t; return `"${t.replaceAll('"', '""')}"`; };
+  const lines = [['student', 'correct', 'total', 'percent', 'seconds'], ...load().map(r => [r.name, r.correct, r.total, r.percent, r.seconds])];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + lines.map(l => l.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
+  a.download = 'results.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+$('clear').onclick = () => { if (confirm('Delete all results saved in this browser?')) { store([]); report(); } };
+
+report();
+fetch('questions.json').then(r => r.json()).then(data => { bank = data; home(); })
+  .catch(() => $('stage').textContent = 'Could not load the question bank.');
+fetch('grading_engine.py').then(r => r.text()).then(t => $('source').textContent = t)
+  .catch(() => $('source').textContent = 'Could not load the source.');
+</script>
+</body>
+</html>

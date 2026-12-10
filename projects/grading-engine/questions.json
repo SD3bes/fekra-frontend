@@ -1,0 +1,20 @@
+[
+  {"topic": "Basics", "q": "What does print(7 // 2) output?", "options": ["3.5", "3", "4", "1"], "answer": 1},
+  {"topic": "Basics", "q": "Which type does input() return?", "options": ["int", "float", "str", "bool"], "answer": 2},
+  {"topic": "Basics", "q": "What is the result of 2 ** 3?", "options": ["6", "8", "9", "5"], "answer": 1},
+  {"topic": "Basics", "q": "Which one is a valid variable name?", "options": ["2score", "my-score", "my_score", "class"], "answer": 2},
+  {"topic": "Collections", "q": "Which of these is immutable?", "options": ["list", "dict", "set", "tuple"], "answer": 3},
+  {"topic": "Collections", "q": "What does len({1, 1, 2, 3}) return?", "options": ["4", "3", "2", "1"], "answer": 1},
+  {"topic": "Collections", "q": "Which method adds an item to the end of a list?", "options": ["add()", "push()", "append()", "insert_end()"], "answer": 2},
+  {"topic": "Collections", "q": "What is 'Python'[0:3]?", "options": ["Pyt", "Pyth", "yth", "hon"], "answer": 0},
+  {"topic": "Loops", "q": "How many times does 'for i in range(2, 8, 2)' run?", "options": ["2", "3", "4", "6"], "answer": 1},
+  {"topic": "Loops", "q": "Which keyword skips to the next iteration?", "options": ["break", "pass", "skip", "continue"], "answer": 3},
+  {"topic": "Functions", "q": "What does a function return when it has no return statement?", "options": ["0", "False", "None", "An empty string"], "answer": 2},
+  {"topic": "Functions", "q": "Which keyword defines a function?", "options": ["func", "def", "function", "lambda only"], "answer": 1},
+  {"topic": "OOP", "q": "What is __init__ used for?", "options": ["Deleting an object", "Importing a module", "Setting up a new object", "Ending a program"], "answer": 2},
+  {"topic": "OOP", "q": "What does 'self' refer to inside a method?", "options": ["The current object", "The class file", "The parent module", "The return value"], "answer": 0},
+  {"topic": "OOP", "q": "class Dog(Animal): is an example of?", "options": ["Encapsulation", "Inheritance", "Recursion", "Iteration"], "answer": 1},
+  {"topic": "SQL", "q": "Which SQL statement reads rows from a table?", "options": ["GET", "READ", "SELECT", "OPEN"], "answer": 2},
+  {"topic": "SQL", "q": "What does a PRIMARY KEY guarantee?", "options": ["Sorted output", "Each row is uniquely identified", "Encrypted data", "Faster internet"], "answer": 1},
+  {"topic": "Errors", "q": "Which block handles an exception?", "options": ["catch", "except", "error", "rescue"], "answer": 1}
+]
