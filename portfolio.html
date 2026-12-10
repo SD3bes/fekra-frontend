@@ -561,14 +561,14 @@
         <div id="modalVideoContainer" class="hidden rounded-xl overflow-hidden bg-black shadow-lg border border-slate-200 dark:border-slate-800 relative group">
           <div class="w-full bg-black relative flex items-center justify-center min-h-[220px]">
             <video id="modalVideoPlayer" playsinline webkit-playsinline controls preload="auto" class="w-full max-h-[340px] bg-black object-contain">
-              <source id="modalVideoSource" src="" type="video/mp4">
+              <source id="modalVideoSource" type="video/mp4">
               Your browser does not support HTML5 video streaming.
             </video>
           </div>
           <div class="bg-slate-900/95 px-3 sm:px-4 py-2.5 flex items-center justify-between text-xs text-white border-t border-slate-800 flex-wrap gap-2">
             <span class="flex items-center gap-1.5 sm:gap-2 text-slate-300 text-[11px] sm:text-xs">
               <i class="fa-solid fa-circle-play text-blue-400"></i>
-              <a id="modalDirectVideoLink" href="#" target="_blank" class="hover:underline text-cyan-400 font-semibold">Open Direct Video Stream</a>
+              <a id="modalDirectVideoLink" href="#" target="_blank" rel="noopener noreferrer" class="hover:underline text-cyan-400 font-semibold">Open Direct Video Stream</a>
             </span>
           </div>
         </div>

@@ -286,7 +286,7 @@
             <div class="space-y-1 w-full">
               <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 block" data-i18n="lblPricing">Per-Phase Tuition</span>
               <div class="flex items-center justify-center md:justify-end gap-2 flex-wrap">
-                <span class="text-2xl sm:text-3xl font-black text-cyan-600 dark:text-cyan-400 block">4,000 <span class="text-sm font-semibold" data-i18n="curr">EGP</span></span>
+                <span class="block text-[11px] font-bold text-slate-500 dark:text-slate-400" data-i18n="fromPrice">From</span><span class="text-2xl sm:text-3xl font-black text-cyan-600 dark:text-cyan-400 block"><span data-price="online">4,000</span> <span class="text-sm font-semibold" data-i18n="curr">EGP</span></span>
               </div>
               <span class="text-[10px] font-medium text-slate-400 block" data-i18n="sessionsMonth">Charged per 8-session academic phase</span>
             </div>
@@ -332,7 +332,7 @@
             <div class="space-y-1 w-full">
               <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 block" data-i18n="lblPricing">Per-Phase Tuition</span>
               <div class="flex items-center justify-center md:justify-end gap-2 flex-wrap">
-                <span class="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400 block">4,000 <span class="text-sm font-semibold" data-i18n="curr">EGP</span></span>
+                <span class="block text-[11px] font-bold text-slate-500 dark:text-slate-400" data-i18n="fromPrice">From</span><span class="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400 block"><span data-price="online">4,000</span> <span class="text-sm font-semibold" data-i18n="curr">EGP</span></span>
               </div>
               <span class="text-[10px] font-medium text-slate-400 block" data-i18n="sessionsMonth">Charged per 8-session academic phase</span>
             </div>
@@ -378,7 +378,7 @@
             <div class="space-y-1 w-full">
               <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 block" data-i18n="lblPricing">Per-Phase Tuition</span>
               <div class="flex items-center justify-center md:justify-end gap-2 flex-wrap">
-                <span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-200 block">4,000 <span class="text-sm font-semibold" data-i18n="curr">EGP</span></span>
+                <span class="block text-[11px] font-bold text-slate-500 dark:text-slate-400" data-i18n="fromPrice">From</span><span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-200 block"><span data-price="online">4,000</span> <span class="text-sm font-semibold" data-i18n="curr">EGP</span></span>
               </div>
               <span class="text-[10px] font-medium text-slate-400 block" data-i18n="sessionsMonth">Charged per 8-session academic phase</span>
             </div>
@@ -424,7 +424,7 @@
             <div class="space-y-1 w-full">
               <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 block" data-i18n="lblPricing">Per-Phase Tuition</span>
               <div class="flex items-center justify-center md:justify-end gap-2 flex-wrap">
-                <span class="text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400 block">4,000 <span class="text-sm font-semibold" data-i18n="curr">EGP</span></span>
+                <span class="block text-[11px] font-bold text-slate-500 dark:text-slate-400" data-i18n="fromPrice">From</span><span class="text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400 block"><span data-price="online">4,000</span> <span class="text-sm font-semibold" data-i18n="curr">EGP</span></span>
               </div>
               <span class="text-[10px] font-medium text-slate-400 block" data-i18n="sessionsMonth">Charged per 8-session academic phase</span>
             </div>
@@ -470,7 +470,7 @@
             <div class="space-y-1 w-full">
               <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 block" data-i18n="lblPricing">Per-Phase Tuition</span>
               <div class="flex items-center justify-center md:justify-end gap-2 flex-wrap">
-                <span class="text-2xl sm:text-3xl font-black text-pink-500 dark:text-pink-400 block">4,000 <span class="text-sm font-semibold" data-i18n="curr">EGP</span></span>
+                <span class="block text-[11px] font-bold text-slate-500 dark:text-slate-400" data-i18n="fromPrice">From</span><span class="text-2xl sm:text-3xl font-black text-pink-500 dark:text-pink-400 block"><span data-price="online">4,000</span> <span class="text-sm font-semibold" data-i18n="curr">EGP</span></span>
               </div>
               <span class="text-[10px] font-medium text-slate-400 block" data-i18n="sessionsMonth">Charged per 8-session academic phase</span>
             </div>
@@ -634,6 +634,7 @@
 
     const i18n = {
       en: {
+        fromPrice: "From",
         navHome: "Home", navTracks: "Tracks & Prices", navPortfolio: "Portfolio", navTools: "Tools", navServices: "Services (-30%)", navTeam: "Team", navPortal: "Portal", navContact: "Contact Us",
         ptTitle: "Price Table",
         ptSub: "Course prices are per phase (8 sessions). Services are priced per project.",
@@ -694,6 +695,7 @@
         rightsText: "© 2026 Fekra Tech Academy. All rights reserved."
       },
       ar: {
+        fromPrice: "تبدأ من",
         navHome: "الرئيسية", navTracks: "المسارات والأسعار", navPortfolio: "معرض المشاريع", navTools: "الأدوات", navServices: "الخدمات (-30%)", navTeam: "فريقنا", navPortal: "البوابة", navContact: "تواصل معانا",
         ptTitle: "جدول الأسعار",
         ptSub: "أسعار الكورسات للمرحلة الواحدة (8 حصص). الخدمات بسعر المشروع.",
@@ -757,8 +759,8 @@
 
     const courseData = {
       vibe: {
-        price: { en: "4,000 EGP / Phase", ar: "4,000 ج.م / مرحلة" },
-        numericPrice: "4,000 EGP / Phase (8 Sessions)",
+        price: { en: "From 4,000 EGP / Phase", ar: "تبدأ من 4,000 ج.م / مرحلة" },
+        numericPrice: "From 4,000 EGP / Phase (8 Sessions)",
         en: {
           title: "Vibe Coding & AI-Native Development",
           desc: "Architect, build, debug, and deploy production software at 10x velocity using agentic AI toolchains and strict verification rules.",
@@ -781,8 +783,8 @@
         }
       },
       programming: {
-        price: { en: "4,000 EGP / Phase", ar: "4,000 ج.م / مرحلة" },
-        numericPrice: "4,000 EGP / Phase (8 Sessions)",
+        price: { en: "From 4,000 EGP / Phase", ar: "تبدأ من 4,000 ج.م / مرحلة" },
+        numericPrice: "From 4,000 EGP / Phase (8 Sessions)",
         en: {
           title: "Programming Masterclass",
           desc: "Our flagship track taking students across age groups from core algorithmic thinking to production full-stack systems and hardware.",
@@ -805,8 +807,8 @@
         }
       },
       cyber: {
-        price: { en: "4,000 EGP / Phase", ar: "4,000 ج.م / مرحلة" },
-        numericPrice: "4,000 EGP / Phase (8 Sessions)",
+        price: { en: "From 4,000 EGP / Phase", ar: "تبدأ من 4,000 ج.م / مرحلة" },
+        numericPrice: "From 4,000 EGP / Phase (8 Sessions)",
         en: {
           title: "Cybersecurity",
           desc: "Enter the world of digital defense. Learn to identify vulnerabilities, secure networks, and protect infrastructure.",
@@ -829,8 +831,8 @@
         }
       },
       networking: {
-        price: { en: "4,000 EGP / Phase", ar: "4,000 ج.م / مرحلة" },
-        numericPrice: "4,000 EGP / Phase (8 Sessions)",
+        price: { en: "From 4,000 EGP / Phase", ar: "تبدأ من 4,000 ج.م / مرحلة" },
+        numericPrice: "From 4,000 EGP / Phase (8 Sessions)",
         en: {
           title: "Networking",
           desc: "Become the backbone of IT. Master the hardware and protocols that keep systems running.",
@@ -853,8 +855,8 @@
         }
       },
       design: {
-        price: { en: "4,000 EGP / Phase", ar: "4,000 ج.م / مرحلة" },
-        numericPrice: "4,000 EGP / Phase (8 Sessions)",
+        price: { en: "From 4,000 EGP / Phase", ar: "تبدأ من 4,000 ج.م / مرحلة" },
+        numericPrice: "From 4,000 EGP / Phase (8 Sessions)",
         en: {
           title: "Graphic Design",
           desc: "Transform ideas into stunning visual assets. Master industry-standard design tools, branding, and user experience.",
@@ -1140,6 +1142,15 @@
       .then(r => r.ok ? r.json() : null)
       .then(p => {
         if (!p) return;
+        const from = Number(p.online);
+        if (from > 0) {
+          const text = from.toLocaleString('en-US');
+          Object.values(courseData).forEach(course => {
+            course.price.en = course.price.en.replace(/[\d,]+(?= EGP)/, text);
+            course.price.ar = course.price.ar.replace(/[\d,]+(?= ج)/, text);
+            course.numericPrice = course.numericPrice.replace(/[\d,]+(?= EGP)/, text);
+          });
+        }
         document.querySelectorAll('[data-price]').forEach(el => {
           const v = Number(p[el.dataset.price]);
           if (v > 0) el.textContent = v.toLocaleString('en-US');
