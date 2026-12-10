@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Team role vote | Fekra Tech Academy</title>
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fc,#0b1120);--card:light-dark(#fff,#111a2e);--ink:light-dark(#0f172a,#e2e8f0);--mut:light-dark(#5b6476,#94a3b8);--line:light-dark(#e2e8f0,#1e293b);--blue:#2563eb;--soft:light-dark(#eaf1ff,#14244a);--ok:light-dark(#047857,#6ee7b7);--bad:light-dark(#b91c1c,#fca5a5)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{background:var(--blue);color:#fff;padding-bottom:64px}
+.brand{display:flex;align-items:center;gap:10px;font:900 18px Orbitron,Inter,sans-serif;letter-spacing:.04em;color:#fff;text-decoration:none}
+.brand img{height:34px;width:auto;background:#fff;border-radius:8px;padding:3px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:.5em 0 .3em;text-wrap:balance}
+header p{max-width:64ch;margin:0;color:#dbe7ff}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:-40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+h2{font-size:22px;margin:0 0 4px}
+.mut{color:var(--mut);font-size:14px;margin:0}
+form.card{align-self:start}
+.layout{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:start}
+.layout>form{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+#board .dept:first-of-type{margin-top:16px}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+:focus-visible{outline:3px solid #2563eb66;outline-offset:1px}
+.rank{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;margin-top:10px}
+.rank b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--blue);font-size:14px}
+button{font:700 15px Inter,sans-serif;border:0;border-radius:10px;min-height:44px;padding:10px 18px;cursor:pointer}
+.pri{background:var(--blue);color:#fff;width:100%;margin-top:20px;min-height:50px;font-size:16px}.pri:disabled{opacity:.6;cursor:wait}
+.ghost{background:var(--soft);color:var(--blue);min-height:38px;padding:6px 12px;font-size:13px}
+.danger{background:transparent;color:var(--bad);min-height:34px;padding:4px 8px;font-size:13px}
+.status{margin:12px 0 0;font-size:15px;min-height:1.4em;font-weight:600}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+.dept{margin-top:36px}
+.dept h3{font-size:20px;margin:0;display:flex;align-items:center;gap:10px}
+.dept h3 span{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}
+.role{border-top:4px solid var(--c);display:flex;flex-direction:column}
+.role h4{font-size:17px;margin:0;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.meta span{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.role ul{margin:6px 0 0;padding-inline-start:18px;font-size:14px}
+.sk{font-size:13px;color:var(--mut);margin:8px 0 0}
+.role .foot{margin-top:auto;padding-top:12px}
+.closed{background:light-dark(#fff4d6,#3a2c05);color:light-dark(#8a5a00,#ffd27a);border-radius:12px;padding:14px 16px;font-weight:600;margin-top:12px}
+#admin{display:none}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--blue)}
+.trow{padding:12px 0;border-top:1px solid var(--line)}
+.trow:first-child{border-top:0}
+.trow .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--blue);white-space:nowrap}
+.pill.warn{background:light-dark(#fff4d6,#3a2c05);color:light-dark(#8a5a00,#ffd27a)}
+.who{font-size:13px;color:var(--mut);margin-top:4px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+footer{color:var(--mut);font-size:13px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}.layout>form{position:static;max-height:none}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <a class="brand" href="./index.html"><img src="./logo-main.png" alt="">FEKRA TECH</a>
+  <h1>Which academy role do you want to take?</h1>
+  <p>Read the positions below, then choose up to three in order of preference. You don't need an account. If you change your mind, send the form again with the same WhatsApp number and your new picks replace the old ones.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <div class="top">
+    <section class="card" id="admin" aria-labelledby="ah">
+      <div class="row"><h2 id="ah">Results <span class="mut" id="acount"></span></h2>
+        <span><button class="ghost" id="toggle" type="button"></button> <button class="ghost" id="csv" type="button">Download CSV</button></span></div>
+      <p class="mut">Only you see this, because you're signed in to the portal as admin. 1st pick = 3 points, 2nd = 2, 3rd = 1.</p>
+      <div class="cols">
+        <div><h3 style="margin:0 0 4px;font-size:16px">By role</h3><div id="tally"></div></div>
+        <div><h3 style="margin:0 0 4px;font-size:16px">Ballots</h3>
+          <table class="stack"><thead><tr><th>Name</th><th>Picks</th><th>Hours</th><th></th></tr></thead><tbody id="ballots"></tbody></table></div>
+      </div>
+    </section>
+
+    <div class="layout">
+    <form class="card" id="ballot" novalidate>
+      <h2>Your ballot</h2>
+      <p class="mut">Takes about two minutes.</p>
+      <div id="closedMsg" class="closed" hidden>Voting is closed. Thank you — leadership will share the results.</div>
+      <label for="nm">Full name</label>
+      <input id="nm" autocomplete="name" maxlength="80" required>
+      <label for="ph">WhatsApp number</label>
+      <input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="010XXXXXXXX" required>
+      <label id="pl">Your picks <span class="mut" style="font-weight:400">(at least the first)</span></label>
+      <div class="rank"><b>1</b><select id="c1" aria-labelledby="pl" required><option value="">Loading roles…</option></select></div>
+      <div class="rank"><b>2</b><select id="c2" aria-label="Second choice"></select></div>
+      <div class="rank"><b>3</b><select id="c3" aria-label="Third choice"></select></div>
+      <label for="hrs">Hours per week you can give</label>
+      <select id="hrs"><option value="">Choose…</option></select>
+      <label for="why">Why you'd be good at your first pick <span class="mut" style="font-weight:400">(optional)</span></label>
+      <textarea id="why" rows="3" maxlength="600" placeholder="Experience, skills, what you'd do in the first month"></textarea>
+      <button class="pri" id="save" type="submit">Send my ballot</button>
+      <p class="status" id="st" role="status" aria-live="polite"></p>
+    </form>
+    <div id="board"><p class="mut">Loading the positions…</p></div>
+    </div>
+  </div>
+</div></main>
+<footer class="band"><div class="wrap">Fekra Tech Academy · team role vote. The founder &amp; CEO seat isn't part of this vote. Hours are estimates for a month when cohorts are running.</div></footer>
+
+<script>
+{
+const PRODUCTION_API = 'https://fekra-backend-roan.vercel.app';
+const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+let stored = null; try { stored = localStorage.getItem('fekraApi'); } catch {}
+const API = (isLocal && stored) || (isLocal ? 'http://localhost:3001' : PRODUCTION_API);
+const COLORS = { 'Leadership': '#1d4ed8', 'Academics & Teaching': '#7c3aed', 'Operations & Student Success': '#0891b2', 'Technology & Platform': '#0f766e', 'Growth & Marketing': '#db2777' };
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sels = ['#c1', '#c2', '#c3'].map(s => $(s));
+let ROLES = [], open = true, token = null, results = null;
+try { token = localStorage.getItem('fekraToken'); } catch {}
+
+async function call(path, opts = {}) {
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const r = await fetch(API + path, { ...opts, signal: ctrl.signal, headers: { 'Content-Type': 'application/json', ...(opts.auth && token ? { Authorization: 'Bearer ' + token } : {}) } });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(data.error || 'Something went wrong. Try again.'), { status: r.status });
+    return data;
+  } catch (e) { if (e.name === 'AbortError' || e instanceof TypeError) throw new Error("Can't reach the server. Check your internet and try again."); throw e; }
+  finally { clearTimeout(t); }
+}
+function say(msg, kind) { const s = $('#st'); s.textContent = msg; s.className = 'status ' + (kind || ''); }
+
+function render() {
+  const opts = ROLES.map(r => `<option value="${esc(r.id)}">${esc(r.title)}</option>`).join('');
+  sels.forEach((s, i) => { const v = s.value; s.innerHTML = `<option value="">${i ? 'Optional' : 'Choose your first pick'}</option>` + opts; s.value = v; });
+  const depts = [...new Set(ROLES.map(r => r.department))];
+  $('#board').innerHTML = `<h2>All positions (${ROLES.length})</h2><p class="mut">Tap "Pick this role" to add it to your ballot.</p>` + depts.map(d => `<section class="dept" style="--c:${COLORS[d] || '#2563eb'}"><h3><span></span>${esc(d)}</h3><div class="grid">${ROLES.filter(r => r.department === d).map(r => `
+    <article class="card role" style="--c:${COLORS[d] || '#2563eb'}"><h4>${esc(r.title)}</h4>
+      <div class="meta"><span>Reports to: ${esc(r.reports_to)}</span><span>${Number(r.seats)} seat${r.seats > 1 ? 's' : ''}</span><span>${esc(r.hours)} h/week</span></div>
+      <ul>${r.duties.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p class="sk"><b>Good fit:</b> ${esc(r.fit)}</p>
+      <div class="foot">${open ? `<button type="button" class="ghost" data-pick="${esc(r.id)}">Pick this role</button>` : ''}</div></article>`).join('')}</div></section>`).join('');
+}
+
+function setOpen(v) {
+  open = v; $('#closedMsg').hidden = v;
+  [...$('#ballot').elements].forEach(el => el.disabled = !v);
+}
+
+async function load() {
+  try {
+    const d = await call('/api/role-vote');
+    ROLES = d.roles;
+    $('#hrs').innerHTML = '<option value="">Choose…</option>' + d.hours.map(h => `<option>${esc(h)}</option>`).join('');
+    setOpen(d.open); render();
+  } catch (e) {
+    $('#board').innerHTML = `<p class="status bad" style="margin-top:28px">${esc(e.message)} <button class="ghost" type="button" id="retry">Retry</button></p>`;
+    $('#retry').onclick = load;
+  }
+  if (token) loadResults();
+}
+
+async function loadResults() {
+  try { results = await call('/api/admin/role-vote', { auth: true }); } catch { return; }
+  $('#admin').style.display = 'block';
+  setOpen(results.open);
+  $('#toggle').textContent = results.open ? 'Close voting' : 'Reopen voting';
+  $('#acount').textContent = `· ${results.ballots.length} ballot${results.ballots.length === 1 ? '' : 's'}`;
+  const rows = ROLES.map(r => ({ r, t: results.tally[r.id] || { points: 0, votes: [] } })).sort((a, b) => b.t.points - a.t.points);
+  const max = Math.max(1, ...rows.map(x => x.t.points));
+  $('#tally').innerHTML = rows.map(({ r, t }) => `<div class="trow"><div class="h"><b style="font-size:14px">${esc(r.title)}</b><span class="pill ${t.votes.length ? '' : 'warn'}">${t.votes.length ? t.points + ' pts' : 'No one yet'}</span></div>
+    <div class="bar"><i style="width:${Math.round(100 * t.points / max)}%"></i></div>${t.votes.length ? `<div class="who">${t.votes.map(v => esc(`${v.name} (#${v.rank}${v.hours ? ', ' + v.hours + ' h' : ''})`)).join(' · ')}</div>` : ''}</div>`).join('');
+  $('#ballots').innerHTML = results.ballots.length ? results.ballots.map(b => `<tr><td><b>${esc(b.name)}</b><div class="who">+${esc(b.phone)}</div>${b.why ? `<div class="who">${esc(b.why)}</div>` : ''}</td>
+    <td>${b.choices.map((c, i) => `${i + 1}. ${esc(results.titles[c] || c)}`).join('<br>')}</td><td>${esc(b.hours || '—')}</td>
+    <td><button class="danger" type="button" data-del="${Number(b.id)}" aria-label="Remove ballot from ${esc(b.name)}">Remove</button></td></tr>`).join('')
+    : '<tr><td colspan="4" class="mut">No ballots yet. Share this page\'s link with the team.</td></tr>';
+}
+
+document.addEventListener('click', async e => {
+  const p = e.target.closest('[data-pick]');
+  if (p) {
+    const id = p.dataset.pick, title = ROLES.find(r => r.id === id)?.title;
+    if (sels.some(s => s.value === id)) say('That role is already on your ballot.');
+    else { const free = sels.find(s => !s.value); if (free) { free.value = id; say(`Added "${title}" as pick ${sels.indexOf(free) + 1}.`, 'ok'); } else say('You already have three picks. Change one in the ballot first.', 'bad'); }
+    $('#ballot').scrollIntoView({ block: 'start' });
+    return;
+  }
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    if (del.dataset.confirm !== '1') { del.dataset.confirm = '1'; del.textContent = 'Confirm remove'; return; }
+    try { await call('/api/admin/role-vote/' + del.dataset.del, { method: 'DELETE', auth: true }); loadResults(); } catch (err) { del.textContent = err.message; }
+  }
+});
+
+$('#toggle').addEventListener('click', async () => {
+  try { await call('/api/admin/role-vote', { method: 'PATCH', auth: true, body: JSON.stringify({ open: !results.open }) }); loadResults(); render(); } catch (err) { $('#toggle').textContent = err.message; }
+});
+
+$('#csv').addEventListener('click', () => {
+  if (!results) return;
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = [['Name', 'WhatsApp', 'Pick 1', 'Pick 2', 'Pick 3', 'Hours', 'Why', 'Updated'].map(q).join(',')]
+    .concat(results.ballots.map(b => [b.name, '+' + b.phone, ...[0, 1, 2].map(i => results.titles[b.choices[i]] || ''), b.hours, b.why, b.updated_at].map(q).join(',')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv' }));
+  a.download = 'role-vote.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+$('#ballot').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('#nm').value.trim(), phone = $('#ph').value.trim();
+  const choices = sels.map(s => s.value).filter(Boolean);
+  if (!name) { say('Add your full name.', 'bad'); $('#nm').focus(); return; }
+  if (phone.replace(/\D/g, '').length < 8) { say('Add your WhatsApp number.', 'bad'); $('#ph').focus(); return; }
+  if (!choices.length) { say('Choose at least your first pick.', 'bad'); $('#c1').focus(); return; }
+  if (new Set(choices).size !== choices.length) { say('Each pick must be a different role.', 'bad'); return; }
+  const btn = $('#save'); btn.disabled = true; say('Sending…');
+  try {
+    const r = await call('/api/role-vote', { method: 'POST', body: JSON.stringify({ name, phone, choices, hours: $('#hrs').value, why: $('#why').value.trim() }) });
+    say(r.status === 'updated' ? 'Updated. Your new picks replaced your earlier ballot.' : 'Thank you! Your ballot is in. Send it again with the same number to change your picks.', 'ok');
+    if (token) loadResults();
+  } catch (err) { say(err.message, 'bad'); }
+  finally { btn.disabled = !open; }
+});
+
+load();
+}
+</script>
+</body>
+</html>
