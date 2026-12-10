@@ -239,6 +239,15 @@ const AR = {
   "instapay": "إنستاباي",
   "vodafone_cash": "فودافون كاش",
   "bank_transfer": "تحويل بنكي",
+  "Online (X-Pay)": "أونلاين (X-Pay)",
+  "Pay online": "ادفع أونلاين",
+  "Card details are entered on X-Pay's secure page, not on this site.": "بيانات البطاقة بتتكتب على صفحة X-Pay الآمنة، مش على الموقع.",
+  "Thank you. Your payment will show here as soon as X-Pay confirms it.": "شكراً. الدفعة هتظهر هنا أول ما X-Pay يأكدها.",
+  "Online payment is not available yet.": "الدفع الأونلاين غير متاح حالياً.",
+  "This invoice is already paid.": "الفاتورة دي مدفوعة بالفعل.",
+  "Your payment for this invoice is being confirmed. Please check again later.": "جاري تأكيد دفعتك للفاتورة دي. راجع تاني بعد شوية.",
+  "The payment service did not respond. Please try again.": "خدمة الدفع لم ترد. حاول مرة أخرى.",
+  "Or message the academy on WhatsApp:": "أو ابعت للأكاديمية على واتساب:",
   "Record payment": "تسجيل دفعة",
   "Cancel invoice": "إلغاء الفاتورة",
   "Cancel payment": "إلغاء الدفعة",
@@ -792,8 +801,13 @@ async function start() {
   if (!curriculum) curriculum = await api('/api/lms/curriculum');
   cohorts = await api('/api/lms/cohorts');
   if (me.role === 'admin') { try { pendingCount = (await api('/api/admin/users')).filter(u => u.pending).length; } catch {} }
+  if (route.view === 'home' && me.role === 'student' && new URLSearchParams(location.search).has('paid')) route = { view: 'payments' };
   if (route.view === 'home') route = me.role === 'admin' ? { view: 'admin-home' } : cohorts.length ? { view: 'cohort', id: cohorts[0].id } : { view: 'empty' };
   await show();
+  if (new URLSearchParams(location.search).has('paid')) {
+    history.replaceState(null, '', location.pathname);
+    if (me.role === 'student') toast(t('Thank you. Your payment will show here as soon as X-Pay confirms it.'), 8000);
+  }
   if (me.must_change_password) passwordDialog(true); else maybeWelcome();
   startIdleWatch();
 }
@@ -835,6 +849,7 @@ async function show() {
 
 // ---------------------------------------------------------------- billing
 const MODES = ['private', 'offline', 'online'], METHODS = ['cash', 'instapay', 'vodafone_cash', 'bank_transfer', 'other'];
+const methodName = m => m === 'xpay' ? 'Online (X-Pay)' : m;
 const egp = n => `<bdi dir="ltr">${Number(n).toLocaleString('en-US')} EGP</bdi>`;
 const billPill = s => pill(PILL[{ unpaid: 'grey', partial: 'amber', paid: 'green', overdue: 'red', void: 'grey' }[s]], t(s));
 const billTotals = x => `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">${[['Total billed', x.billed], ['Total paid', x.paid], ['Still to pay', x.outstanding], ['Overdue amount', x.overdue]].map(([l, n]) => `<div class="card p-4"><div class="text-xl font-extrabold ${l === 'Overdue amount' && n ? 'text-red-600' : 'text-slate-900 dark:text-white'}">${egp(n)}</div><div class="text-xs text-slate-500">${tt(l)}</div></div>`).join('')}</div>`;
@@ -867,7 +882,7 @@ async function adminBilling() {
     <div id="invList"></div>
     <h2 class="font-bold mb-2">${tt('Payment history')}</h2>
     ${billTable(['Student', 'Amount', 'Method', 'Reference', 'Received on', ''], d.payments.map(p => billRow([
-      `<bdi>${esc(p.student_name)}</bdi><div class="text-xs text-slate-500">#${p.invoice_id}</div>`, egp(p.amount), tt(p.method), `<bdi>${esc(p.reference)}</bdi>`, fmtDate(p.paid_on),
+      `<bdi>${esc(p.student_name)}</bdi><div class="text-xs text-slate-500">#${p.invoice_id}</div>`, egp(p.amount), tt(methodName(p.method)), `<bdi>${esc(p.reference)}</bdi>`, fmtDate(p.paid_on),
       p.void ? `${billPill('void')}<div class="text-xs text-slate-500" dir="auto">${esc(p.void_reason)}</div>` : `<button type="button" data-voidpay="${p.id}" class="btn btn-sec btn-sm">${tt('Cancel payment')}</button>`])), 'No payments yet.')}`;
   const list = () => {
     const q = $('#billQ').value.trim().toLowerCase(), st = $('#billStatus').value;
@@ -916,10 +931,14 @@ async function studentPayments() {
   $('#view').innerHTML = `<h1 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-5">${tt('Fees and payments')}</h1>
     ${billTotals(d.totals)}
     <h2 class="font-bold mb-2">${tt('Invoices')}</h2>
-    ${billTable(['For', 'Amount', 'Paid', 'Left', 'Due', 'Status'], d.invoices.map(i => billRow([`<div dir="auto">${esc(i.title)}</div><div class="text-xs text-slate-500">#${i.id} · ${tt(i.mode)}</div>`, egp(i.amount), egp(i.paid), egp(i.balance), fmtDate(i.due_date), billPill(i.status)])), 'No invoices yet.')}
+    ${billTable(['For', 'Amount', 'Paid', 'Left', 'Due', 'Status', ...(d.online ? [''] : [])], d.invoices.map(i => billRow([`<div dir="auto">${esc(i.title)}</div><div class="text-xs text-slate-500">#${i.id} · ${tt(i.mode)}</div>`, egp(i.amount), egp(i.paid), egp(i.balance), fmtDate(i.due_date), billPill(i.status), ...(d.online ? [i.balance > 0 ? `<button type="button" data-online="${i.id}" class="btn btn-pri btn-sm whitespace-nowrap"><i class="fa-solid fa-credit-card"></i> ${tt('Pay online')}</button>` : ''] : [])])), 'No invoices yet.')}
     <h2 class="font-bold mb-2">${tt('Payment history')}</h2>
-    ${billTable(['Received on', 'Amount', 'Method', 'Reference'], d.payments.map(p => billRow([fmtDate(p.paid_on), egp(p.amount), tt(p.method), `<bdi>${esc(p.reference)}</bdi>`])), 'No payments yet.')}
-    <p class="text-sm text-slate-500">${tt('To pay, message the academy on WhatsApp:')} ${WA}</p>`;
+    ${billTable(['Received on', 'Amount', 'Method', 'Reference'], d.payments.map(p => billRow([fmtDate(p.paid_on), egp(p.amount), tt(methodName(p.method)), `<bdi>${esc(p.reference)}</bdi>`])), 'No payments yet.')}
+    <p class="text-sm text-slate-500">${d.online ? `${tt("Card details are entered on X-Pay's secure page, not on this site.")} ${tt('Or message the academy on WhatsApp:')}` : tt('To pay, message the academy on WhatsApp:')} ${WA}</p>`;
+  $('#view').querySelectorAll('[data-online]').forEach(b => b.addEventListener('click', () => busy(b, async () => {
+    const { url } = await api(`/api/billing/invoices/${b.dataset.online}/checkout`, { method: 'POST' });
+    location.assign(url);
+  })));
 }
 
 // ---------------------------------------------------------------- shared phase pieces
