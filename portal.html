@@ -205,6 +205,68 @@ const AR = {
   "Cancel": "إلغاء",
   "Save password": "حفظ كلمة المرور",
   "Password updated": "تم تحديث كلمة المرور",
+  "Billing": "الحسابات",
+  "Payments": "المدفوعات",
+  "My payments": "مدفوعاتي",
+  "Fees and payments": "الرسوم والمدفوعات",
+  "Total billed": "إجمالي المطلوب",
+  "Total paid": "إجمالي المدفوع",
+  "Still to pay": "المتبقي",
+  "Overdue amount": "المتأخر",
+  "New invoice": "فاتورة جديدة",
+  "Change prices": "تعديل الأسعار",
+  "Export CSV": "تصدير CSV",
+  "Invoices": "الفواتير",
+  "Payment history": "سجل المدفوعات",
+  "For": "البيان",
+  "Amount": "المبلغ",
+  "Paid": "المدفوع",
+  "Left": "المتبقي",
+  "Due": "تاريخ الاستحقاق",
+  "Method": "طريقة الدفع",
+  "Reference": "رقم العملية",
+  "Received on": "تاريخ الاستلام",
+  "unpaid": "غير مدفوعة",
+  "partial": "مدفوعة جزئياً",
+  "paid": "مدفوعة",
+  "overdue": "متأخرة",
+  "void": "ملغاة",
+  "private": "برايفت",
+  "offline": "جروب أوفلاين",
+  "online": "جروب أونلاين",
+  "other": "أخرى",
+  "cash": "كاش",
+  "instapay": "إنستاباي",
+  "vodafone_cash": "فودافون كاش",
+  "bank_transfer": "تحويل بنكي",
+  "Record payment": "تسجيل دفعة",
+  "Cancel invoice": "إلغاء الفاتورة",
+  "Cancel payment": "إلغاء الدفعة",
+  "Reason for cancelling": "سبب الإلغاء",
+  "Study type": "نوع الدراسة",
+  "Amount (EGP)": "المبلغ (ج.م)",
+  "What is it for?": "الدفع مقابل إيه؟",
+  "Due date (optional)": "تاريخ الاستحقاق (اختياري)",
+  "Staff note (the student does not see it)": "ملاحظة للإدارة (الطالب مش بيشوفها)",
+  "Saved": "تم الحفظ",
+  "No invoices yet.": "لا توجد فواتير بعد.",
+  "No payments yet.": "لا توجد مدفوعات بعد.",
+  "Search by student or description": "ابحث باسم الطالب أو البيان",
+  "All statuses": "كل الحالات",
+  "To pay, message the academy on WhatsApp:": "للدفع، راسل الأكاديمية على واتساب:",
+  "Prices are per phase. Private must be the highest, then offline, then online.": "الأسعار للمرحلة الواحدة. البرايفت الأعلى، ثم الأوفلاين، ثم الأونلاين.",
+  "This records money you already received. It does not charge anyone.": "ده بيسجل فلوس استلمتها فعلاً، ومش بيخصم من أي حد.",
+  "Choose an active student.": "اختر طالباً نشطاً.",
+  "Say what the payment is for.": "اكتب الدفع مقابل إيه.",
+  "Enter the amount as a whole number of pounds.": "اكتب المبلغ كرقم صحيح بالجنيه.",
+  "The due date is not a valid date.": "تاريخ الاستحقاق غير صحيح.",
+  "Choose how it was paid.": "اختر طريقة الدفع.",
+  "Choose the date the money was received.": "اختر تاريخ استلام الفلوس.",
+  "That is more than what is still owed, or the invoice was cancelled.": "المبلغ أكبر من المتبقي، أو الفاتورة ملغاة.",
+  "Only an invoice with no payments can be cancelled. Cancel its payments first.": "لا يمكن إلغاء فاتورة عليها مدفوعات. ألغِ المدفوعات أولاً.",
+  "Give a reason.": "اكتب السبب.",
+  "Enter a whole number of pounds for each price.": "اكتب كل سعر كرقم صحيح بالجنيه.",
+  "Private must cost more than offline, and offline more than online.": "البرايفت لازم يكون أغلى من الأوفلاين، والأوفلاين أغلى من الأونلاين.",
   // roles / statuses
   "student": "طالب", "instructor": "مدرب", "admin": "مسؤول",
   "planned": "مخطط لها", "active": "جارية", "completed": "منتهية",
@@ -731,9 +793,10 @@ function renderNav() {
   $('#adminNav').innerHTML = me.role === 'admin' ? `<p class="nav-label">${tt('Admin')}</p>
     ${navBtn('admin-home', 'fa-gauge-high', 'Dashboard')}${navBtn('admin-phases', 'fa-layer-group', 'Phases & sessions')}
     ${navBtn('admin-users', 'fa-users', 'People & track access', pendingCount ? `<span class="badge" title="${tt('Sign-up requests')}">${pendingCount}</span>` : '')}
+    ${navBtn('admin-billing', 'fa-file-invoice-dollar', 'Billing')}
     ${navBtn('admin-security', 'fa-shield-halved', 'Security')}${navBtn('admin-leads', 'fa-inbox', 'Website leads')}
     <a href="./vote.html" target="_blank" rel="noopener" class="nav-item"><i class="fa-solid fa-check-to-slot w-4 text-center"></i><span class="flex-1 text-start">${tt('Team role vote')}</span><i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 flip"></i></a>
-    <hr class="my-3 border-slate-200 dark:border-slate-800">` : '';
+    <hr class="my-3 border-slate-200 dark:border-slate-800">` : me.role === 'student' ? `${navBtn('payments', 'fa-wallet', 'My payments')}<hr class="my-3 border-slate-200 dark:border-slate-800">` : '';
   const groups = [];
   cohorts.forEach(c => { let g = groups.find(x => x.id === c.track_id); if (!g) groups.push(g = { id: c.track_id, items: [] }); g.items.push(c); });
   $('#cohortNav').innerHTML = groups.length ? groups.map(g => `<div class="mb-2"><p class="flex items-center gap-2 px-3 pt-2 pb-1 text-xs font-bold text-slate-600 dark:text-slate-300"><span class="w-2 h-2 rounded-full shrink-0" style="background:${esc(TR(g.id).color)}"></span><bdi class="truncate">${esc(TR(g.id).name)}</bdi></p>
@@ -750,13 +813,103 @@ async function show() {
   renderNav();
   const v = $('#view');
   v.innerHTML = '<div class="card p-10 text-center text-slate-500"><i class="fa-solid fa-spinner fa-spin text-2xl"></i></div>';
-  const views = { 'admin-home': adminHome, 'admin-users': adminUsers, 'admin-phases': adminCohorts, 'admin-security': adminSecurity, 'admin-leads': adminLeads };
+  const views = { 'admin-home': adminHome, 'admin-users': adminUsers, 'admin-phases': adminCohorts, 'admin-security': adminSecurity, 'admin-billing': adminBilling, 'admin-leads': adminLeads };
   try {
     if (route.view === 'cohort') await (me.role === 'student' ? studentView(route.id) : teachView(route.id));
+    else if (route.view === 'payments' && me.role === 'student') await studentPayments();
     else if (views[route.view] && me.role === 'admin') await views[route.view]();
     else v.innerHTML = `<div class="card p-10 text-center"><i class="fa-solid fa-hourglass-half text-3xl text-blue-600 mb-3"></i><h2 class="text-xl font-bold mb-1">${tt("You're not in a phase yet")}</h2><p class="text-slate-500">${tt(me.role === 'student' ? 'Once the academy enrolls you, your phase appears here.' : 'Once the admin assigns you a phase, it appears here.')}</p><p class="text-sm text-slate-500 mt-4">${tt('Questions? Message the academy on WhatsApp:')} ${WA}</p></div>`;
   } catch (e) { v.innerHTML = `<div class="card p-8 text-center text-red-600">${esc(e.message)}</div>`; }
   scrollTo({ top: 0 });
+}
+
+// ---------------------------------------------------------------- billing
+const MODES = ['private', 'offline', 'online'], METHODS = ['cash', 'instapay', 'vodafone_cash', 'bank_transfer', 'other'];
+const egp = n => `<bdi dir="ltr">${Number(n).toLocaleString('en-US')} EGP</bdi>`;
+const billPill = s => pill(PILL[{ unpaid: 'grey', partial: 'amber', paid: 'green', overdue: 'red', void: 'grey' }[s]], t(s));
+const billTotals = x => `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">${[['Total billed', x.billed], ['Total paid', x.paid], ['Still to pay', x.outstanding], ['Overdue amount', x.overdue]].map(([l, n]) => `<div class="card p-4"><div class="text-xl font-extrabold ${l === 'Overdue amount' && n ? 'text-red-600' : 'text-slate-900 dark:text-white'}">${egp(n)}</div><div class="text-xs text-slate-500">${tt(l)}</div></div>`).join('')}</div>`;
+const billTable = (head, rows, empty) => `<div class="card overflow-x-auto mb-5"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950 text-xs text-slate-500"><tr>${head.map(h => `<th class="p-3 text-start whitespace-nowrap">${h ? tt(h) : ''}</th>`).join('')}</tr></thead><tbody>${rows.join('') || `<tr><td colspan="${head.length}" class="p-6 text-center text-slate-500">${tt(empty)}</td></tr>`}</tbody></table></div>`;
+const billRow = cells => `<tr class="border-t border-slate-100 dark:border-slate-800">${cells.map(c => `<td class="p-3">${c}</td>`).join('')}</tr>`;
+const options = (list, sel) => list.map(v => `<option value="${v}" ${v === sel ? 'selected' : ''}>${tt(v)}</option>`).join('');
+const field = (label, control) => `<label class="block mb-3"><span class="block text-sm font-semibold mb-1">${tt(label)}</span>${control}</label>`;
+const dialogEnd = `<div class="flex gap-2 justify-end mt-4"><button type="button" data-close class="btn btn-sec">${tt('Cancel')}</button><button class="btn btn-pri">${tt('Save')}</button></div></form>`;
+function billForm(title, html, send) {
+  openModal(`<h2 class="text-xl font-bold mb-4">${tt(title)}</h2><form id="billForm">${html}${dialogEnd}`);
+  $('#billForm').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await send(formData(e.target)); closeModal(); toast(t('Saved')); await show(); }); });
+}
+function downloadCsv(name, rows) {
+  const cell = v => { let x = String(v ?? ''); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return `"${x.replace(/"/g, '""')}"`; };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
+  a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+async function adminBilling() {
+  const d = await api('/api/admin/billing');
+  const V = $('#view');
+  V.innerHTML = `<div class="flex flex-wrap items-center gap-2 mb-5"><h1 class="text-2xl font-extrabold text-slate-900 dark:text-white me-auto">${tt('Billing')}</h1>
+      <button type="button" id="newInv" class="btn btn-pri"><i class="fa-solid fa-plus"></i> ${tt('New invoice')}</button>
+      <button type="button" id="editPrices" class="btn btn-sec"><i class="fa-solid fa-tags"></i> ${tt('Change prices')}</button>
+      <button type="button" id="billCsv" class="btn btn-sec"><i class="fa-solid fa-file-export"></i> ${tt('Export CSV')}</button></div>
+    ${billTotals(d.totals)}
+    <div class="flex flex-wrap gap-2 mb-3"><input id="billQ" class="field !w-auto flex-1" placeholder="${tt('Search by student or description')}" aria-label="${tt('Search by student or description')}">
+      <select id="billStatus" class="field !w-auto" aria-label="${tt('Status')}"><option value="">${tt('All statuses')}</option>${options(['unpaid', 'partial', 'paid', 'overdue', 'void'])}</select></div>
+    <div id="invList"></div>
+    <h2 class="font-bold mb-2">${tt('Payment history')}</h2>
+    ${billTable(['Student', 'Amount', 'Method', 'Reference', 'Received on', ''], d.payments.map(p => billRow([
+      `<bdi>${esc(p.student_name)}</bdi><div class="text-xs text-slate-500">#${p.invoice_id}</div>`, egp(p.amount), tt(p.method), `<bdi>${esc(p.reference)}</bdi>`, fmtDate(p.paid_on),
+      p.void ? `${billPill('void')}<div class="text-xs text-slate-500" dir="auto">${esc(p.void_reason)}</div>` : `<button type="button" data-voidpay="${p.id}" class="btn btn-sec btn-sm">${tt('Cancel payment')}</button>`])), 'No payments yet.')}`;
+  const list = () => {
+    const q = $('#billQ').value.trim().toLowerCase(), st = $('#billStatus').value;
+    const rows = d.invoices.filter(i => (!st || i.status === st) && (!q || (i.student_name + ' ' + i.title).toLowerCase().includes(q)));
+    $('#invList').innerHTML = billTable(['Student', 'For', 'Amount', 'Paid', 'Left', 'Due', 'Status', ''], rows.map(i => billRow([
+      `<bdi>${esc(i.student_name)}</bdi>`, `<div dir="auto">${esc(i.title)}</div><div class="text-xs text-slate-500">#${i.id} · ${tt(i.mode)}${i.note ? ` · <bdi>${esc(i.note)}</bdi>` : ''}${i.void ? ` · <bdi>${esc(i.void_reason)}</bdi>` : ''}</div>`,
+      egp(i.amount), egp(i.paid), egp(i.balance), fmtDate(i.due_date), billPill(i.status),
+      i.void ? '' : `<div class="flex gap-1 justify-end">${i.balance > 0 ? `<button type="button" data-pay="${i.id}" class="btn btn-pri btn-sm whitespace-nowrap">${tt('Record payment')}</button>` : ''}${i.paid === 0 ? `<button type="button" data-voidinv="${i.id}" class="btn btn-sec btn-sm whitespace-nowrap">${tt('Cancel invoice')}</button>` : ''}</div>`])), 'No invoices yet.');
+  };
+  list();
+  $('#billQ').addEventListener('input', list);
+  $('#billStatus').addEventListener('change', list);
+  $('#billCsv').addEventListener('click', () => downloadCsv('fekra-billing.csv', [['invoice', 'student', 'for', 'type', 'amount', 'paid', 'left', 'due', 'status'],
+    ...d.invoices.map(i => [i.id, i.student_name, i.title, i.mode, i.amount, i.paid, i.balance, i.due_date, i.status])]));
+  $('#editPrices').addEventListener('click', () => billForm('Change prices', `<p class="text-sm text-slate-500 mb-3">${tt('Prices are per phase. Private must be the highest, then offline, then online.')}</p>`
+    + MODES.map(m => field(m, `<input name="${m}" type="number" min="1" step="1" required class="field" value="${d.prices[m]}">`)).join(''),
+    f => api('/api/admin/prices', { method: 'PUT', body: Object.fromEntries(MODES.map(m => [m, f[m]])) })));
+  $('#newInv').addEventListener('click', () => {
+    billForm('New invoice', field('Student', `<select name="student_id" required class="field"><option value=""></option>${d.students.map(u => `<option value="${u.id}">${esc(u.name)} · ${esc(u.email)}</option>`).join('')}</select>`)
+      + field('Study type', `<select name="mode" class="field">${options([...MODES, 'other'], 'online')}</select>`)
+      + field('What is it for?', '<input name="title" required maxlength="150" class="field" dir="auto">')
+      + field('Amount (EGP)', `<input name="amount" type="number" min="1" step="1" required class="field" value="${d.prices.online}">`)
+      + field('Due date (optional)', '<input name="due_date" type="date" class="field">')
+      + field('Staff note (the student does not see it)', '<input name="note" maxlength="500" class="field" dir="auto">'),
+      f => api('/api/admin/invoices', { method: 'POST', body: f }));
+    $('#billForm [name=mode]').addEventListener('change', e => { if (d.prices[e.target.value]) $('#billForm [name=amount]').value = d.prices[e.target.value]; });
+  });
+  const reason = field('Reason for cancelling', '<input name="reason" required maxlength="200" class="field" dir="auto">');
+  $('#invList').addEventListener('click', e => {
+    const pay = e.target.closest('[data-pay]'), cancel = e.target.closest('[data-voidinv]');
+    if (cancel) billForm('Cancel invoice', reason, f => api(`/api/admin/invoices/${cancel.dataset.voidinv}/void`, { method: 'POST', body: f }));
+    if (!pay) return;
+    const inv = d.invoices.find(i => i.id === +pay.dataset.pay);
+    billForm('Record payment', `<p class="text-sm text-slate-500 mb-3"><bdi>${esc(inv.student_name)}</bdi> · <bdi>${esc(inv.title)}</bdi> · ${tt('Left')}: ${egp(inv.balance)}<br>${tt('This records money you already received. It does not charge anyone.')}</p>`
+      + field('Amount (EGP)', `<input name="amount" type="number" min="1" max="${inv.balance}" step="1" required class="field" value="${inv.balance}">`)
+      + field('Method', `<select name="method" class="field">${options(METHODS)}</select>`)
+      + field('Reference', '<input name="reference" maxlength="100" class="field" dir="ltr">')
+      + field('Received on', `<input name="paid_on" type="date" required class="field" value="${today()}">`),
+      f => api(`/api/admin/invoices/${inv.id}/payments`, { method: 'POST', body: f }));
+  });
+  V.querySelectorAll('[data-voidpay]').forEach(b => b.addEventListener('click', () => billForm('Cancel payment', reason, f => api(`/api/admin/payments/${b.dataset.voidpay}/void`, { method: 'POST', body: f }))));
+}
+
+async function studentPayments() {
+  const d = await api('/api/billing/mine');
+  $('#view').innerHTML = `<h1 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-5">${tt('Fees and payments')}</h1>
+    ${billTotals(d.totals)}
+    <h2 class="font-bold mb-2">${tt('Invoices')}</h2>
+    ${billTable(['For', 'Amount', 'Paid', 'Left', 'Due', 'Status'], d.invoices.map(i => billRow([`<div dir="auto">${esc(i.title)}</div><div class="text-xs text-slate-500">#${i.id} · ${tt(i.mode)}</div>`, egp(i.amount), egp(i.paid), egp(i.balance), fmtDate(i.due_date), billPill(i.status)])), 'No invoices yet.')}
+    <h2 class="font-bold mb-2">${tt('Payment history')}</h2>
+    ${billTable(['Received on', 'Amount', 'Method', 'Reference'], d.payments.map(p => billRow([fmtDate(p.paid_on), egp(p.amount), tt(p.method), `<bdi>${esc(p.reference)}</bdi>`])), 'No payments yet.')}
+    <p class="text-sm text-slate-500">${tt('To pay, message the academy on WhatsApp:')} ${WA}</p>`;
 }
 
 // ---------------------------------------------------------------- shared phase pieces

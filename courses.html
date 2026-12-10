@@ -200,7 +200,7 @@
       <div>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-2 sm:mb-3 logo-font uppercase tracking-tight" data-i18n="catalogTitle">Curriculum Ecosystem & Tuition</h2>
         <div class="w-20 sm:w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
-        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-base mt-2 sm:mt-3 max-w-2xl mx-auto" data-i18n="tuitionHighlight">Tuition: 4,000 EGP per Phase (1 Month) • 8 Sessions (2 sessions/week, 2.0 hrs each = 16 training hours/phase)</p>
+        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-base mt-2 sm:mt-3 max-w-2xl mx-auto" data-i18n="tuitionHighlight">Tuition from 4,000 EGP per Phase (1 Month) • 8 Sessions (2 sessions/week, 2.0 hrs each = 16 training hours/phase)</p>
       </div>
 
       <!-- Quick Stats Metrics -->
@@ -219,7 +219,7 @@
         </div>
         <div class="bg-white dark:bg-slate-900/40 p-3 sm:p-4 rounded-xl border border-slate-200/40 dark:border-slate-800/40 shadow-sm">
           <span class="block text-lg sm:text-xl font-bold text-blue-600 dark:text-blue-400 logo-font">4,000</span>
-          <span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium" data-i18n="statCost">EGP / Phase (Core Module)</span>
+          <span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium" data-i18n="statCost">EGP / Phase (from)</span>
         </div>
       </div>
 
@@ -486,6 +486,38 @@
     </div>
   </main>
 
+  <!-- Price table -->
+  <section id="prices" class="scroll-mt-24 container mx-auto px-3 sm:px-4 max-w-5xl py-10 w-full">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white text-center logo-font uppercase" data-i18n="ptTitle">Price Table</h2>
+    <p class="text-center text-sm text-slate-500 dark:text-slate-400 mt-2 mb-6" data-i18n="ptSub">Course prices are per phase (8 sessions). Services are priced per project.</p>
+    <h3 class="font-bold text-slate-900 dark:text-white mb-2" data-i18n="ptCourses">Courses</h3>
+    <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 shadow-sm mb-8">
+      <table class="w-full text-xs sm:text-sm">
+        <thead class="bg-slate-100 dark:bg-slate-900"><tr><th class="p-3 text-start" data-i18n="ptCourse">Course</th><th class="p-3 text-center" data-i18n="pt_private">Private</th><th class="p-3 text-center" data-i18n="pt_offline">Offline Group</th><th class="p-3 text-center" data-i18n="pt_online">Online Group</th></tr></thead>
+        <tbody>
+            <tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="p-3 text-start font-semibold" data-i18n="vibeTitle">Vibe Coding & AI-Native Development</th><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="private">8,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="offline">5,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="online">4,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td></tr>
+            <tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="p-3 text-start font-semibold" data-i18n="progTitle">Programming Masterclass</th><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="private">8,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="offline">5,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="online">4,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td></tr>
+            <tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="p-3 text-start font-semibold" data-i18n="cybTitle">Cybersecurity</th><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="private">8,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="offline">5,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="online">4,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td></tr>
+            <tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="p-3 text-start font-semibold" data-i18n="netTitle">Networking</th><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="private">8,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="offline">5,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="online">4,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td></tr>
+            <tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="p-3 text-start font-semibold" data-i18n="desTitle">Graphic Design</th><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="private">8,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="offline">5,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td><td class="p-3 text-center font-bold whitespace-nowrap"><span data-price="online">4,000</span> <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="font-bold text-slate-900 dark:text-white mb-2" data-i18n="ptServices">Services</h3>
+    <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 shadow-sm">
+      <table class="w-full text-xs sm:text-sm">
+        <thead class="bg-slate-100 dark:bg-slate-900"><tr><th class="p-3 text-start" data-i18n="ptService">Service</th><th class="p-3 text-end" data-i18n="ptPrice">Price (after 30% discount)</th></tr></thead>
+        <tbody>
+            <tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="p-3 text-start font-semibold" data-i18n="ptS1">Landing Page & Lead Funnel</th><td class="p-3 text-end font-bold whitespace-nowrap">7,000 <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td></tr>
+            <tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="p-3 text-start font-semibold" data-i18n="ptS2">Corporate Platform & Dynamic CMS</th><td class="p-3 text-end font-bold whitespace-nowrap">21,000 <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td></tr>
+            <tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="p-3 text-start font-semibold" data-i18n="ptS3">Full-Stack App & E-Commerce</th><td class="p-3 text-end font-bold whitespace-nowrap">35,000 <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td></tr>
+            <tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="p-3 text-start font-semibold" data-i18n="ptS4">Network & Cybersecurity Hardening</th><td class="p-3 text-end font-bold whitespace-nowrap">14,000 <span class="text-[10px] text-slate-500" data-i18n="curr">EGP</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-sm"><a href="./services.html" class="font-bold text-blue-600 dark:text-blue-400 hover:underline" data-i18n="ptDetails">Service details</a></p>
+  </section>
+
   <!-- Responsive Reusable Enrollment Modal -->
   <div id="courseModal" class="fixed inset-0 z-50 hidden opacity-0 flex items-center justify-center p-2 sm:p-4">
     <div class="absolute inset-0 bg-slate-900/80 dark:bg-slate-950/90 backdrop-blur-sm" onclick="closeModal()"></div>
@@ -601,9 +633,24 @@
 
     const i18n = {
       en: {
+        ptTitle: "Price Table",
+        ptSub: "Course prices are per phase (8 sessions). Services are priced per project.",
+        ptCourses: "Courses",
+        ptCourse: "Course",
+        ptServices: "Services",
+        ptService: "Service",
+        ptPrice: "Price (after 30% discount)",
+        ptDetails: "Service details",
+        pt_private: "Private",
+        pt_offline: "Offline Group",
+        pt_online: "Online Group",
+        ptS1: "Landing Page & Lead Funnel",
+        ptS2: "Corporate Platform & Dynamic CMS",
+        ptS3: "Full-Stack App & E-Commerce",
+        ptS4: "Network & Cybersecurity Hardening",
         navHome: "Home", navPortfolio: "Portfolio", navTools: "Tools", navServices: "Services (-30%)", navTeam: "Team",
         catalogTitle: "Curriculum Ecosystem & Tuition",
-        tuitionHighlight: "Tuition: 4,000 EGP per Phase (1 Month) • 8 Sessions (2 sessions/week, 2.0 hrs each = 16 training hours/phase)",
+        tuitionHighlight: "Tuition from 4,000 EGP per Phase (1 Month) • 8 Sessions (2 sessions/week, 2.0 hrs each = 16 training hours/phase)",
         filterAll: "All Tracks", filterVibe: "Vibe Coding", filterCode: "Coding", filterSecurity: "Infra & Security", filterDesign: "Creative",
         scheduleBadge: "2 Sessions/Week • 2.0 Hrs Each",
         vibeTitle: "Vibe Coding & AI-Native Development",
@@ -628,7 +675,7 @@
         statTracks: "Specialized Tracks",
         statAgeGroups: "Age Tracks (8-12, 13-17, 18+)",
         statSessions: "Sessions / Phase (2.0 hrs)",
-        statCost: "EGP / Phase (Core Module)",
+        statCost: "EGP / Phase (from)",
         btnEnrollNow: "Enroll & Reserve Spot",
         modalTrackTag: "Track Roadmap",
         modalEnrollTitle: "Enrollment Application",
@@ -645,9 +692,24 @@
         rightsText: "© 2026 Fekra Tech Academy. All rights reserved."
       },
       ar: {
+        ptTitle: "جدول الأسعار",
+        ptSub: "أسعار الكورسات للمرحلة الواحدة (8 حصص). الخدمات بسعر المشروع.",
+        ptCourses: "الكورسات",
+        ptCourse: "الكورس",
+        ptServices: "الخدمات",
+        ptService: "الخدمة",
+        ptPrice: "السعر (بعد خصم 30%)",
+        ptDetails: "تفاصيل الخدمات",
+        pt_private: "برايفت",
+        pt_offline: "جروب أوفلاين",
+        pt_online: "جروب أونلاين",
+        ptS1: "صفحة هبوط وجمع العملاء",
+        ptS2: "منصة شركات ونظام إدارة محتوى",
+        ptS3: "تطبيق متكامل ومتجر إلكتروني",
+        ptS4: "تأمين الشبكات والأمن السيبراني",
         navHome: "الرئيسية", navPortfolio: "معرض المشاريع", navTools: "الأدوات", navServices: "الخدمات (-30%)", navTeam: "فريقنا",
         catalogTitle: "المناهج الدراسية وتكلفة المراحل",
-        tuitionHighlight: "تكلفة المرحلة الواحدة: 4,000 ج.م للمرحلة (شهر) • 8 حصص للمرحلة (حصتين أسبوعياً، زمن الحصة ساعتان = 16 ساعة تدريبية)",
+        tuitionHighlight: "المصاريف تبدأ من 4,000 ج.م للمرحلة (شهر) • 8 حصص للمرحلة (حصتين أسبوعياً، زمن الحصة ساعتان = 16 ساعة تدريبية)",
         filterAll: "كل المسارات", filterVibe: "فايب كودينج", filterCode: "البرمجة", filterSecurity: "الأنظمة والأمن", filterDesign: "التصميم الإبداعي",
         scheduleBadge: "حصتين أسبوعياً • مدة الحصة ساعتان",
         vibeTitle: "فايب كودينج وهندسة البرمجيات بالذكاء الاصطناعي",
@@ -672,7 +734,7 @@
         statTracks: "مسارات متخصصة",
         statAgeGroups: "مسارات الأعمار (8-12، 13-17، 18+)",
         statSessions: "حصص للمرحلة (ساعتان للحصة)",
-        statCost: "ج.م لكل مرحلة دراسية",
+        statCost: "ج.م للمرحلة (تبدأ من)",
         btnEnrollNow: "سجل واحجز مكانك الآن",
         modalTrackTag: "خطة المسار",
         modalEnrollTitle: "طلب التسجيل",
@@ -1069,6 +1131,18 @@
         e.target.reset();
       }, 700);
     }
+  </script>
+  <script>
+    fetch(['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:3001/api/prices' : 'https://fekra-backend-roan.vercel.app/api/prices')
+      .then(r => r.ok ? r.json() : null)
+      .then(p => {
+        if (!p) return;
+        document.querySelectorAll('[data-price]').forEach(el => {
+          const v = Number(p[el.dataset.price]);
+          if (v > 0) el.textContent = v.toLocaleString('en-US');
+        });
+      })
+      .catch(() => {});
   </script>
 </body>
 
