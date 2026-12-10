@@ -125,7 +125,8 @@
         <button class="langBtn btn btn-sec btn-sm" lang="ar">عربي</button>
         <button class="themeBtn btn btn-sec btn-sm" data-t-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
         <div class="text-end leading-tight hidden sm:block px-1"><div id="meName" class="font-semibold text-sm"></div><div id="meRole" class="text-xs text-slate-500"></div></div>
-        <button id="pwBtn" class="btn btn-sec btn-sm" data-t-label="Change password"><i class="fa-solid fa-key"></i></button>
+        <button id="helpBtn" class="btn btn-sec btn-sm" data-t-label="How the portal works"><i class="fa-solid fa-circle-question"></i><span class="hidden sm:inline" data-t="Help"></span></button>
+        <button id="pwBtn" class="btn btn-sec btn-sm" data-t-label="My account"><i class="fa-solid fa-user-gear"></i></button>
         <button id="logoutBtn" class="btn btn-sec btn-sm" data-t-label="Sign out"><i class="fa-solid fa-arrow-right-from-bracket flip"></i><span class="hidden sm:inline" data-t="Sign out"></span></button>
       </div>
     </div>
@@ -150,7 +151,7 @@
 <script>
 {
 // ---------------------------------------------------------------- config
-// Railway backend URL (no trailing slash). The portal talks only to this server.
+// Backend URL (no trailing slash). The portal talks only to this server.
 const PRODUCTION_API = 'https://fekra-backend-production.up.railway.app';
 const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
 const API = (isLocal && localStorage.getItem('fekraApi')) || (isLocal ? 'http://localhost:3001' : PRODUCTION_API);
@@ -319,7 +320,44 @@ const AR = {
   "Add a phone number so the academy can reach you.": "أضف رقم هاتف لتتمكن الأكاديمية من التواصل معك.",
   "An account with this email already exists. Sign in, or message the academy if you forgot your password.": "يوجد حساب بهذا البريد بالفعل. سجّل الدخول، أو راسل الأكاديمية إذا نسيت كلمة المرور.",
   "That sign-up request was not found.": "طلب التسجيل غير موجود.",
-  "Only pending sign-up requests can be deleted. Deactivate the account instead.": "يمكن حذف طلبات التسجيل المعلقة فقط. عطّل الحساب بدلاً من ذلك."
+  "Only pending sign-up requests can be deleted. Deactivate the account instead.": "يمكن حذف طلبات التسجيل المعلقة فقط. عطّل الحساب بدلاً من ذلك.",
+  // help + account
+  "Help": "مساعدة", "How the portal works": "كيف تعمل البوابة", "My account": "حسابي", "Got it": "فهمت",
+  "Welcome to the Fekra Tech portal": "أهلاً بك في بوابة فكرة تك",
+  "Still stuck? Message the academy on WhatsApp:": "ما زلت تحتاج مساعدة؟ راسل الأكاديمية على واتساب:",
+  "Overview shows your next session, the work that's due and the latest news from your instructor.": "صفحة «نظرة عامة» تعرض محاضرتك القادمة والأعمال المطلوبة وآخر أخبار المدرب.",
+  "Sessions: open any session to see its topics, lab and homework. Slides, notes and the recording are added there after class.": "المحاضرات: افتح أي محاضرة لترى موضوعاتها والمعمل والواجب. تُضاف الشرائح والملاحظات والتسجيل هناك بعد المحاضرة.",
+  "Assignments: put your work on GitHub or Google Drive, paste the link and press Submit. You can update it until it's graded.": "التكليفات: ضع عملك على GitHub أو Google Drive، والصق الرابط واضغط «تسليم». يمكنك التعديل حتى يتم التصحيح.",
+  "Your score and your instructor's feedback appear on each assignment once it's graded.": "تظهر درجتك وملاحظات المدرب على كل تكليف بعد تصحيحه.",
+  "Join session opens the online class link at class time.": "زر «انضم للمحاضرة» يفتح رابط المحاضرة أونلاين في موعدها.",
+  "New announcements show a red dot until you read them.": "الإعلانات الجديدة تظهر بنقطة حمراء حتى تقرأها.",
+  "Use the person icon at the top to fix your name, WhatsApp number or password.": "استخدم أيقونة الحساب بالأعلى لتعديل اسمك أو رقم الواتساب أو كلمة المرور.",
+  "Sessions & attendance: after each class, open the session, set the date, mark attendance, add the recording link and notes, then press Save session.": "المحاضرات والحضور: بعد كل محاضرة افتحها، وحدد التاريخ، وسجّل الحضور، وأضف رابط التسجيل والملاحظات، ثم اضغط «حفظ المحاضرة».",
+  "Materials: upload slides to Google Drive, set sharing to \u201cAnyone with the link\u201d, and paste the link here.": "المواد: ارفع الشرائح على Google Drive، واجعل المشاركة «أي شخص لديه الرابط»، ثم الصق الرابط هنا.",
+  "Assignments: create one (or fill it from the session plan), then press Grade to score work and leave feedback. Reopen lets a student resubmit.": "التكليفات: أنشئ تكليفاً (أو املأه من خطة المحاضرة)، ثم اضغط «تصحيح» لوضع الدرجة والملاحظات. «إعادة فتح» تسمح للطالب بالتسليم مجدداً.",
+  "Gradebook: every student's scores and attendance in one table. Export it to Excel any time.": "سجل الدرجات: درجات وحضور كل الطلاب في جدول واحد. يمكنك تصديره إلى Excel في أي وقت.",
+  "Announcements reach every student in the cohort.": "الإعلانات تصل لكل طلاب المجموعة.",
+  "Phase plan: outcomes, final project and grading for the phase.": "خطة المرحلة: المخرجات والمشروع النهائي وطريقة التقييم.",
+  "People: approve sign-up requests, create accounts and reset passwords. Cohorts: open cohorts, assign instructors and enroll students.": "الأشخاص: وافق على طلبات التسجيل وأنشئ الحسابات وأعد تعيين كلمات المرور. المجموعات: افتح مجموعات وعيّن المدربين وسجّل الطلاب.",
+  "To change your email, message the academy.": "لتغيير بريدك الإلكتروني، راسل الأكاديمية.", "Profile saved": "تم حفظ البيانات", "A name is required.": "الاسم مطلوب.",
+  "Questions? Message the academy on WhatsApp:": "لديك أسئلة؟ راسل الأكاديمية على واتساب:",
+  // student overview
+  "Overview": "نظرة عامة", "Next session": "المحاضرة القادمة", "Prepare:": "استعد:", "View session": "عرض المحاضرة",
+  "All 8 sessions are done — focus on your final project.": "انتهت المحاضرات الثماني — ركّز على مشروعك النهائي.",
+  "Work to do": "أعمال مطلوبة", "Nothing due — you're all caught up.": "لا يوجد شيء مطلوب — أنت منجز لكل شيء.", "Go to assignments": "اذهب للتكليفات",
+  "Latest announcement": "آخر إعلان", "New": "جديد", "See all": "عرض الكل", "Recent feedback": "آخر الملاحظات", "No grades yet.": "لا توجد درجات بعد.",
+  "Due today": "التسليم اليوم", "Due tomorrow": "التسليم غداً", "Due in {n} days": "التسليم بعد {n} أيام",
+  "Tip: on Google Drive, set sharing to \u201cAnyone with the link\u201d so your instructor can open it.": "نصيحة: في Google Drive اجعل المشاركة «أي شخص لديه الرابط» حتى يتمكن المدرب من فتحه.",
+  "Tip: on Google Drive, set sharing to \u201cAnyone with the link\u201d so students can open it.": "نصيحة: في Google Drive اجعل المشاركة «أي شخص لديه الرابط» حتى يتمكن الطلاب من فتحه.",
+  "Reopened — the student can resubmit": "تمت إعادة الفتح — يمكن للطالب التسليم مجدداً",
+  // instructor additions
+  "Gradebook": "سجل الدرجات", "Export to Excel (CSV)": "تصدير إلى Excel (CSV)", "Average": "المتوسط", "To grade": "للتصحيح",
+  "Edit assignment": "تعديل التكليف", "Assignment updated": "تم تحديث التكليف", "Reopen": "إعادة فتح", "Graded": "تم التصحيح",
+  "Save a score to grade. Reopen lets the student change their work and submit again.": "احفظ درجة للتصحيح. «إعادة فتح» تسمح للطالب بتعديل عمله والتسليم مجدداً.",
+  "Delete announcement": "حذف الإعلان", "Delete this announcement?": "حذف هذا الإعلان؟", "Students won't see it anymore.": "لن يراه الطلاب بعد ذلك.",
+  "Announcement deleted": "تم حذف الإعلان", "Announcement not found.": "الإعلان غير موجود.",
+  "No assignments yet — add one in the Assignments tab.": "لا توجد تكليفات بعد — أضف تكليفاً من تبويب التكليفات.",
+  "Submitted, not graded": "سلّم ولم يُصحَّح", "Missing": "لم يسلّم"
 };
 
 // ---------------------------------------------------------------- i18n
@@ -330,6 +368,7 @@ function tServer(msg) {
   if (lang !== 'ar' || !msg) return msg;
   if (AR[msg]) return AR[msg];
   let m = msg.match(/^Score must be between 0 and (\d+)\.$/); if (m) return t('Score must be between 0 and {n}.', { n: m[1] });
+  m = msg.match(/^Some students already scored (\d+)\. Points can't be lower than that\.$/); if (m) return `بعض الطلاب حصلوا بالفعل على ${m[1]}. لا يمكن أن تكون الدرجة أقل من ذلك.`;
   return msg;
 }
 const locale = () => lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
@@ -350,8 +389,12 @@ const tt = (s, vars) => esc(t(s, vars));
 const link = u => /^https?:\/\//i.test(u || '') ? esc(u) : '#';
 const fmtDate = d => { if (!d) return ''; const x = new Date(d.length === 10 ? d + 'T00:00:00' : d.replace(' ', 'T') + 'Z'); return isNaN(x) ? esc(d) : x.toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' }); };
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const daysUntil = d => Math.round((new Date(d + 'T00:00:00') - new Date(today() + 'T00:00:00')) / 86400000);
+const dueRel = d => { const n = daysUntil(d); return n < 0 ? t('Overdue') : n === 0 ? t('Due today') : n === 1 ? t('Due tomorrow') : t('Due in {n} days', { n }); };
 const WA = '<a class="text-blue-600 dark:text-blue-400 font-semibold" href="https://wa.me/201099995519" target="_blank" rel="noopener" dir="ltr">+20 109 999 5519</a>';
-let pendingCount = 0, token = null, me = null, curriculum = null, cohorts = [], route = { view: 'home' }, tab = 'sessions', who = 'student';
+let pendingCount = 0, token = null, me = null, curriculum = null, cohorts = [], route = { view: 'home' }, tab = null, openN = null, who = 'student';
 try { token = localStorage.getItem('fekraToken'); } catch {}
 
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.add('hidden'), 3000); }
@@ -374,8 +417,9 @@ async function api(path, opts = {}) {
   if (!res.ok) throw new Error(tServer(data.error) || t('Something went wrong. Please try again.'));
   return data;
 }
-async function busy(btn, fn) { const html = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>'; try { return await fn(); } catch (e) { toast(e.message); } finally { if (btn.isConnected) { btn.disabled = false; btn.innerHTML = html; } } }
+async function busy(btn, fn) { if (!btn) { try { return await fn(); } catch (e) { toast(e.message); } return; } const html = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>'; try { return await fn(); } catch (e) { toast(e.message); } finally { if (btn.isConnected) { btn.disabled = false; btn.innerHTML = html; } } }
 const formData = f => Object.fromEntries(new FormData(f).entries());
+document.addEventListener('submit', e => { if (!('submitter' in e) || !e.submitter) { try { Object.defineProperty(e, 'submitter', { value: e.target.querySelector('button:not([type]),button[type=submit]') }); } catch {} } }, true);
 
 function openModal(html) { $('#modalBody').innerHTML = html; $('#modal').classList.remove('hidden'); $('#modalBody').querySelector('input,textarea,select,button:not([data-close])')?.focus(); }
 function closeModal() { if (closeModal.locked) return; $('#modal').classList.add('hidden'); }
@@ -432,7 +476,7 @@ $('#loginForm').addEventListener('submit', e => {
   });
 });
 function signOut() {
-  token = null; me = null; cohorts = []; route = { view: 'home' }; tab = 'sessions'; closeModal.locked = false; closeModal();
+  token = null; me = null; cohorts = []; route = { view: 'home' }; tab = null; closeModal.locked = false; closeModal();
   try { localStorage.removeItem('fekraToken'); } catch {}
   $('#app').classList.add('hidden'); $('#gateway').classList.remove('hidden');
 }
@@ -448,9 +492,34 @@ function passwordDialog(forced) {
     <div class="flex gap-2 justify-end">${forced ? `<button type="button" class="btn btn-sec" id="pwOut">${tt('Sign out')}</button>` : `<button type="button" class="btn btn-sec" data-close>${tt('Cancel')}</button>`}<button class="btn btn-pri">${tt('Save password')}</button></div>
   </form>`);
   $('#pwOut')?.addEventListener('click', signOut);
-  $('#pwForm').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await api('/api/auth/password', { method: 'POST', body: formData(e.target) }); me.must_change_password = 0; closeModal.locked = false; closeModal(); toast(t('Password updated')); }); });
+  $('#pwForm').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await api('/api/auth/password', { method: 'POST', body: formData(e.target) }); me.must_change_password = 0; closeModal.locked = false; closeModal(); toast(t('Password updated')); maybeWelcome(); }); });
 }
-$('#pwBtn').addEventListener('click', () => passwordDialog(false));
+$('#pwBtn').addEventListener('click', accountDialog);
+$('#helpBtn').addEventListener('click', () => helpDialog(false));
+function accountDialog() {
+  openModal(`<div class="flex items-start justify-between gap-3 mb-4"><h3 class="text-xl font-bold">${tt('My account')}</h3><button data-close class="btn btn-sec btn-sm" aria-label="${tt('Close')}"><i class="fa-solid fa-xmark"></i></button></div>
+  <form id="meForm" class="space-y-3">
+    <div><label class="block text-sm font-semibold mb-1.5" for="meN">${tt('Full name')}</label><input id="meN" name="name" class="field" dir="auto" value="${esc(me.name)}" required></div>
+    <div><label class="block text-sm font-semibold mb-1.5" for="meE">${tt('Email')}</label><input id="meE" class="field opacity-70" dir="ltr" value="${esc(me.email)}" disabled><p class="text-xs text-slate-500 mt-1">${tt('To change your email, message the academy.')}</p></div>
+    <div><label class="block text-sm font-semibold mb-1.5" for="meP">${tt('WhatsApp number')}</label><input id="meP" name="phone" type="tel" class="field" dir="ltr" value="${esc(me.phone || '')}" placeholder="010XXXXXXXX"></div>
+    <div class="flex flex-wrap justify-between gap-2 pt-2"><button type="button" id="toPw" class="btn btn-sec"><i class="fa-solid fa-key"></i> ${tt('Change password')}</button><button class="btn btn-pri">${tt('Save changes')}</button></div>
+  </form>`);
+  $('#toPw').addEventListener('click', () => passwordDialog(false));
+  $('#meForm').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { me = await api('/api/auth/me', { method: 'PATCH', body: formData(e.target) }); $('#meName').textContent = me.name; closeModal(); toast(t('Profile saved')); }); });
+}
+const HELP = {
+  student: ["Overview shows your next session, the work that's due and the latest news from your instructor.", 'Sessions: open any session to see its topics, lab and homework. Slides, notes and the recording are added there after class.', "Assignments: put your work on GitHub or Google Drive, paste the link and press Submit. You can update it until it's graded.", "Your score and your instructor's feedback appear on each assignment once it's graded.", 'Join session opens the online class link at class time.', 'New announcements show a red dot until you read them.', 'Use the person icon at the top to fix your name, WhatsApp number or password.'],
+  instructor: ['Sessions & attendance: after each class, open the session, set the date, mark attendance, add the recording link and notes, then press Save session.', 'Materials: upload slides to Google Drive, set sharing to “Anyone with the link”, and paste the link here.', 'Assignments: create one (or fill it from the session plan), then press Grade to score work and leave feedback. Reopen lets a student resubmit.', "Gradebook: every student's scores and attendance in one table. Export it to Excel any time.", 'Announcements reach every student in the cohort.', 'Phase plan: outcomes, final project and grading for the phase.', 'Use the person icon at the top to fix your name, WhatsApp number or password.']
+};
+HELP.admin = ['People: approve sign-up requests, create accounts and reset passwords. Cohorts: open cohorts, assign instructors and enroll students.', ...HELP.instructor];
+function helpDialog(welcome) {
+  openModal(`<div class="flex items-start justify-between gap-3 mb-4"><h3 class="text-xl font-bold">${tt(welcome ? 'Welcome to the Fekra Tech portal' : 'How the portal works')}</h3><button data-close class="btn btn-sec btn-sm" aria-label="${tt('Close')}"><i class="fa-solid fa-xmark"></i></button></div>
+    <ol class="space-y-3 mb-5">${HELP[me.role].map((x, i) => `<li class="flex gap-3 text-sm"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-600 text-white grid place-items-center font-bold text-xs">${i + 1}</span><span class="pt-1">${tt(x)}</span></li>`).join('')}</ol>
+    <p class="text-sm text-slate-500 mb-5">${tt('Still stuck? Message the academy on WhatsApp:')} ${WA}</p>
+    <div class="flex justify-end"><button class="btn btn-pri" data-close>${tt('Got it')}</button></div>`);
+  lsSet('fekraHelp-' + me.id, '1');
+}
+function maybeWelcome() { if (me && !me.must_change_password && !lsGet('fekraHelp-' + me.id)) helpDialog(true); }
 document.querySelectorAll('.themeBtn').forEach(b => b.addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch {} }));
 document.querySelectorAll('.langBtn').forEach(b => b.addEventListener('click', () => {
   lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('fekraLang', lang); } catch {}
@@ -470,7 +539,7 @@ async function start() {
   if (me.role === 'admin') { try { pendingCount = (await api('/api/admin/users')).filter(u => u.pending).length; } catch {} }
   if (route.view === 'home') route = cohorts.length ? { view: 'cohort', id: cohorts[0].id } : { view: me.role === 'admin' ? 'admin-cohorts' : 'empty' };
   await show();
-  if (me.must_change_password) passwordDialog(true);
+  if (me.must_change_password) passwordDialog(true); else maybeWelcome();
 }
 function renderNav() {
   $('#sideLabel').textContent = t(me.role === 'student' ? 'My courses' : me.role === 'instructor' ? 'Cohorts I teach' : 'All cohorts');
@@ -485,7 +554,7 @@ function renderNav() {
 document.addEventListener('click', e => {
   const go = e.target.closest('[data-go]'), co = e.target.closest('[data-cohort]');
   if (go) { route = { view: go.dataset.go }; show(); }
-  if (co) { route = { view: 'cohort', id: +co.dataset.cohort }; tab = 'sessions'; closeModal(); show(); }
+  if (co) { route = { view: 'cohort', id: +co.dataset.cohort }; tab = null; closeModal(); show(); }
   if ((go || co) && innerWidth < 1024) $('#side').classList.add('hidden');
 });
 async function show() {
@@ -497,7 +566,7 @@ async function show() {
     else if (route.view === 'admin-users') await adminUsers();
     else if (route.view === 'admin-cohorts') await adminCohorts();
     else if (route.view === 'admin-leads') await adminLeads();
-    else v.innerHTML = `<div class="card p-10 text-center"><i class="fa-solid fa-hourglass-half text-3xl text-blue-600 mb-3"></i><h2 class="text-xl font-bold mb-1">${tt("You're not in a cohort yet")}</h2><p class="text-slate-500">${tt(me.role === 'student' ? 'Once the academy enrolls you, your phase appears here.' : 'Once the admin assigns you a cohort, it appears here.')}</p></div>`;
+    else v.innerHTML = `<div class="card p-10 text-center"><i class="fa-solid fa-hourglass-half text-3xl text-blue-600 mb-3"></i><h2 class="text-xl font-bold mb-1">${tt("You're not in a cohort yet")}</h2><p class="text-slate-500">${tt(me.role === 'student' ? 'Once the academy enrolls you, your phase appears here.' : 'Once the admin assigns you a cohort, it appears here.')}</p><p class="text-sm text-slate-500 mt-4">${tt('Questions? Message the academy on WhatsApp:')} ${WA}</p></div>`;
   } catch (e) { v.innerHTML = `<div class="card p-8 text-center text-red-600">${esc(e.message)}</div>`; }
   scrollTo({ top: 0 });
 }
@@ -528,9 +597,9 @@ function cohortHeader(c, stats) {
     </div></div>`;
 }
 function tabs(list) {
-  return `<div class="flex gap-1 overflow-x-auto no-scrollbar mb-5 card p-1.5" role="tablist">${list.map(([k, l, n]) => `<button data-tab="${k}" role="tab" aria-selected="${tab === k}" class="tab ${tab === k ? 'on' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">${tt(l)}${n ? ` <span class="ms-1 text-xs opacity-80">${esc(n)}</span>` : ''}</button>`).join('')}</div>`;
+  return `<div class="flex gap-1 overflow-x-auto no-scrollbar mb-5 card p-1.5" role="tablist">${list.map(([k, l, n]) => `<button data-tab="${k}" role="tab" aria-selected="${tab === k}" class="tab ${tab === k ? 'on' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">${tt(l)}${n === '•' ? ` <span class="ms-1 inline-block w-2 h-2 rounded-full bg-red-500 align-middle" aria-label="${tt('New')}"></span>` : n ? ` <span class="ms-1 text-xs opacity-80">${esc(n)}</span>` : ''}</button>`).join('')}</div>`;
 }
-function bindTabs(render) { $('#view').querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; render(); })); }
+function bindTabs(render) { $('#view').querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; render(); })); const on = $('#view .tab.on'); if (on) on.parentElement.scrollLeft += on.getBoundingClientRect().left - on.parentElement.getBoundingClientRect().left - 8; }
 function aboutPhase(c) {
   return `${lang === 'ar' ? `<p class="text-sm text-slate-500 mb-3"><i class="fa-solid fa-circle-info"></i> ${tt("Session plans are written in English, the language of the tools you'll use.")}</p>` : ''}
   <div class="grid md:grid-cols-2 gap-4">
@@ -539,8 +608,8 @@ function aboutPhase(c) {
     <div class="card p-5 md:col-span-2"><h3 class="font-bold mb-3">${tt("Tools you'll use")}</h3><div class="flex flex-wrap gap-2">${(c.phase.tools || []).map(x => `<span class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-sm font-medium" dir="ltr">${esc(x)}</span>`).join('')}</div></div>
   </div>`;
 }
-function announcementsList(c) {
-  return c.announcements.length ? c.announcements.map(a => `<div class="card p-4 mb-3"><p class="whitespace-pre-line" dir="auto">${esc(a.body)}</p><p class="text-xs text-slate-500 mt-2">${esc(a.author_name || t('Academy'))} · ${fmtDate(a.created_at)}</p></div>`).join('') : `<div class="card p-8 text-center text-slate-500">${tt('No announcements yet.')}</div>`;
+function announcementsList(c, canDelete, seen = Infinity) {
+  return c.announcements.length ? c.announcements.map(a => `<div class="card p-4 mb-3 ${a.id > seen ? 'border-blue-400 dark:border-blue-700' : ''}"><div class="flex items-start gap-2"><p class="whitespace-pre-line flex-1 min-w-0" dir="auto">${esc(a.body)}</p>${a.id > seen ? pill(PILL.blue, t('New')) : ''}${canDelete ? `<button data-delann="${a.id}" class="text-slate-400 hover:text-red-600 p-1" aria-label="${tt('Delete announcement')}" title="${tt('Delete announcement')}"><i class="fa-solid fa-trash"></i></button>` : ''}</div><p class="text-xs text-slate-500 mt-2">${esc(a.author_name || t('Academy'))} · ${fmtDate(a.created_at)}</p></div>`).join('') : `<div class="card p-8 text-center text-slate-500">${tt('No announcements yet.')}</div>`;
 }
 const dueText = a => [tt(a.kind), a.session_n && tt('Session {n}', { n: a.session_n }), a.due_date && esc(t('Due {date}', { date: '\u0000' })).replace('\u0000', fmtDate(a.due_date)), tt('{n} points', { n: a.max_score })].filter(Boolean).map(x => `<bdi>${x}</bdi>`).join(' · ');
 
@@ -548,15 +617,35 @@ const dueText = a => [tt(a.kind), a.session_n && tt('Session {n}', { n: a.sessio
 async function studentView(id) {
   const c = await api('/api/lms/cohorts/' + id);
   const p = c.progress;
+  const seenKey = `fekraSeen-${me.id}-${id}`;
   const render = () => {
     const pending = c.assignments.filter(a => !a.submission).length;
-    const nextN = (c.sessions.find(s => !s.held_on) || {}).n;
+    const next = c.sessions.find(s => !s.held_on), nextN = openN || (next || {}).n; openN = null;
+    const seen = +(lsGet(seenKey) || 0), unread = c.announcements.filter(a => a.id > seen).length;
     let body = '';
-    if (tab === 'sessions') {
+    if (tab === 'home') {
+      const todo = c.assignments.filter(a => !a.submission).sort((x, y) => (x.due_date || '9999').localeCompare(y.due_date || '9999'));
+      const graded = c.assignments.filter(a => a.submission?.score != null).sort((x, y) => (y.submission.graded_at || '').localeCompare(x.submission.graded_at || '')).slice(0, 3);
+      const latest = c.announcements[0];
+      body = `<div class="grid md:grid-cols-2 gap-4">
+        <div class="card p-5"><h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-calendar-day text-blue-600"></i>${tt('Next session')}</h3>
+          ${next ? `<p class="font-bold text-slate-900 dark:text-white">${sessionTitle(next)}</p>${c.schedule ? `<p class="text-sm text-slate-500 mt-1" dir="auto">${esc(c.schedule)}</p>` : ''}
+            <p class="text-sm mt-3"><b>${tt('Prepare:')}</b> <span dir="ltr">${esc(next.topics)}</span></p>
+            <div class="flex flex-wrap gap-2 mt-4">${c.meeting_link ? `<a href="${link(c.meeting_link)}" target="_blank" rel="noopener" class="btn btn-pri btn-sm"><i class="fa-solid fa-video"></i> ${tt('Join session')}</a>` : ''}<button data-opensession="${next.n}" class="btn btn-sec btn-sm">${tt('View session')}</button></div>`
+          : `<p class="text-slate-600 dark:text-slate-300">${tt('All 8 sessions are done — focus on your final project.')}</p>`}</div>
+        <div class="card p-5"><h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-list-check text-blue-600"></i>${tt('Work to do')}</h3>
+          ${todo.length ? `<ul class="space-y-2 mb-4">${todo.slice(0, 4).map(a => `<li class="flex items-center gap-2 text-sm"><i class="fa-solid ${kindIcon(a.kind)} text-slate-400 w-4"></i><span class="flex-1 min-w-0 truncate font-medium" dir="auto">${esc(a.title)}</span>${a.due_date ? pill(daysUntil(a.due_date) < 0 ? PILL.red : daysUntil(a.due_date) <= 2 ? PILL.amber : PILL.grey, dueRel(a.due_date)) : ''}</li>`).join('')}</ul><button data-tabgo="assignments" class="btn btn-pri btn-sm">${tt('Go to assignments')}</button>`
+          : `<p class="text-slate-600 dark:text-slate-300"><i class="fa-solid fa-circle-check text-emerald-600"></i> ${tt("Nothing due — you're all caught up.")}</p>`}</div>
+        <div class="card p-5"><h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-bullhorn flip text-blue-600"></i>${tt('Latest announcement')}${latest && latest.id > seen ? pill(PILL.blue, t('New')) : ''}</h3>
+          ${latest ? `<p class="whitespace-pre-line text-sm line-clamp-4" dir="auto">${esc(latest.body)}</p><p class="text-xs text-slate-500 mt-2">${esc(latest.author_name || t('Academy'))} · ${fmtDate(latest.created_at)}</p><button data-tabgo="news" class="btn btn-sec btn-sm mt-3">${tt('See all')}</button>` : `<p class="text-slate-500 text-sm">${tt('No announcements yet.')}</p>`}</div>
+        <div class="card p-5"><h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-comment-dots text-blue-600"></i>${tt('Recent feedback')}</h3>
+          ${graded.length ? `<ul class="space-y-3">${graded.map(a => `<li class="text-sm"><div class="flex items-center gap-2"><span class="flex-1 min-w-0 truncate font-medium" dir="auto">${esc(a.title)}</span><b class="text-emerald-600" dir="ltr">${esc(a.submission.score)}/${esc(a.max_score)}</b></div>${a.submission.feedback ? `<p class="text-slate-500 mt-0.5" dir="auto">${esc(a.submission.feedback)}</p>` : ''}</li>`).join('')}</ul>` : `<p class="text-slate-500 text-sm">${tt('No grades yet.')}</p>`}</div>
+      </div>`;
+    } else if (tab === 'sessions') {
       body = c.sessions.map(s => {
         const mats = c.materials.filter(m => m.session_n === s.n);
         const done = !!s.held_on;
-        return `<details class="card mb-3 group" ${s.n === nextN ? 'open' : ''}>
+        return `<details data-n="${s.n}" class="card mb-3 group scroll-mt-24" ${s.n === nextN ? 'open' : ''}>
           <summary class="cursor-pointer list-none p-4 flex items-center gap-4">
             <span class="w-11 h-11 shrink-0 rounded-full grid place-items-center font-extrabold ${done ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${done ? '<i class="fa-solid fa-check"></i>' : s.n}</span>
             <span class="min-w-0 flex-1"><span class="block font-bold text-slate-900 dark:text-white">${sessionTitle(s)}</span><span class="block text-xs text-slate-500">${done ? esc(t('Held {date}', { date: '\u0000' })).replace('\u0000', fmtDate(s.held_on)) : tt('Upcoming')}</span></span>
@@ -574,7 +663,7 @@ async function studentView(id) {
     } else if (tab === 'assignments') {
       body = c.assignments.length ? c.assignments.map(a => {
         const s = a.submission, late = !s && a.due_date && a.due_date < today();
-        const state = s?.score != null ? `<span class="font-extrabold text-emerald-600" dir="ltr">${esc(s.score)}/${esc(a.max_score)}</span>` : s ? pill(PILL.blue, t('Submitted')) : late ? pill(PILL.red, t('Overdue')) : pill(PILL.amber, t('To do'));
+        const state = s?.score != null ? `<span class="font-extrabold text-emerald-600" dir="ltr">${esc(s.score)}/${esc(a.max_score)}</span>` : s ? pill(PILL.blue, t('Submitted')) : late ? pill(PILL.red, t('Overdue')) : pill(PILL.amber, a.due_date ? dueRel(a.due_date) : t('To do'));
         return `<div class="card p-5 mb-3">
           <div class="flex items-start gap-3"><i class="fa-solid ${kindIcon(a.kind)} text-blue-600 mt-1"></i><div class="flex-1 min-w-0"><h3 class="font-bold text-slate-900 dark:text-white" dir="auto">${esc(a.title)}</h3><p class="text-xs text-slate-500">${dueText(a)}</p></div>${state}</div>
           ${a.description ? `<p class="mt-3 text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line" dir="auto">${esc(a.description)}</p>` : ''}
@@ -582,20 +671,23 @@ async function studentView(id) {
           ${s?.score == null ? `<form data-submit="${a.id}" class="mt-4 grid sm:grid-cols-[1fr_1fr_auto] gap-2">
             <input name="link" type="url" class="field" dir="ltr" placeholder="${tt('Link to your work (GitHub, Drive…)')}" value="${esc(s?.link || '')}" aria-label="${tt('Link to your work')}">
             <input name="note" class="field" dir="auto" placeholder="${tt('Note for your instructor (optional)')}" value="${esc(s?.note || '')}" aria-label="${tt('Note')}">
-            <button class="btn btn-pri">${tt(s ? 'Update' : 'Submit')}</button></form>${s ? `<p class="text-xs text-slate-500 mt-2">${esc(t("Submitted {date}. You can update it until it's graded.", { date: '\u0000' })).replace('\u0000', fmtDate(s.submitted_at))}</p>` : ''}` : ''}
+            <button class="btn btn-pri">${tt(s ? 'Update' : 'Submit')}</button></form><p class="text-xs text-slate-500 mt-2"><i class="fa-brands fa-google-drive"></i> ${tt('Tip: on Google Drive, set sharing to \u201cAnyone with the link\u201d so your instructor can open it.')}</p>${s ? `<p class="text-xs text-slate-500 mt-2">${esc(t("Submitted {date}. You can update it until it's graded.", { date: '\u0000' })).replace('\u0000', fmtDate(s.submitted_at))}</p>` : ''}` : ''}
         </div>`;
       }).join('') : `<div class="card p-8 text-center text-slate-500">${tt('No assignments yet.')}</div>`;
-    } else if (tab === 'news') body = announcementsList(c);
+    } else if (tab === 'news') { body = announcementsList(c, false, seen); if (c.announcements.length) lsSet(seenKey, String(Math.max(...c.announcements.map(a => a.id)))); }
     else body = aboutPhase(c);
+    const unreadNow = tab === 'news' ? 0 : unread;
     $('#view').innerHTML = cohortHeader(c, [[`${p.sessions_held}/8`, 'Sessions held'], [p.attendance_rate == null ? '—' : p.attendance_rate + '%', 'Attendance'], [p.average_score == null ? '—' : p.average_score + '%', 'Average grade'], [`${p.submitted}/${p.assignments}`, 'Work submitted']])
-      + tabs([['sessions', 'Sessions'], ['assignments', 'Assignments', pending || ''], ['news', 'Announcements', c.announcements.length || ''], ['about', 'About this phase']]) + body;
+      + tabs([['home', 'Overview'], ['sessions', 'Sessions'], ['assignments', 'Assignments', pending || ''], ['news', 'Announcements', unreadNow ? '•' : ''], ['about', 'About this phase']]) + body;
     bindTabs(render);
+    $('#view').querySelectorAll('[data-tabgo]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tabgo; render(); scrollTo({ top: 0 }); }));
+    $('#view').querySelectorAll('[data-opensession]').forEach(b => b.addEventListener('click', () => { tab = 'sessions'; openN = +b.dataset.opensession; render(); $(`#view details[data-n="${b.dataset.opensession}"]`)?.scrollIntoView({ block: 'start' }); }));
     $('#view').querySelectorAll('[data-submit]').forEach(f => f.addEventListener('submit', e => {
       e.preventDefault();
       busy(e.submitter, async () => { await api(`/api/lms/assignments/${f.dataset.submit}/submit`, { method: 'POST', body: formData(f) }); toast(t('Submitted — nice work')); await studentView(id); });
     }));
   };
-  if (!['sessions', 'assignments', 'news', 'about'].includes(tab)) tab = 'sessions';
+  if (!['home', 'sessions', 'assignments', 'news', 'about'].includes(tab)) tab = 'home';
   render();
 }
 
@@ -607,12 +699,22 @@ async function teachView(id) {
   const isAdmin = me.role === 'admin';
   const reload = async msg => { if (msg) toast(msg); const open = [...$('#view').querySelectorAll('details[open] [data-session]')].map(f => f.dataset.session); await teachView(id); open.forEach(n => { const f = $(`#view [data-session="${n}"]`); if (f) f.closest('details').open = true; }); };
   const sessOpts = c.sessions.map(s => `<option value="${s.n}">${tt('Session {n}', { n: s.n })}: ${esc(s.title)}</option>`).join('');
+  const nextN = (c.sessions.find(s => !s.held_on) || {}).n;
+  let gb = null;
+  const gbCell = (a, st) => { const x = st.scores[a.id]; if (x?.score != null) return `<b class="${100 * x.score / a.max_score >= 50 ? 'text-emerald-600' : 'text-red-600'}" dir="ltr">${esc(x.score)}</b>`; if (x) return pill(PILL.amber, t('To grade')); return a.due_date && a.due_date < today() ? pill(PILL.red, t('Missing')) : '<span class="text-slate-400">—</span>'; };
+  const exportCsv = () => {
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const head = [t('Student'), t('Email'), t('Phone'), ...gb.assignments.map(a => `${a.title} (/${a.max_score})`), t('Average') + ' %', t('Attendance') + ' %', ...c.sessions.map(s => t('Session {n}', { n: s.n }))];
+    const rows = gb.students.map(st => [st.name, st.email, st.phone, ...gb.assignments.map(a => { const x = st.scores[a.id]; return x?.score != null ? x.score : x ? t('Submitted, not graded') : ''; }), st.average ?? '', st.attendance_rate ?? '', ...c.sessions.map(s => st.attendance[s.n] ? t(st.attendance[s.n]) : '')]);
+    const csv = '﻿' + [head, ...rows].map(r => r.map(q).join(',')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = `${c.name.replace(/[\\/:*?"<>|]+/g, '-')} - gradebook.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
   const render = () => {
     let body = '';
     if (tab === 'sessions') {
       body = c.sessions.map(s => {
         const came = Object.values(att[s.n] || {}).filter(x => x === 'present' || x === 'late').length;
-        return `<details class="card mb-3 group">
+        return `<details class="card mb-3 group" ${s.n === nextN ? 'open' : ''}>
         <summary class="cursor-pointer list-none p-4 flex items-center gap-4">
           <span class="w-11 h-11 shrink-0 rounded-full grid place-items-center font-extrabold ${s.held_on ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${s.held_on ? '<i class="fa-solid fa-check"></i>' : s.n}</span>
           <span class="min-w-0 flex-1"><span class="block font-bold text-slate-900 dark:text-white">${sessionTitle(s)}</span><span class="block text-xs text-slate-500">${s.held_on ? esc(t('Held {date}', { date: '\u0000' })).replace('\u0000', fmtDate(s.held_on)) + ' · ' + tt('{a}/{b} attended', { a: came, b: c.students.length }) : tt('Not held yet')}</span></span>
@@ -644,6 +746,7 @@ async function teachView(id) {
         <i class="fa-solid ${kindIcon(a.kind)} text-blue-600"></i>
         <div class="flex-1 min-w-0"><h3 class="font-bold" dir="auto">${esc(a.title)}</h3><p class="text-xs text-slate-500">${dueText(a)} · ${tt('{a}/{b} submitted', { a: a.submitted_count, b: c.students.length })}${a.ungraded_count ? ` · <b class="text-amber-600">${tt('{n} to grade', { n: a.ungraded_count })}</b>` : ''}</p></div>
         <button data-grade="${a.id}" class="btn btn-pri btn-sm"><i class="fa-solid fa-check-to-slot"></i> ${tt('Grade')}</button>
+        <button data-editassign="${a.id}" class="btn btn-sec btn-sm" aria-label="${tt('Edit assignment')}" title="${tt('Edit assignment')}"><i class="fa-solid fa-pen"></i></button>
         <button data-delassign="${a.id}" class="btn btn-sec btn-sm" aria-label="${tt('Delete assignment')}" title="${tt('Delete assignment')}"><i class="fa-solid fa-trash"></i></button></div>`).join('') : `<div class="card p-8 text-center text-slate-500">${tt('No assignments yet.')}</div>`);
     } else if (tab === 'materials') {
       body = `<form id="newMat" class="card p-5 mb-4 grid sm:grid-cols-2 gap-3">
@@ -652,10 +755,16 @@ async function teachView(id) {
         <input name="url" type="url" class="field" dir="ltr" placeholder="https://drive.google.com/…" required aria-label="${tt('Link')}">
         <select name="kind" class="field" aria-label="${tt('Type')}"><option value="slides">${tt('Slides')}</option><option value="link">${tt('Link / document')}</option><option value="video">${tt('Video')}</option></select>
         <select name="session_n" class="field" aria-label="${tt('Session')}"><option value="">${tt('General (whole phase)')}</option>${c.sessions.map(s => `<option value="${s.n}">${tt('Session {n}', { n: s.n })}</option>`).join('')}</select>
-        <div class="sm:col-span-2"><button class="btn btn-pri"><i class="fa-solid fa-plus"></i> ${tt('Add material')}</button></div></form>
+        <div class="sm:col-span-2 flex flex-wrap items-center gap-3"><button class="btn btn-pri"><i class="fa-solid fa-plus"></i> ${tt('Add material')}</button><span class="text-xs text-slate-500"><i class="fa-brands fa-google-drive"></i> ${tt('Tip: on Google Drive, set sharing to \u201cAnyone with the link\u201d so students can open it.')}</span></div></form>
         <div class="card p-4">${c.materials.length ? `<ul class="divide-y divide-slate-100 dark:divide-slate-800">${c.materials.map(m => `<li class="text-xs font-bold text-slate-500 pt-2">${m.session_n ? tt('Session {n}', { n: m.session_n }) : tt('General')}</li>` + materialRow(m, true)).join('')}</ul>` : `<p class="text-center text-slate-500 py-4">${tt('No materials yet. Upload files to Google Drive and paste the share links here.')}</p>`}</div>`;
     } else if (tab === 'news') {
-      body = `<form id="newNews" class="card p-5 mb-4"><label class="block font-bold mb-2" for="nb">${tt('Post an announcement')}</label><textarea id="nb" name="body" rows="3" class="field mb-3" dir="auto" placeholder="${tt('e.g. Reminder: bring your laptop with VirtualBox installed on Saturday.')}" required></textarea><button class="btn btn-pri"><i class="fa-solid fa-bullhorn flip"></i> ${tt('Post to students')}</button></form>` + announcementsList(c);
+      body = `<form id="newNews" class="card p-5 mb-4"><label class="block font-bold mb-2" for="nb">${tt('Post an announcement')}</label><textarea id="nb" name="body" rows="3" class="field mb-3" dir="auto" placeholder="${tt('e.g. Reminder: bring your laptop with VirtualBox installed on Saturday.')}" required></textarea><button class="btn btn-pri"><i class="fa-solid fa-bullhorn flip"></i> ${tt('Post to students')}</button></form>` + announcementsList(c, true);
+    } else if (tab === 'grades') {
+      if (!gb) { body = '<div class="card p-10 text-center text-slate-500"><i class="fa-solid fa-spinner fa-spin text-2xl"></i></div>'; api(`/api/lms/cohorts/${id}/gradebook`).then(r => { gb = r; if (tab === 'grades') render(); }).catch(e => toast(e.message)); }
+      else if (!gb.students.length) body = `<div class="card p-8 text-center text-slate-500">${tt('No students enrolled yet.')}</div>`;
+      else body = `<div class="flex flex-wrap items-center justify-between gap-3 mb-3"><p class="text-sm text-slate-500">${gb.assignments.length ? '' : tt('No assignments yet — add one in the Assignments tab.')}</p><button id="exportCsv" class="btn btn-sec btn-sm"><i class="fa-solid fa-file-excel text-emerald-600"></i> ${tt('Export to Excel (CSV)')}</button></div>
+        <div class="card overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950"><tr><th class="p-3 text-start sticky start-0 bg-slate-50 dark:bg-slate-950">${tt('Student')}</th>${gb.assignments.map(a => `<th class="p-3 text-center font-semibold min-w-[110px]"><span class="block truncate max-w-[160px] mx-auto" dir="auto" title="${esc(a.title)}">${esc(a.title)}</span><span class="block text-xs font-normal text-slate-500" dir="ltr">/${esc(a.max_score)}</span></th>`).join('')}<th class="p-3 text-center">${tt('Average')}</th><th class="p-3 text-center">${tt('Attendance')}</th></tr></thead>
+        <tbody>${gb.students.map(st => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="p-3 font-semibold sticky start-0 bg-white dark:bg-slate-900 whitespace-nowrap" dir="auto">${esc(st.name)}</td>${gb.assignments.map(a => `<td class="p-3 text-center">${gbCell(a, st)}</td>`).join('')}<td class="p-3 text-center font-bold" dir="ltr">${st.average == null ? '—' : st.average + '%'}</td><td class="p-3 text-center" dir="ltr">${st.attendance_rate == null ? '—' : st.attendance_rate + '%'}</td></tr>`).join('')}</tbody></table></div>`;
     } else if (tab === 'students') {
       body = `<div class="card overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950"><tr><th class="p-3 text-start">${tt('Student')}</th><th class="p-3 text-start">${tt('Contact')}</th><th class="p-3 text-end">${tt('Attendance')}</th>${isAdmin ? '<th class="p-3"></th>' : ''}</tr></thead><tbody>${c.students.map(st => {
         const marks = Object.values(att).map(x => x[st.id]).filter(Boolean); const ok = marks.filter(m => m === 'present' || m === 'late').length;
@@ -663,7 +772,7 @@ async function teachView(id) {
       }).join('') || `<tr><td colspan="4" class="p-6 text-center text-slate-500">${tt('No students enrolled yet.')}</td></tr>`}</tbody></table></div>`;
     } else body = aboutPhase(c);
     $('#view').innerHTML = cohortHeader(c, [[c.students.length, 'Students'], [`${c.sessions.filter(s => s.held_on).length}/8`, 'Sessions held'], [c.assignments.length, 'Assignments'], [ungraded, 'Waiting to grade']])
-      + tabs([['sessions', 'Sessions & attendance'], ['assignments', 'Assignments', ungraded || ''], ['materials', 'Materials', c.materials.length || ''], ['news', 'Announcements'], ['students', 'Students', c.students.length], ['about', 'Phase plan']]) + body;
+      + tabs([['sessions', 'Sessions & attendance'], ['assignments', 'Assignments', ungraded || ''], ['grades', 'Gradebook'], ['materials', 'Materials', c.materials.length || ''], ['news', 'Announcements'], ['students', 'Students', c.students.length], ['about', 'Phase plan']]) + body;
     bindTabs(render);
     const V = $('#view');
     V.querySelectorAll('[data-session]').forEach(f => {
@@ -681,20 +790,40 @@ async function teachView(id) {
     V.querySelectorAll('[data-delassign]').forEach(b => b.addEventListener('click', () => confirmDialog(t('Delete this assignment?'), t("Students' submissions and grades for it are deleted too. This can't be undone."), t('Delete'), async () => { await api('/api/lms/assignments/' + b.dataset.delassign, { method: 'DELETE' }); await reload(t('Assignment deleted')); })));
     V.querySelectorAll('[data-unenroll]').forEach(b => b.addEventListener('click', () => confirmDialog(t('Remove {name} from this cohort?', { name: b.dataset.name }), t('Their attendance and submissions stay saved; they just lose access to this cohort.'), t('Remove'), async () => { await api(`/api/admin/cohorts/${id}/enrollments/${b.dataset.unenroll}`, { method: 'DELETE' }); cohorts = await api('/api/lms/cohorts'); renderNav(); await reload(t('Student removed')); })));
     V.querySelectorAll('[data-grade]').forEach(b => b.addEventListener('click', () => busy(b, () => gradeDialog(+b.dataset.grade))));
+    V.querySelector('#exportCsv')?.addEventListener('click', exportCsv);
+    V.querySelectorAll('[data-delann]').forEach(b => b.addEventListener('click', () => confirmDialog(t('Delete this announcement?'), t("Students won't see it anymore."), t('Delete'), async () => { await api('/api/lms/announcements/' + b.dataset.delann, { method: 'DELETE' }); await reload(t('Announcement deleted')); })));
+    V.querySelectorAll('[data-editassign]').forEach(b => b.addEventListener('click', () => {
+      const a = c.assignments.find(x => x.id === +b.dataset.editassign);
+      openModal(`<h3 class="text-xl font-bold mb-4">${tt('Edit assignment')}</h3><form id="editAssign" class="grid sm:grid-cols-2 gap-3">
+        <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1" for="eaT">${tt('Title')}</label><input id="eaT" name="title" class="field" dir="auto" value="${esc(a.title)}" required></div>
+        <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1" for="eaD">${tt('Instructions')}</label><textarea id="eaD" name="description" rows="3" class="field" dir="auto">${esc(a.description || '')}</textarea></div>
+        <div><label class="block text-xs font-bold mb-1" for="eaK">${tt('Type')}</label><select id="eaK" name="kind" class="field">${['homework', 'lab', 'quiz', 'project'].map(k => `<option value="${k}" ${a.kind === k ? 'selected' : ''}>${tt(k)}</option>`).join('')}</select></div>
+        <div><label class="block text-xs font-bold mb-1" for="eaS">${tt('Session')}</label><select id="eaS" name="session_n" class="field"><option value="">${tt('Any session')}</option>${c.sessions.map(s => `<option value="${s.n}" ${a.session_n === s.n ? 'selected' : ''}>${tt('Session {n}', { n: s.n })}</option>`).join('')}</select></div>
+        <div><label class="block text-xs font-bold mb-1" for="eaDue">${tt('Due date')}</label><input id="eaDue" type="date" name="due_date" class="field" value="${esc(a.due_date || '')}"></div>
+        <div><label class="block text-xs font-bold mb-1" for="eaP">${tt('Points')}</label><input id="eaP" type="number" min="1" name="max_score" class="field" value="${esc(a.max_score)}"></div>
+        <div class="sm:col-span-2 flex justify-end gap-2 pt-2"><button type="button" class="btn btn-sec" data-close>${tt('Cancel')}</button><button class="btn btn-pri">${tt('Save changes')}</button></div></form>`);
+      $('#editAssign').addEventListener('submit', e => { e.preventDefault(); const d = formData(e.target); d.session_n = d.session_n ? +d.session_n : null; busy(e.submitter, async () => { await api('/api/lms/assignments/' + a.id, { method: 'PATCH', body: d }); closeModal(); await reload(t('Assignment updated')); }); });
+    }));
   };
-  if (!['sessions', 'assignments', 'materials', 'news', 'students', 'about'].includes(tab)) tab = 'sessions';
+  if (!['sessions', 'assignments', 'grades', 'materials', 'news', 'students', 'about'].includes(tab)) tab = 'sessions';
   render();
 
   async function gradeDialog(aid) {
     const { assignment: a, submissions } = await api(`/api/lms/assignments/${aid}/submissions`);
     let changed = false;
-    openModal(`<div class="flex items-start justify-between gap-3 mb-4"><div class="min-w-0"><h3 class="text-xl font-bold" dir="auto">${esc(a.title)}</h3><p class="text-sm text-slate-500">${tt('Out of {n} points', { n: a.max_score })}</p></div><button data-close class="btn btn-sec btn-sm" aria-label="${tt('Close')}"><i class="fa-solid fa-xmark"></i></button></div>
+    openModal(`<div class="flex items-start justify-between gap-3 mb-4"><div class="min-w-0"><h3 class="text-xl font-bold" dir="auto">${esc(a.title)}</h3><p class="text-sm text-slate-500">${tt('Out of {n} points', { n: a.max_score })}</p><p class="text-xs text-slate-500 mt-1">${tt('Save a score to grade. Reopen lets the student change their work and submit again.')}</p></div><button data-close class="btn btn-sec btn-sm" aria-label="${tt('Close')}"><i class="fa-solid fa-xmark"></i></button></div>
       <div class="space-y-3 max-h-[65vh] overflow-y-auto">${submissions.map(s => s.id ? `<form data-sub="${s.id}" class="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
-        <div class="flex items-center gap-2"><b class="flex-1" dir="auto">${esc(s.name)}</b><span class="text-xs text-slate-500">${fmtDate(s.submitted_at)}</span></div>
+        <div class="flex items-center gap-2"><b class="flex-1" dir="auto">${esc(s.name)}</b>${s.score != null ? `<span data-gradedpill>${pill(PILL.green, t('Graded'))}</span>` : ''}<span class="text-xs text-slate-500">${fmtDate(s.submitted_at)}</span></div>
         ${s.link ? `<a href="${link(s.link)}" target="_blank" rel="noopener" class="text-sm text-blue-600 break-all" dir="ltr">${esc(s.link)}</a>` : ''}${s.note ? `<p class="text-sm text-slate-600 dark:text-slate-300" dir="auto">${esc(s.note)}</p>` : ''}
-        <div class="grid grid-cols-[90px_1fr_auto] gap-2"><input name="score" type="number" min="0" max="${esc(a.max_score)}" class="field" placeholder="${tt('Score')}" value="${esc(s.score ?? '')}" aria-label="${tt('Score for {name}', { name: s.name })}"><input name="feedback" class="field" dir="auto" placeholder="${tt('Feedback')}" value="${esc(s.feedback || '')}" aria-label="${tt('Feedback')}"><button class="btn btn-pri btn-sm">${tt(s.score != null ? 'Update' : 'Save')}</button></div></form>`
+        <div class="grid grid-cols-[90px_1fr_auto] gap-2"><input name="score" type="number" min="0" max="${esc(a.max_score)}" class="field" placeholder="${tt('Score')}" value="${esc(s.score ?? '')}" aria-label="${tt('Score for {name}', { name: s.name })}"><input name="feedback" class="field" dir="auto" placeholder="${tt('Feedback')}" value="${esc(s.feedback || '')}" aria-label="${tt('Feedback')}"><button class="btn btn-pri btn-sm">${tt(s.score != null ? 'Update' : 'Save')}</button></div>${s.score != null ? `<div class="flex justify-end"><button type="button" data-reopen class="text-xs font-semibold text-blue-600 dark:text-blue-400 p-1"><i class="fa-solid fa-rotate-left"></i> ${tt('Reopen')}</button></div>` : ''}</form>`
         : `<div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 text-sm flex justify-between gap-2"><span dir="auto">${esc(s.name)}</span><span class="text-slate-500">${tt('Not submitted')}</span></div>`).join('') || `<p class="text-slate-500">${tt('No students enrolled.')}</p>`}</div>`);
-    $('#modalBody').querySelectorAll('[data-sub]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await api(`/api/lms/submissions/${f.dataset.sub}/grade`, { method: 'PUT', body: formData(f) }); changed = true; toast(t('Grade saved')); }); }));
+    $('#modalBody').querySelectorAll('[data-sub]').forEach(f => {
+      f.addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await api(`/api/lms/submissions/${f.dataset.sub}/grade`, { method: 'PUT', body: formData(f) }); changed = true; toast(t('Grade saved')); }); });
+      f.querySelector('[data-reopen]')?.addEventListener('click', e => { const btn = e.currentTarget; busy(btn, async () => {
+        await api(`/api/lms/submissions/${f.dataset.sub}/grade`, { method: 'PUT', body: { score: '', feedback: f.feedback.value } });
+        changed = true; f.score.value = ''; f.querySelector('[data-gradedpill]')?.remove(); f.querySelector('button:not([type])').textContent = t('Save'); btn.closest('div').remove(); toast(t('Reopened — the student can resubmit'));
+      }); });
+    });
     // refresh counts behind the dialog once it closes
     const obs = new MutationObserver(() => { if ($('#modal').classList.contains('hidden')) { obs.disconnect(); if (changed) reload(); } });
     obs.observe($('#modal'), { attributes: true, attributeFilter: ['class'] });
