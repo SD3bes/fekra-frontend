@@ -378,6 +378,16 @@ const AR = {
   "Submitted, not graded": "سلّم ولم يُصحَّح", "Missing": "لم يسلّم"
 };
 Object.assign(AR, {
+  "Welcome back. Last sign-in: {date} from {ip}. Not you? Change your password.": "مرحباً بعودتك. آخر تسجيل دخول: {date} من {ip}. لم تكن أنت؟ غيّر كلمة المرور.",
+  "You were signed out after {n} minutes without activity. Please sign in again.": "تم تسجيل خروجك بعد {n} دقيقة بدون نشاط. يرجى تسجيل الدخول مجدداً.",
+  "You were signed out after 30 minutes without activity. Please sign in again.": "تم تسجيل خروجك بعد 30 دقيقة بدون نشاط. يرجى تسجيل الدخول مجدداً.",
+  "Still there?": "هل ما زلت هنا؟", "Stay signed in": "البقاء متصلاً",
+  "For your security, you\u2019ll be signed out in 2 minutes because there was no activity.": "لحمايتك، سيتم تسجيل خروجك خلال دقيقتين لعدم وجود نشاط.",
+  "Previous sign-in: {date} from {ip}": "تسجيل الدخول السابق: {date} من {ip}",
+  "For your security you are signed out after {m} minutes without activity, and after {h} hours at most.": "لحمايتك يتم تسجيل خروجك بعد {m} دقيقة بدون نشاط، وبعد {h} ساعة كحد أقصى.",
+  "Sign-ins end after 30 minutes without activity, and after 12 hours at most.": "تنتهي الجلسة بعد 30 دقيقة بدون نشاط، وبعد 12 ساعة كحد أقصى.",
+  "Everyone sees when and from where they last signed in, so a stranger\u2019s sign-in stands out.": "كل مستخدم يرى متى ومن أين سجّل دخوله آخر مرة، فيظهر أي دخول غريب.",
+  "Auto sign-out when idle": "خروج تلقائي عند عدم النشاط",
   // navigation and structure: track -> phase -> sessions
   "My phases": "مراحلي", "Phases I teach": "المراحل التي أدرّسها", "All phases": "كل المراحل", "No phases yet.": "لا توجد مراحل بعد.",
   "Dashboard": "لوحة التحكم", "Phases & sessions": "المراحل والمحاضرات", "People & track access": "الأشخاص وصلاحيات المسارات",
@@ -513,7 +523,7 @@ const WA = '<a class="text-blue-600 dark:text-blue-400 font-semibold" href="http
 let pendingCount = 0, token = null, me = null, curriculum = null, cohorts = [], route = { view: 'home' }, tab = null, openN = null, who = 'student';
 try { token = localStorage.getItem('fekraToken'); } catch {}
 
-function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.add('hidden'), 3000); }
+function toast(msg, ms = 3000) { const el = $('#toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.add('hidden'), ms); }
 
 async function api(path, opts = {}) {
   if (!API) throw new Error(t('The portal is not connected to the server yet.'));
@@ -529,7 +539,7 @@ async function api(path, opts = {}) {
     const mins = Math.max(1, Math.round((data.retry_after || 60) / 60));
     throw new Error(mins === 1 ? t('Too many failed sign-in attempts. Try again in 1 minute.') : t('Too many failed sign-in attempts. Try again in {n} minutes.', { n: mins }));
   }
-  if (res.status === 401 && path !== '/api/auth/login') { signOut(); throw new Error(tServer(data.error) || t('Please sign in again.')); }
+  if (res.status === 401 && path !== '/api/auth/login') { signOut(tServer(data.error)); throw new Error(tServer(data.error) || t('Please sign in again.')); }
   if (!res.ok) throw new Error(tServer(data.error) || t('Something went wrong. Please try again.'));
   return data;
 }
@@ -587,17 +597,20 @@ $('#loginForm').addEventListener('submit', e => {
     try {
       const r = await api('/api/auth/login', { method: 'POST', body: { email, password } });
       token = r.token; me = r.user; try { localStorage.setItem('fekraToken', token); } catch {}
+      if (me.previous_login) setTimeout(() => toast(t('Welcome back. Last sign-in: {date} from {ip}. Not you? Change your password.', { date: fmtDateTime(me.previous_login.at), ip: me.previous_login.ip || '—' }), 8000), 1200);
       $('#password').value = '';
       await start();
     } catch (err) { errEl.textContent = err.message; errEl.classList.remove('hidden'); }
   });
 });
-function signOut() {
+function signOut(msg) {
   token = null; me = null; cohorts = []; route = { view: 'home' }; tab = null; closeModal.locked = false; closeModal();
   try { localStorage.removeItem('fekraToken'); } catch {}
   $('#app').classList.add('hidden'); $('#gateway').classList.remove('hidden');
+  clearInterval(idleTimer);
+  if (typeof msg === 'string' && msg) { pane('loginPane'); const el = $('#loginErr'); el.textContent = msg; el.classList.remove('hidden'); }
 }
-$('#logoutBtn').addEventListener('click', signOut);
+$('#logoutBtn').addEventListener('click', () => signOut());
 
 function passwordDialog(forced) {
   closeModal.locked = forced;
@@ -608,7 +621,7 @@ function passwordDialog(forced) {
     <div><label class="block text-sm font-semibold mb-1.5" for="np">${tt('New password')}</label><input id="np" name="new_password" type="password" minlength="8" autocomplete="new-password" class="field" dir="ltr" required></div>
     <div class="flex gap-2 justify-end">${forced ? `<button type="button" class="btn btn-sec" id="pwOut">${tt('Sign out')}</button>` : `<button type="button" class="btn btn-sec" data-close>${tt('Cancel')}</button>`}<button class="btn btn-pri">${tt('Save password')}</button></div>
   </form>`);
-  $('#pwOut')?.addEventListener('click', signOut);
+  $('#pwOut')?.addEventListener('click', () => signOut());
   $('#pwForm').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { const r = await api('/api/auth/password', { method: 'POST', body: formData(e.target) }); if (r.token) { token = r.token; lsSet('fekraToken', token); } me.must_change_password = 0; closeModal.locked = false; closeModal(); toast(t('Password updated')); maybeWelcome(); }); });
 }
 $('#pwBtn').addEventListener('click', accountDialog);
@@ -621,7 +634,7 @@ function accountDialog() {
     <div><label class="block text-sm font-semibold mb-1.5" for="meP">${tt('WhatsApp number')}</label><input id="meP" name="phone" type="tel" class="field" dir="ltr" value="${esc(me.phone || '')}" placeholder="010XXXXXXXX"></div>
     <div class="flex flex-wrap justify-between gap-2 pt-2"><button type="button" id="toPw" class="btn btn-sec"><i class="fa-solid fa-key"></i> ${tt('Change password')}</button><button class="btn btn-pri">${tt('Save changes')}</button></div>
   </form>
-  <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800"><p class="text-xs text-slate-500 mb-2">${tt('Lost a phone or used a shared computer? This signs your account out everywhere, including here.')}</p><button type="button" id="outAll" class="btn btn-sec btn-sm"><i class="fa-solid fa-power-off text-red-600"></i> ${tt('Sign out on all devices')}</button></div>`);
+  <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">${me.previous_login ? `<p class="text-sm mb-3"><i class="fa-solid fa-clock-rotate-left text-blue-600"></i> ${tt('Previous sign-in: {date} from {ip}', { date: fmtDateTime(me.previous_login.at), ip: me.previous_login.ip || '—' })}</p>` : ''}<p class="text-xs text-slate-500 mb-2">${tt('For your security you are signed out after {m} minutes without activity, and after {h} hours at most.', { m: me.limits?.idle_minutes || 30, h: me.limits?.session_hours || 12 })}</p><p class="text-xs text-slate-500 mb-2">${tt('Lost a phone or used a shared computer? This signs your account out everywhere, including here.')}</p><button type="button" id="outAll" class="btn btn-sec btn-sm"><i class="fa-solid fa-power-off text-red-600"></i> ${tt('Sign out on all devices')}</button></div>`);
   $('#outAll').addEventListener('click', e => busy(e.currentTarget, async () => { await api('/api/auth/logout-all', { method: 'POST' }); signOut(); toast(t('Signed out on all devices')); }));
   $('#toPw').addEventListener('click', () => passwordDialog(false));
   $('#meForm').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { me = await api('/api/auth/me', { method: 'PATCH', body: formData(e.target) }); $('#meName').textContent = me.name; $('#meAvatar').textContent = initials(me.name); closeModal(); toast(t('Profile saved')); }); });
@@ -648,6 +661,30 @@ document.querySelectorAll('.langBtn').forEach(b => b.addEventListener('click', (
 }));
 $('#menuBtn').addEventListener('click', () => $('#side').classList.toggle('hidden'));
 
+// ---------------------------------------------------------------- login time limits
+// Signed out automatically after a period without activity (the server enforces the same limit).
+const fmtDateTime = d => { if (!d) return ''; const x = new Date(d.replace(' ', 'T') + 'Z'); return isNaN(x) ? esc(d) : x.toLocaleString(locale(), { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); };
+let idleTimer = null, lastPing = Date.now();
+const idleMs = () => (me?.limits?.idle_minutes || 30) * 60000;
+const markActive = () => lsSet('fekraLastAct', String(Date.now()));
+['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(ev => addEventListener(ev, () => { if (me && Date.now() - +(lsGet('fekraLastAct') || 0) > 5000) markActive(); }, { passive: true, capture: true }));
+function startIdleWatch() {
+  markActive(); lastPing = Date.now(); clearInterval(idleTimer);
+  idleTimer = setInterval(() => {
+    if (!me) { clearInterval(idleTimer); return; }
+    const idle = Date.now() - +(lsGet('fekraLastAct') || Date.now()), left = idleMs() - idle;
+    if (left <= 0) { signOut(t('You were signed out after {n} minutes without activity. Please sign in again.', { n: idleMs() / 60000 })); return; }
+    if (left <= 120000 && !$('#idleWarn')) {
+      closeModal.locked = false;
+      openModal(`<div id="idleWarn"><div class="w-12 h-12 rounded-full tone-amber grid place-items-center mb-3"><i class="fa-solid fa-hourglass-half text-xl"></i></div><h3 class="text-xl font-bold mb-1">${tt('Still there?')}</h3><p class="text-sm text-slate-500 mb-5">${tt('For your security, you’ll be signed out in 2 minutes because there was no activity.')}</p><div class="flex justify-end gap-2"><button type="button" id="idleOut" class="btn btn-sec">${tt('Sign out')}</button><button type="button" id="idleStay" class="btn btn-pri">${tt('Stay signed in')}</button></div></div>`);
+      $('#idleStay').addEventListener('click', () => { markActive(); lastPing = Date.now(); api('/api/auth/me').catch(() => {}); closeModal(); });
+      $('#idleOut').addEventListener('click', () => signOut());
+    }
+    // keep the server's clock in step while the person is reading without clicking anything that loads data
+    if (idle < 60000 && Date.now() - lastPing > 5 * 60000) { lastPing = Date.now(); api('/api/auth/me').catch(() => {}); }
+  }, 15000);
+}
+
 // ---------------------------------------------------------------- shell
 const TR = id => (curriculum?.tracks || []).find(x => x.id === id) || { id, name: id, color: '#2563eb', phases: [] };
 const initials = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
@@ -668,6 +705,7 @@ async function start() {
   if (route.view === 'home') route = me.role === 'admin' ? { view: 'admin-home' } : cohorts.length ? { view: 'cohort', id: cohorts[0].id } : { view: 'empty' };
   await show();
   if (me.must_change_password) passwordDialog(true); else maybeWelcome();
+  startIdleWatch();
 }
 const navBtn = (v, icon, label, badge = '') => `<button type="button" data-go="${v}" class="nav-item ${route.view === v ? 'on' : ''}"><i class="fa-solid ${icon} w-4 text-center"></i><span class="flex-1 text-start">${tt(label)}</span>${badge}</button>`;
 function renderNav() {
@@ -1161,7 +1199,7 @@ async function adminCohorts() {
 }
 
 const CIA = [
-  ['fa-user-lock', 'Confidentiality', 'Only the right people can see the data.', ['Passwords are stored scrambled (hashed), never as plain text.', 'Sign-in pauses after 5 wrong passwords for 15 minutes.', 'Students and instructors only see phases of the tracks you give them.', 'Students see only their own grades; instructors only the phases they teach.', 'Only the academy website can talk to the server, and all traffic is encrypted (HTTPS).']],
+  ['fa-user-lock', 'Confidentiality', 'Only the right people can see the data.', ['Passwords are stored scrambled (hashed), never as plain text.', 'Sign-in pauses after 5 wrong passwords for 15 minutes.', 'Sign-ins end after 30 minutes without activity, and after 12 hours at most.', 'Everyone sees when and from where they last signed in, so a stranger\u2019s sign-in stands out.', 'Students and instructors only see phases of the tracks you give them.', 'Students see only their own grades; instructors only the phases they teach.', 'Only the academy website can talk to the server, and all traffic is encrypted (HTTPS).']],
   ['fa-scale-balanced', 'Integrity', 'Data stays correct, and every change is traceable.', ['Important actions are written to the activity log below: who, what, when and from where.', 'Grade changes record the old and the new score.', 'Changing a password or a role signs that person out on every device.', 'Unsafe links are refused, and points can never drop below a score already given.']],
   ['fa-server', 'Availability', 'The portal stays up and the data can be recovered.', ['Runs on Vercel and MongoDB Atlas, online around the clock.', 'Download a full backup any time (passwords are never included).', 'Sign-ups, sign-ins and voting are rate-limited to stop flooding.', 'Works on phones and slow connections.']]
 ];
@@ -1169,7 +1207,7 @@ async function adminSecurity() {
   let q = '', log = await api('/api/admin/audit?limit=300');
   const rows = () => log.rows.length ? log.rows.map(r => `<tr class="border-t border-slate-100 dark:border-slate-800 ${r.action === 'Failed sign-in' ? 'bg-red-50/60 dark:bg-red-950/20' : ''}"><td class="p-3 whitespace-nowrap text-slate-500">${fmtDate(r.at)} <span dir="ltr">${esc((r.at || '').slice(11, 16))}</span></td><td class="p-3"><span class="font-semibold" dir="auto">${esc(r.user_name || '—')}</span>${r.role ? `<span class="block text-xs text-slate-500">${tt(r.role)}</span>` : ''}</td><td class="p-3 font-semibold">${tt(r.action)}</td><td class="p-3 text-slate-600 dark:text-slate-300" dir="auto">${esc(r.target)}${r.detail ? `<span class="block text-xs text-slate-500">${esc(r.detail)}</span>` : ''}</td><td class="p-3 text-xs text-slate-500" dir="ltr">${esc(r.ip)}</td></tr>`).join('') : `<tr><td colspan="5" class="p-6 text-center text-slate-500">${tt('Nothing found.')}</td></tr>`;
   $('#view').innerHTML = pageHead('Security', 'How the portal protects your data (the CIA triad), what it recorded, and what you should do.', `<button type="button" id="backupBtn" class="btn btn-pri"><i class="fa-solid fa-download"></i> ${tt('Download backup')}</button>`)
-    + `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">${statCard('fa-right-to-bracket', log.signins_24h, 'Sign-ins (24 h)', 'green')}${statCard('fa-triangle-exclamation', log.failed_24h, 'Failed sign-ins (24 h)', log.failed_24h > 10 ? 'red' : log.failed_24h ? 'amber' : 'grey')}${statCard('fa-lock', 'HTTPS', 'Encrypted connection', 'blue')}${statCard('fa-clock-rotate-left', '365', 'Days of activity kept', 'violet')}</div>
+    + `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">${statCard('fa-right-to-bracket', log.signins_24h, 'Sign-ins (24 h)', 'green')}${statCard('fa-triangle-exclamation', log.failed_24h, 'Failed sign-ins (24 h)', log.failed_24h > 10 ? 'red' : log.failed_24h ? 'amber' : 'grey')}${statCard('fa-hourglass-half', '30 min', 'Auto sign-out when idle', 'blue')}${statCard('fa-clock-rotate-left', '365', 'Days of activity kept', 'violet')}</div>
     <div class="grid lg:grid-cols-3 gap-4 mb-6">${CIA.map(([i, h, sub, items]) => `<div class="card p-5"><div class="flex items-center gap-3 mb-2"><span class="w-10 h-10 rounded-xl grid place-items-center tone-blue"><i class="fa-solid ${i}"></i></span><div><h2 class="font-bold">${tt(h)}</h2><p class="text-xs text-slate-500">${tt(sub)}</p></div></div><ul class="space-y-2 mt-3">${items.map(x => `<li class="flex gap-2 text-sm"><i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i><span>${tt(x)}</span></li>`).join('')}</ul></div>`).join('')}</div>
     <div class="card p-5 mb-6 border-amber-300 dark:border-amber-800"><h2 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-list-check text-amber-500"></i>${tt('Your part (the portal can’t do these for you)')}</h2><ul class="grid md:grid-cols-2 gap-2 text-sm">${['Turn on two-step verification for your GitHub, Vercel and MongoDB accounts.', 'Download a backup every week and keep it somewhere safe — the free database has no automatic backups.', 'Use a long password for your admin account that you use nowhere else.', 'Deactivate the accounts of people who leave the academy, and remove track access they no longer need.'].map(x => `<li class="flex gap-2"><i class="fa-regular fa-square text-amber-500 mt-0.5"></i><span>${tt(x)}</span></li>`).join('')}</ul></div>
     <div class="card overflow-hidden"><div class="p-4 flex flex-wrap items-center gap-3 border-b border-slate-200 dark:border-slate-800"><div class="flex-1 min-w-[200px]"><h2 class="font-bold">${tt('Activity log')}</h2><p class="text-xs text-slate-500">${tt('Latest 300 actions. Failed sign-ins are highlighted.')}</p></div><label class="relative"><i class="fa-solid fa-magnifying-glass absolute start-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i><input id="auditQ" type="search" class="field !py-2 !ps-9 !w-64 max-w-full" placeholder="${tt('Search person or action')}" aria-label="${tt('Search person or action')}"></label></div>
