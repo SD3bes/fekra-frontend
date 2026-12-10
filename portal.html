@@ -378,6 +378,24 @@ const AR = {
   "Submitted, not graded": "سلّم ولم يُصحَّح", "Missing": "لم يسلّم"
 };
 Object.assign(AR, {
+  "Automatic backups to your own server": "نسخ احتياطي تلقائي على خادمك",
+  "Set up. Key created {date} by {name}.": "تم الإعداد. أُنشئ المفتاح {date} بواسطة {name}.",
+  "Last backup taken: {date} from {ip}": "آخر نسخة احتياطية: {date} من {ip}",
+  "No backup taken yet. Run the script once on your server to check it works.": "لم تؤخذ نسخة بعد. شغّل السكربت مرة على خادمك للتأكد أنه يعمل.",
+  "Your server downloads a full backup every week by itself. Create a key, download the ready script, and put it on your server.": "خادمك ينزّل نسخة احتياطية كاملة كل أسبوع تلقائياً. أنشئ مفتاحاً ونزّل السكربت الجاهز وضعه على خادمك.",
+  "New key": "مفتاح جديد", "Cancel key": "إلغاء المفتاح", "Create backup key": "إنشاء مفتاح نسخ احتياطي",
+  "Create a new backup key?": "إنشاء مفتاح نسخ احتياطي جديد؟", "The old key stops working right away. Put the new script on your server.": "المفتاح القديم يتوقف فوراً. ضع السكربت الجديد على خادمك.",
+  "Create new key": "إنشاء مفتاح جديد", "Cancel the backup key?": "إلغاء مفتاح النسخ الاحتياطي؟",
+  "Your server will stop taking backups until you create a new key.": "سيتوقف خادمك عن أخذ النسخ حتى تنشئ مفتاحاً جديداً.", "Backup key cancelled": "تم إلغاء المفتاح",
+  "Your backup key": "مفتاح النسخ الاحتياطي", "It is shown only this once. The scripts below already contain it.": "يظهر هذه المرة فقط. السكربتات بالأسفل تحتويه بالفعل.",
+  "Download the script for your server": "نزّل السكربت المناسب لخادمك", "Linux / cPanel": "Linux / cPanel", "Windows server": "خادم Windows",
+  "Upload the script to your server (for example with File Manager).": "ارفع السكربت على خادمك (مثلاً من File Manager).",
+  "Schedule it weekly: in cPanel open Cron Jobs; on Windows use Task Scheduler. The exact line is written at the top of the script.": "اجعله يعمل أسبوعياً: في cPanel افتح Cron Jobs، وفي Windows استخدم Task Scheduler. السطر المطلوب مكتوب أعلى السكربت.",
+  "Run it once by hand. \"Last backup taken\" on this page then shows the date.": "شغّله مرة يدوياً. ستظهر «آخر نسخة احتياطية» في هذه الصفحة بالتاريخ.",
+  "The key can only download backups (never passwords). Keep the script private. If it leaks, press New key.": "المفتاح يسمح فقط بتنزيل النسخ (بدون كلمات المرور أبداً). احتفظ بالسكربت سرياً، وإن تسرّب اضغط «مفتاح جديد».",
+  "Copy key": "نسخ المفتاح",
+  "Created a backup key": "أنشأ مفتاح نسخ احتياطي", "Cancelled the backup key": "ألغى مفتاح النسخ الاحتياطي",
+  "Rejected backup request": "رُفض طلب نسخ احتياطي", "Automatic backup downloaded": "تم تنزيل نسخة احتياطية تلقائية",
   "Welcome back. Last sign-in: {date} from {ip}. Not you? Change your password.": "مرحباً بعودتك. آخر تسجيل دخول: {date} من {ip}. لم تكن أنت؟ غيّر كلمة المرور.",
   "You were signed out after {n} minutes without activity. Please sign in again.": "تم تسجيل خروجك بعد {n} دقيقة بدون نشاط. يرجى تسجيل الدخول مجدداً.",
   "You were signed out after 30 minutes without activity. Please sign in again.": "تم تسجيل خروجك بعد 30 دقيقة بدون نشاط. يرجى تسجيل الدخول مجدداً.",
@@ -1210,15 +1228,51 @@ async function adminSecurity() {
     + `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">${statCard('fa-right-to-bracket', log.signins_24h, 'Sign-ins (24 h)', 'green')}${statCard('fa-triangle-exclamation', log.failed_24h, 'Failed sign-ins (24 h)', log.failed_24h > 10 ? 'red' : log.failed_24h ? 'amber' : 'grey')}${statCard('fa-hourglass-half', '30 min', 'Auto sign-out when idle', 'blue')}${statCard('fa-clock-rotate-left', '365', 'Days of activity kept', 'violet')}</div>
     <div class="grid lg:grid-cols-3 gap-4 mb-6">${CIA.map(([i, h, sub, items]) => `<div class="card p-5"><div class="flex items-center gap-3 mb-2"><span class="w-10 h-10 rounded-xl grid place-items-center tone-blue"><i class="fa-solid ${i}"></i></span><div><h2 class="font-bold">${tt(h)}</h2><p class="text-xs text-slate-500">${tt(sub)}</p></div></div><ul class="space-y-2 mt-3">${items.map(x => `<li class="flex gap-2 text-sm"><i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i><span>${tt(x)}</span></li>`).join('')}</ul></div>`).join('')}</div>
     <div class="card p-5 mb-6 border-amber-300 dark:border-amber-800"><h2 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-list-check text-amber-500"></i>${tt('Your part (the portal can’t do these for you)')}</h2><ul class="grid md:grid-cols-2 gap-2 text-sm">${['Turn on two-step verification for your GitHub, Vercel and MongoDB accounts.', 'Download a backup every week and keep it somewhere safe — the free database has no automatic backups.', 'Use a long password for your admin account that you use nowhere else.', 'Deactivate the accounts of people who leave the academy, and remove track access they no longer need.'].map(x => `<li class="flex gap-2"><i class="fa-regular fa-square text-amber-500 mt-0.5"></i><span>${tt(x)}</span></li>`).join('')}</ul></div>
+    <div class="card p-5 mb-6" id="autoBackup"><p class="text-slate-500"><i class="fa-solid fa-spinner fa-spin"></i></p></div>
     <div class="card overflow-hidden"><div class="p-4 flex flex-wrap items-center gap-3 border-b border-slate-200 dark:border-slate-800"><div class="flex-1 min-w-[200px]"><h2 class="font-bold">${tt('Activity log')}</h2><p class="text-xs text-slate-500">${tt('Latest 300 actions. Failed sign-ins are highlighted.')}</p></div><label class="relative"><i class="fa-solid fa-magnifying-glass absolute start-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i><input id="auditQ" type="search" class="field !py-2 !ps-9 !w-64 max-w-full" placeholder="${tt('Search person or action')}" aria-label="${tt('Search person or action')}"></label></div>
       <div class="overflow-x-auto max-h-[70vh]"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950 text-xs text-slate-500 sticky top-0"><tr><th class="p-3 text-start">${tt('When')}</th><th class="p-3 text-start">${tt('Who')}</th><th class="p-3 text-start">${tt('Action')}</th><th class="p-3 text-start">${tt('Details')}</th><th class="p-3 text-start">${tt('Network address')}</th></tr></thead><tbody id="auditRows">${rows()}</tbody></table></div></div>`;
   let h;
   $('#auditQ').addEventListener('input', e => { q = e.target.value.trim(); clearTimeout(h); h = setTimeout(async () => { try { log = await api('/api/admin/audit?limit=300' + (q ? '&q=' + encodeURIComponent(q) : '')); $('#auditRows').innerHTML = rows(); } catch (err) { toast(err.message); } }, 350); });
+  drawAutoBackup();
   $('#backupBtn').addEventListener('click', e => busy(e.currentTarget, async () => {
     const data = await api('/api/admin/backup');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = `fekra-portal-backup-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast(t('Backup downloaded — keep it somewhere safe'));
   }));
+}
+
+// automatic backups to the academy's own server: a backup key plus a ready-made script
+async function drawAutoBackup() {
+  const box = $('#autoBackup'); if (!box) return;
+  let k; try { k = await api('/api/admin/backup-key'); } catch (e) { box.textContent = e.message; return; }
+  box.innerHTML = `<div class="flex flex-wrap items-start gap-4"><span class="w-10 h-10 rounded-xl grid place-items-center ${k.exists ? 'tone-green' : 'tone-amber'} shrink-0"><i class="fa-solid fa-hard-drive"></i></span>
+    <div class="flex-1 min-w-[240px]"><h2 class="font-bold">${tt('Automatic backups to your own server')}</h2>
+      ${k.exists ? `<p class="text-sm mt-1"><i class="fa-solid fa-circle-check text-emerald-600"></i> ${tt('Set up. Key created {date} by {name}.', { date: fmtDateTime(k.created_at), name: k.created_by || '—' })}</p>
+        <p class="text-sm text-slate-500 mt-1">${k.last_used_at ? tt('Last backup taken: {date} from {ip}', { date: fmtDateTime(k.last_used_at), ip: k.last_used_ip || '—' }) : tt('No backup taken yet. Run the script once on your server to check it works.')}</p>`
+      : `<p class="text-sm text-slate-500 mt-1">${tt('Your server downloads a full backup every week by itself. Create a key, download the ready script, and put it on your server.')}</p>`}</div>
+    <div class="flex flex-wrap gap-2">${k.exists ? `<button type="button" id="bkNew" class="btn btn-sec btn-sm"><i class="fa-solid fa-rotate"></i> ${tt('New key')}</button><button type="button" id="bkOff" class="btn btn-sec btn-sm"><i class="fa-solid fa-ban text-red-600"></i> ${tt('Cancel key')}</button>` : `<button type="button" id="bkNew" class="btn btn-pri btn-sm"><i class="fa-solid fa-key"></i> ${tt('Create backup key')}</button>`}</div></div>`;
+  const create = () => busy($('#bkNew'), async () => { const { key } = await api('/api/admin/backup-key', { method: 'POST' }); backupKeyDialog(key); drawAutoBackup(); });
+  $('#bkNew').addEventListener('click', () => k.exists ? confirmDialog(t('Create a new backup key?'), t('The old key stops working right away. Put the new script on your server.'), t('Create new key'), create) : create());
+  $('#bkOff')?.addEventListener('click', () => confirmDialog(t('Cancel the backup key?'), t('Your server will stop taking backups until you create a new key.'), t('Cancel key'), async () => { await api('/api/admin/backup-key', { method: 'DELETE' }); toast(t('Backup key cancelled')); drawAutoBackup(); }));
+}
+function backupKeyDialog(key) {
+  closeModal.locked = true;
+  openModal(`<h3 class="text-xl font-bold mb-1">${tt('Your backup key')}</h3><p class="text-sm text-slate-500 mb-3">${tt('It is shown only this once. The scripts below already contain it.')}</p>
+    <pre class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 font-mono text-sm break-all whitespace-pre-wrap mb-4" dir="ltr">${esc(key)}</pre>
+    <p class="text-sm font-bold mb-2">${tt('Download the script for your server')}</p>
+    <div class="grid sm:grid-cols-2 gap-2 mb-4"><button type="button" data-script="sh" class="btn btn-sec"><i class="fa-brands fa-linux"></i> ${tt('Linux / cPanel')}</button><button type="button" data-script="ps1" class="btn btn-sec"><i class="fa-brands fa-windows"></i> ${tt('Windows server')}</button></div>
+    <ol class="text-sm space-y-1.5 list-decimal ps-5 mb-4 text-slate-600 dark:text-slate-300"><li>${tt('Upload the script to your server (for example with File Manager).')}</li><li>${tt('Schedule it weekly: in cPanel open Cron Jobs; on Windows use Task Scheduler. The exact line is written at the top of the script.')}</li><li>${tt('Run it once by hand. "Last backup taken" on this page then shows the date.')}</li></ol>
+    <p class="text-xs text-slate-500 mb-4"><i class="fa-solid fa-shield-halved"></i> ${tt('The key can only download backups (never passwords). Keep the script private. If it leaks, press New key.')}</p>
+    <div class="flex flex-wrap justify-end gap-2"><button type="button" id="copyKey" class="btn btn-sec"><i class="fa-regular fa-copy"></i> ${tt('Copy key')}</button><button type="button" id="keyDone" class="btn btn-pri">${tt('Done')}</button></div>`);
+  $('#copyKey').addEventListener('click', async e => { try { await navigator.clipboard.writeText(key); e.currentTarget.innerHTML = `<i class="fa-solid fa-check"></i> ${tt('Copied')}`; } catch {} });
+  $('#keyDone').addEventListener('click', () => { closeModal.locked = false; closeModal(); });
+  $('#modalBody').querySelectorAll('[data-script]').forEach(b => b.addEventListener('click', () => busy(b, async () => {
+    const ext = b.dataset.script, res = await fetch(`./tools/fekra-backup.${ext}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(t('Something went wrong. Please try again.'));
+    let text = (await res.text()).replace('PASTE-YOUR-BACKUP-KEY-HERE', key);
+    if (ext === 'ps1') text = text.replace(/\r?\n/g, '\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = `fekra-backup.${ext}`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  })));
 }
 
 async function adminLeads() {
