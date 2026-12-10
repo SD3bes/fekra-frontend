@@ -153,9 +153,10 @@
       </a>
 
       <!-- Desktop Menu -->
-      <ul class="hidden lg:flex space-x-6 text-sm font-semibold text-slate-600 dark:text-slate-300 items-center rtl:space-x-reverse">
+      <ul class="hidden lg:flex whitespace-nowrap space-x-3 xl:space-x-6 text-sm font-semibold text-slate-600 dark:text-slate-300 items-center rtl:space-x-reverse">
         <li><a href="./index.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navHome">Home</a></li>
         <li><a href="./portfolio.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navPortfolio">Portfolio</a></li>
+        <li><a href="./tools.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navTools">Tools</a></li>
         <li><a href="./services.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navServices">Services (-30%)</a></li>
         <li><a href="./index.html#team" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navTeam">Team</a></li>
         <li class="flex items-center gap-2">
@@ -186,6 +187,7 @@
     <div id="mobileMenu" class="hidden lg:hidden pt-4 pb-2 border-t border-slate-200 dark:border-slate-800 mt-3 space-y-3 px-2">
       <a href="./index.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navHome">Home</a>
       <a href="./portfolio.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navPortfolio">Portfolio</a>
+      <a href="./tools.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navTools">Tools</a>
       <a href="./services.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navServices">Services (-30%)</a>
       <a href="./index.html#team" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navTeam">Team</a>
       <a href="./index.html#contact" onclick="closeMobileMenu()" class="block text-center bg-blue-600 text-white font-bold py-2.5 rounded-xl shadow-md text-sm">Contact Us</a>
@@ -599,7 +601,7 @@
 
     const i18n = {
       en: {
-        navHome: "Home", navPortfolio: "Portfolio", navServices: "Services (-30%)", navTeam: "Team",
+        navHome: "Home", navPortfolio: "Portfolio", navTools: "Tools", navServices: "Services (-30%)", navTeam: "Team",
         catalogTitle: "Curriculum Ecosystem & Tuition",
         tuitionHighlight: "Tuition: 4,000 EGP per Phase (1 Month) • 8 Sessions (2 sessions/week, 2.0 hrs each = 16 training hours/phase)",
         filterAll: "All Tracks", filterVibe: "Vibe Coding", filterCode: "Coding", filterSecurity: "Infra & Security", filterDesign: "Creative",
@@ -643,7 +645,7 @@
         rightsText: "© 2026 Fekra Tech Academy. All rights reserved."
       },
       ar: {
-        navHome: "الرئيسية", navPortfolio: "معرض المشاريع", navServices: "الخدمات (-30%)", navTeam: "فريقنا",
+        navHome: "الرئيسية", navPortfolio: "معرض المشاريع", navTools: "الأدوات", navServices: "الخدمات (-30%)", navTeam: "فريقنا",
         catalogTitle: "المناهج الدراسية وتكلفة المراحل",
         tuitionHighlight: "تكلفة المرحلة الواحدة: 4,000 ج.م للمرحلة (شهر) • 8 حصص للمرحلة (حصتين أسبوعياً، زمن الحصة ساعتان = 16 ساعة تدريبية)",
         filterAll: "كل المسارات", filterVibe: "فايب كودينج", filterCode: "البرمجة", filterSecurity: "الأنظمة والأمن", filterDesign: "التصميم الإبداعي",

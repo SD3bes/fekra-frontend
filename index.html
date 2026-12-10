@@ -212,9 +212,10 @@
       </div>
 
       <!-- Desktop Nav Menu -->
-      <ul class="hidden lg:flex space-x-6 text-sm font-semibold text-slate-600 dark:text-slate-300 items-center rtl:space-x-reverse">
+      <ul class="hidden lg:flex whitespace-nowrap space-x-3 xl:space-x-6 text-sm font-semibold text-slate-600 dark:text-slate-300 items-center rtl:space-x-reverse">
         <li><a href="#tracks" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navTracks">Tracks</a></li>
         <li><a href="./portfolio.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navPortfolio">Portfolio</a></li>
+        <li><a href="./tools.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navTools">Tools</a></li>
         <li><a href="./services.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navServices">Services (-30%)</a></li>
         <li><a href="#team" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navTeam">Team</a></li>
         <li><a href="./portal.html" onclick="this.href='./portal.html?lang='+currentLang" class="inline-flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-blue-400"><i class="fa-solid fa-graduation-cap text-blue-600 dark:text-blue-400"></i><span data-i18n="navPortal">Portal</span></a></li>
@@ -249,6 +250,7 @@
     <div id="mobileMenu" class="hidden lg:hidden pt-4 pb-2 border-t border-slate-200 dark:border-slate-800 mt-3 space-y-3 px-2">
       <a href="#tracks" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navTracks">Tracks</a>
       <a href="./portfolio.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navPortfolio">Portfolio</a>
+      <a href="./tools.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navTools">Tools</a>
       <a href="./services.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navServices">Services (-30%)</a>
       <a href="#team" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navTeam">Team</a>
       <a href="./portal.html" onclick="this.href='./portal.html?lang='+currentLang" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm"><i class="fa-solid fa-graduation-cap text-blue-600 dark:text-blue-400"></i><span data-i18n="navPortalLong">Student &amp; Instructor Portal</span></a>
@@ -626,6 +628,7 @@
             <li><a href="#tracks" class="text-slate-300 hover:text-white" data-i18n="navTracks">Tracks</a></li>
             <li><a href="./courses.html" class="text-slate-300 hover:text-white" data-i18n="ftAllTracks">All tracks & Vibe Coding</a></li>
             <li><a href="./portfolio.html" class="text-slate-300 hover:text-white" data-i18n="navPortfolio">Portfolio</a></li>
+            <li><a href="./tools.html" class="text-slate-300 hover:text-white" data-i18n="navTools">Tools</a></li>
             <li><a href="./services.html" class="text-slate-300 hover:text-white" data-i18n="navServices">Services (-30%)</a></li>
             <li><a href="./portal.html" onclick="this.href='./portal.html?lang='+currentLang" class="text-slate-300 hover:text-white" data-i18n="navPortalLong">Student &amp; Instructor Portal</a></li>
             <li><a href="./policies.html" class="text-slate-300 hover:text-white" data-i18n="ftPolicies">Policies & Terms</a></li>
@@ -913,7 +916,7 @@
     const i18n = {
       en: {
         navTracks: "Tracks",
-        navPortfolio: "Portfolio",
+        navPortfolio: "Portfolio", navTools: "Tools",
         navServices: "Services (-30%)",
         navTeam: "Team",
         navPortal: "Portal",
@@ -991,7 +994,7 @@
       },
       ar: {
         navTracks: "المسارات",
-        navPortfolio: "معرض المشاريع",
+        navPortfolio: "معرض المشاريع", navTools: "الأدوات",
         navServices: "الخدمات (-30%)",
         navTeam: "فريقنا",
         navPortal: "البوابة",

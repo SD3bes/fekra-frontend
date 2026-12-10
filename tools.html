@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Fekra Tech Academy | Tools &amp; Virtual Machines</title>
+  <meta name="description" content="Official download links for the lab tools and virtual machines used in cybersecurity, networking and programming.">
+  <meta name="theme-color" content="#0f172a">
+
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@700;900&family=Cairo:wght@300;400;600;700&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+    }
+
+    html[dir="rtl"] {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html[dir="rtl"] .logo-font {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .logo-font {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .code-font {
+      font-family: 'Fira Code', monospace;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .timeline-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+
+    .timeline-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    
+    .dark .timeline-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .video-card-container {
+      width: 100% !important;
+      aspect-ratio: 16 / 9;
+      background-color: #020617 !important;
+      position: relative !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      display: block !important;
+    }
+
+    .video-card-container video {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
+      background-color: #000 !important;
+    }
+
+    .btn-premium {
+      transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    }
+
+    .btn-premium:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-premium:active {
+      transform: translateY(-1px) scale(0.98);
+    }
+
+    .glow-card-blue:hover { box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.25); border-color: rgba(37, 99, 235, 0.5); }
+    .dark .glow-card-blue:hover { box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.4); border-color: rgba(37, 99, 235, 0.6); }
+
+    .glow-card-emerald:hover { box-shadow: 0 15px 30px -5px rgba(16, 185, 129, 0.25); border-color: rgba(16, 185, 129, 0.5); }
+    .dark .glow-card-emerald:hover { box-shadow: 0 15px 30px -5px rgba(16, 185, 129, 0.4); border-color: rgba(16, 185, 129, 0.6); }
+
+    .glow-card-indigo:hover { box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.5); }
+    .dark .glow-card-indigo:hover { box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.35); border-color: rgba(99, 102, 241, 0.6); }
+
+    .glow-card-pink:hover { box-shadow: 0 15px 30px -5px rgba(236, 72, 153, 0.2); border-color: rgba(236, 72, 153, 0.5); }
+    .dark .glow-card-pink:hover { box-shadow: 0 15px 30px -5px rgba(236, 72, 153, 0.35); border-color: rgba(236, 72, 153, 0.6); }
+  </style>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    } catch (e) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 selection:bg-blue-500 selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- Mobile-Optimized Navbar -->
+  <nav class="bg-white/95 dark:bg-slate-900/90 backdrop-blur-md text-slate-900 dark:text-white p-3 sm:p-4 shadow-md sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800/60">
+    <div class="container mx-auto flex justify-between items-center">
+      <a href="./index.html" class="flex items-center gap-2 sm:gap-3 cursor-pointer">
+        <img src="./logo-main.png" alt="Fekra Tech Logo" class="h-9 sm:h-12 object-contain dark:hidden" onerror="this.onerror=null;this.src='./icon-192.png'">
+        <img src="./logo-dark.png" alt="Fekra Tech Logo" class="h-9 sm:h-12 object-contain hidden dark:block" onerror="this.onerror=null;this.src='./icon-192.png'">
+        <h1 class="text-lg sm:text-2xl font-black tracking-widest text-blue-900 dark:text-blue-400 logo-font uppercase">Fekra Tech</h1>
+      </a>
+
+      <ul class="hidden lg:flex whitespace-nowrap space-x-3 xl:space-x-6 text-sm font-semibold text-slate-600 dark:text-slate-300 items-center rtl:space-x-reverse">
+        <li><a href="./index.html" data-i18n="navHome">Home</a></li>
+        <li><a href="./courses.html" data-i18n="navTracks">Tracks & Tuition</a></li>
+        <li><a href="./portfolio.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navPortfolio">Portfolio</a></li>
+        <li><a href="./tools.html" class="text-blue-600 dark:text-blue-400 font-bold" data-i18n="navTools">Tools</a></li>
+        <li><a href="./services.html" data-i18n="navServices">Services (-30%)</a></li>
+        <li><a href="./index.html#team" data-i18n="navTeam">Team</a></li>
+        <li class="flex items-center gap-2">
+          <button onclick="toggleDarkMode()" aria-label="Toggle Dark Mode" class="btn-premium flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 bg-slate-100 dark:bg-slate-800/60 w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700/80 shadow-sm">
+            <i class="darkBtnIcon fa-solid fa-moon"></i>
+          </button>
+          <button onclick="toggleLanguage()" aria-label="Toggle Language" class="btn-premium flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-bold bg-slate-100 dark:bg-slate-800/60 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700/80 shadow-sm">
+            <i class="fa-solid fa-globe"></i> <span class="langBtnText">عربي</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="flex items-center gap-2 lg:hidden">
+        <button onclick="toggleDarkMode()" aria-label="Toggle Dark Mode" class="flex items-center justify-center text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/70 w-8 h-8 rounded-full border border-slate-200 dark:border-slate-700">
+          <i class="darkBtnIcon fa-solid fa-moon text-xs"></i>
+        </button>
+        <button onclick="toggleLanguage()" aria-label="Toggle Language" class="flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold text-xs bg-slate-100 dark:bg-slate-800/70 px-2 py-1 rounded-full border border-slate-200 dark:border-slate-700">
+          <span class="langBtnText">عربي</span>
+        </button>
+        <button onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="flex items-center justify-center text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 ml-1">
+          <i id="hamburgerIcon" class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden pt-4 pb-2 border-t border-slate-200 dark:border-slate-800 mt-3 space-y-3 px-2">
+      <a href="./index.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navHome">Home</a>
+      <a href="./courses.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navTracks">Tracks & Tuition</a>
+      <a href="./portfolio.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navPortfolio">Portfolio</a>
+      <a href="./tools.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm text-blue-600 dark:text-blue-400" data-i18n="navTools">Tools</a>
+      <a href="./services.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navServices">Services (-30%)</a>
+      <a href="./index.html#team" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navTeam">Team</a>
+      <a href="https://wa.me/201099995519" target="_blank" rel="noopener noreferrer" class="block text-center bg-blue-600 text-white font-bold py-2.5 rounded-xl shadow-md text-sm">Contact Us</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="py-10 sm:py-12 border-b border-slate-200/40 dark:border-slate-900/60">
+    <div class="container mx-auto px-4 max-w-6xl text-center space-y-4">
+      <span class="inline-block bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-400 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider" data-i18n="heroBadge">Lab Setup</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white logo-font uppercase" data-i18n="heroTitle">Tools &amp; Virtual Machines</h2>
+      <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-sm" data-i18n="heroDesc">Everything you need to build your home lab, linked to the official source of each tool.</p>
+      <input id="search" type="search" aria-label="Search tools" placeholder="Search tools…" class="w-full max-w-md mx-auto block rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-2.5 text-sm">
+      <nav aria-label="Categories" class="flex flex-wrap justify-center gap-2"><a href="#virt" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:text-blue-600" data-i18n="cat_virt">Virtualization</a><a href="#os" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:text-blue-600" data-i18n="cat_os">Operating Systems</a><a href="#siem" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:text-blue-600" data-i18n="cat_siem">SIEM &amp; Defense</a><a href="#net" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:text-blue-600" data-i18n="cat_net">Networking</a><a href="#sec" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:text-blue-600" data-i18n="cat_sec">Security Testing</a><a href="#dev" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:text-blue-600" data-i18n="cat_dev">Programming &amp; IoT</a></nav>
+    </div>
+  </header>
+
+  <main class="py-10 container mx-auto px-3 sm:px-4 max-w-6xl flex-grow w-full">
+    <p class="mb-8 text-xs sm:text-sm rounded-xl border border-amber-300 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 px-4 py-3"><i class="fa-solid fa-triangle-exclamation mx-1"></i> <span data-i18n="safety">Download only from these official pages, and use security tools only on systems you own or have written permission to test.</span></p>
+    <section id="virt" class="cat scroll-mt-28 mb-10">
+      <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-layer-group text-blue-500"></i> <span data-i18n="cat_virt">Virtualization</span></h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">VirtualBox</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d0">Runs virtual machines on Windows, Linux and macOS. The easiest place to start.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n0">Turn on virtualization (VT-x / AMD-V) in BIOS</span></p>
+          </div>
+          <a href="https://www.virtualbox.org/wiki/Downloads" target="_blank" rel="noopener noreferrer" aria-label="VirtualBox: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">VMware Workstation Pro</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400" data-i18n="cost_account">Free with account</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d1">A fast, polished hypervisor, free from Broadcom for personal, school and work use.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n1">Needs a free Broadcom account</span></p>
+          </div>
+          <a href="https://knowledge.broadcom.com/external/article/368667/download-and-license-vmware-desktop-hyper.html" target="_blank" rel="noopener noreferrer" aria-label="VMware Workstation Pro: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+      </div>
+    </section>
+    <section id="os" class="cat scroll-mt-28 mb-10">
+      <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-compact-disc text-blue-500"></i> <span data-i18n="cat_os">Operating Systems</span></h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Kali Linux</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d2">The security testing distribution, with ready-made VirtualBox and VMware images.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n2">Pick the Virtual Machines image</span></p>
+          </div>
+          <a href="https://www.kali.org/get-kali/" target="_blank" rel="noopener noreferrer" aria-label="Kali Linux: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Ubuntu Server</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d3">A Linux server for labs, services and hosting your own tools.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n3">ISO image</span></p>
+          </div>
+          <a href="https://ubuntu.com/download/server" target="_blank" rel="noopener noreferrer" aria-label="Ubuntu Server: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Windows Server (Evaluation)</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400" data-i18n="cost_trial">Free trial / limited</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d4">Practise Active Directory, DNS, DHCP and Group Policy.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n4">180-day evaluation</span></p>
+          </div>
+          <a href="https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2025" target="_blank" rel="noopener noreferrer" aria-label="Windows Server (Evaluation): official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+      </div>
+    </section>
+    <section id="siem" class="cat scroll-mt-28 mb-10">
+      <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-shield-halved text-blue-500"></i> <span data-i18n="cat_siem">SIEM &amp; Defense</span></h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Wazuh (OVA)</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d5">Open-source SIEM and XDR as a ready virtual machine you import and start.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n5">VM: 4 cores, 8 GB RAM, 50 GB disk</span></p>
+          </div>
+          <a href="https://documentation.wazuh.com/current/deployment-options/virtual-machine/virtual-machine.html" target="_blank" rel="noopener noreferrer" aria-label="Wazuh (OVA): official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Splunk Enterprise</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400" data-i18n="cost_trial">Free trial / limited</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d6">Search, dashboards and alerting over logs. Widely used in security operations centres.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n6">60-day trial, then Splunk Free (500 MB a day)</span></p>
+          </div>
+          <a href="https://www.splunk.com/en_us/download/splunk-enterprise.html" target="_blank" rel="noopener noreferrer" aria-label="Splunk Enterprise: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">IBM QRadar Community Edition</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400" data-i18n="cost_account">Free with account</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d7">The free edition of IBM&#x27;s SIEM, for learning offenses, rules and log sources.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n7">Heavy: at least 24 GB RAM, 4 cores, 250 GB disk</span></p>
+          </div>
+          <a href="https://www.ibm.com/community/101/qradar/ce/" target="_blank" rel="noopener noreferrer" aria-label="IBM QRadar Community Edition: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Security Onion</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d8">A Linux platform for network monitoring, intrusion detection and threat hunting.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n8">Needs a powerful machine</span></p>
+          </div>
+          <a href="https://securityonionsolutions.com/software/" target="_blank" rel="noopener noreferrer" aria-label="Security Onion: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+      </div>
+    </section>
+    <section id="net" class="cat scroll-mt-28 mb-10">
+      <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-network-wired text-blue-500"></i> <span data-i18n="cat_net">Networking</span></h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Cisco Packet Tracer</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400" data-i18n="cost_account">Free with account</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d9">Build and test Cisco networks without hardware. Used in our networking track.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n9">Sign in with a free Networking Academy account</span></p>
+          </div>
+          <a href="https://www.netacad.com/cisco-packet-tracer" target="_blank" rel="noopener noreferrer" aria-label="Cisco Packet Tracer: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">GNS3</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d10">Network emulator that runs real router and firewall images.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n10">Bring your own licensed device images</span></p>
+          </div>
+          <a href="https://www.gns3.com/software/download" target="_blank" rel="noopener noreferrer" aria-label="GNS3: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">EVE-NG Community</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d11">Browser-based network lab for multi-vendor topologies.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n11">Runs as a virtual machine</span></p>
+          </div>
+          <a href="https://www.eve-ng.net/index.php/download/" target="_blank" rel="noopener noreferrer" aria-label="EVE-NG Community: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Wireshark</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d12">Capture and read network packets.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n12">Capture only on networks you may monitor</span></p>
+          </div>
+          <a href="https://www.wireshark.org/download.html" target="_blank" rel="noopener noreferrer" aria-label="Wireshark: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">pfSense</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400" data-i18n="cost_account">Free with account</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d13">Firewall and router to put between your lab machines.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n13">Download goes through the Netgate store</span></p>
+          </div>
+          <a href="https://www.pfsense.org/download/" target="_blank" rel="noopener noreferrer" aria-label="pfSense: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+      </div>
+    </section>
+    <section id="sec" class="cat scroll-mt-28 mb-10">
+      <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-user-secret text-blue-500"></i> <span data-i18n="cat_sec">Security Testing</span></h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Nmap</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d14">Discover hosts, open ports and services.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n14">Preinstalled on Kali</span></p>
+          </div>
+          <a href="https://nmap.org/download.html" target="_blank" rel="noopener noreferrer" aria-label="Nmap: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Burp Suite Community</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d15">Intercept and test web requests.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n15">Preinstalled on Kali</span></p>
+          </div>
+          <a href="https://portswigger.net/burp/communitydownload" target="_blank" rel="noopener noreferrer" aria-label="Burp Suite Community: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Metasploit Framework</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d16">Exploitation framework for authorised testing in your lab.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n16">Preinstalled on Kali</span></p>
+          </div>
+          <a href="https://www.metasploit.com/" target="_blank" rel="noopener noreferrer" aria-label="Metasploit Framework: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Metasploitable 2</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d17">A deliberately vulnerable Linux VM to practise against.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n17">Host-only network. Never expose it to the Internet</span></p>
+          </div>
+          <a href="https://docs.rapid7.com/metasploit/metasploitable-2/" target="_blank" rel="noopener noreferrer" aria-label="Metasploitable 2: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">OWASP Juice Shop</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d18">A deliberately vulnerable web shop for learning web security.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n18">Run it locally</span></p>
+          </div>
+          <a href="https://owasp.org/www-project-juice-shop/" target="_blank" rel="noopener noreferrer" aria-label="OWASP Juice Shop: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">VulnHub</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d19">Community practice virtual machines.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n19">Run them isolated from your real network</span></p>
+          </div>
+          <a href="https://www.vulnhub.com/" target="_blank" rel="noopener noreferrer" aria-label="VulnHub: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+      </div>
+    </section>
+    <section id="dev" class="cat scroll-mt-28 mb-10">
+      <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-code text-blue-500"></i> <span data-i18n="cat_dev">Programming &amp; IoT</span></h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Python</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d20">Our first programming language.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n20">Tick &quot;Add python.exe to PATH&quot;</span></p>
+          </div>
+          <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer" aria-label="Python: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Visual Studio Code</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d21">Code editor for every track.</p>
+          </div>
+          <a href="https://code.visualstudio.com/Download" target="_blank" rel="noopener noreferrer" aria-label="Visual Studio Code: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Git</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d22">Version control, and how projects reach GitHub.</p>
+          </div>
+          <a href="https://git-scm.com/downloads" target="_blank" rel="noopener noreferrer" aria-label="Git: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Node.js</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d23">Runs JavaScript outside the browser.</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-4"><i class="fa-solid fa-circle-info mx-1"></i><span data-i18n="n23">Choose the LTS version</span></p>
+          </div>
+          <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" aria-label="Node.js: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+        <article class="tool bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-slate-900 dark:text-white" dir="auto">Arduino IDE</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" data-i18n="cost_free">Free</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-3" data-i18n="d24">Program Arduino and ESP32 boards for IoT and robotics.</p>
+          </div>
+          <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener noreferrer" aria-label="Arduino IDE: official page" class="btn-premium bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="get">Official page</span>
+          </a>
+        </article>
+      </div>
+    </section>
+    <p id="none" class="hidden text-center text-slate-500" data-i18n="none">No tools match your search.</p>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200/60 dark:border-slate-800/60 py-8 text-slate-500 text-xs sm:text-sm">
+    <div class="container mx-auto px-4 max-w-6xl flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+      <p><span data-i18n="rightsText">&copy; 2026 Fekra Tech Academy. All rights reserved.</span> · <a href="./policies.html" class="hover:text-blue-600 dark:hover:text-blue-400 font-semibold" data-i18n="ftPolicies">Policies & Terms</a></p>
+      <div class="flex gap-5 items-center justify-center">
+        <a href="https://www.linkedin.com/company/fekra-tech-academy" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-[#0A66C2] transition text-xl"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=61591829812306" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="hover:text-[#1877F2] transition text-xl"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/fekratechacadmey/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-[#E4405F] transition text-xl"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@fekratechacad" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="hover:text-black dark:hover:text-white transition text-xl"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentLang = 'en';
+    const i18n = {
+ "en": {
+  "heroBadge": "Lab Setup",
+  "heroTitle": "Tools & Virtual Machines",
+  "heroDesc": "Everything you need to build your home lab, linked to the official source of each tool.",
+  "search": "Search tools…",
+  "all": "All",
+  "get": "Official page",
+  "none": "No tools match your search.",
+  "safety": "Download only from these official pages, and use security tools only on systems you own or have written permission to test.",
+  "d0": "Runs virtual machines on Windows, Linux and macOS. The easiest place to start.",
+  "n0": "Turn on virtualization (VT-x / AMD-V) in BIOS",
+  "cost_free": "Free",
+  "d1": "A fast, polished hypervisor, free from Broadcom for personal, school and work use.",
+  "n1": "Needs a free Broadcom account",
+  "cost_account": "Free with account",
+  "cat_virt": "Virtualization",
+  "d2": "The security testing distribution, with ready-made VirtualBox and VMware images.",
+  "n2": "Pick the Virtual Machines image",
+  "d3": "A Linux server for labs, services and hosting your own tools.",
+  "n3": "ISO image",
+  "d4": "Practise Active Directory, DNS, DHCP and Group Policy.",
+  "n4": "180-day evaluation",
+  "cost_trial": "Free trial / limited",
+  "cat_os": "Operating Systems",
+  "d5": "Open-source SIEM and XDR as a ready virtual machine you import and start.",
+  "n5": "VM: 4 cores, 8 GB RAM, 50 GB disk",
+  "d6": "Search, dashboards and alerting over logs. Widely used in security operations centres.",
+  "n6": "60-day trial, then Splunk Free (500 MB a day)",
+  "d7": "The free edition of IBM's SIEM, for learning offenses, rules and log sources.",
+  "n7": "Heavy: at least 24 GB RAM, 4 cores, 250 GB disk",
+  "d8": "A Linux platform for network monitoring, intrusion detection and threat hunting.",
+  "n8": "Needs a powerful machine",
+  "cat_siem": "SIEM & Defense",
+  "d9": "Build and test Cisco networks without hardware. Used in our networking track.",
+  "n9": "Sign in with a free Networking Academy account",
+  "d10": "Network emulator that runs real router and firewall images.",
+  "n10": "Bring your own licensed device images",
+  "d11": "Browser-based network lab for multi-vendor topologies.",
+  "n11": "Runs as a virtual machine",
+  "d12": "Capture and read network packets.",
+  "n12": "Capture only on networks you may monitor",
+  "d13": "Firewall and router to put between your lab machines.",
+  "n13": "Download goes through the Netgate store",
+  "cat_net": "Networking",
+  "d14": "Discover hosts, open ports and services.",
+  "n14": "Preinstalled on Kali",
+  "d15": "Intercept and test web requests.",
+  "n15": "Preinstalled on Kali",
+  "d16": "Exploitation framework for authorised testing in your lab.",
+  "n16": "Preinstalled on Kali",
+  "d17": "A deliberately vulnerable Linux VM to practise against.",
+  "n17": "Host-only network. Never expose it to the Internet",
+  "d18": "A deliberately vulnerable web shop for learning web security.",
+  "n18": "Run it locally",
+  "d19": "Community practice virtual machines.",
+  "n19": "Run them isolated from your real network",
+  "cat_sec": "Security Testing",
+  "d20": "Our first programming language.",
+  "n20": "Tick \"Add python.exe to PATH\"",
+  "d21": "Code editor for every track.",
+  "n21": "",
+  "d22": "Version control, and how projects reach GitHub.",
+  "n22": "",
+  "d23": "Runs JavaScript outside the browser.",
+  "n23": "Choose the LTS version",
+  "d24": "Program Arduino and ESP32 boards for IoT and robotics.",
+  "n24": "",
+  "cat_dev": "Programming & IoT",
+  "navHome": "Home",
+  "navTracks": "Tracks & Tuition",
+  "navPortfolio": "Portfolio",
+  "navTools": "Tools",
+  "navServices": "Services (-30%)",
+  "navTeam": "Team",
+  "rightsText": "© 2026 Fekra Tech Academy. All rights reserved.",
+  "ftPolicies": "Policies & Terms"
+ },
+ "ar": {
+  "heroBadge": "تجهيز المعمل",
+  "heroTitle": "الأدوات والأجهزة الافتراضية",
+  "heroDesc": "كل اللي محتاجه عشان تبني معملك في البيت، بروابط المصدر الرسمي لكل أداة.",
+  "search": "دوّر على أداة…",
+  "all": "الكل",
+  "get": "الصفحة الرسمية",
+  "none": "مفيش أدوات مطابقة للبحث.",
+  "safety": "حمّل من الصفحات الرسمية دي بس، واستخدم أدوات الأمان على أجهزة تملكها أو عندك إذن مكتوب باختبارها.",
+  "d0": "بيشغل أجهزة افتراضية على ويندوز ولينكس وماك. أسهل بداية.",
+  "n0": "فعّل المحاكاة (VT-x / AMD-V) من الـ BIOS",
+  "cost_free": "مجاني",
+  "d1": "برنامج أجهزة افتراضية سريع، ومجاني من Broadcom للاستخدام الشخصي والتعليمي والتجاري.",
+  "n1": "محتاج حساب Broadcom مجاني",
+  "cost_account": "مجاني بحساب",
+  "cat_virt": "المحاكاة الافتراضية",
+  "d2": "توزيعة اختبار الأمان، وفيها نسخ جاهزة لـ VirtualBox و VMware.",
+  "n2": "اختار نسخة Virtual Machines",
+  "d3": "سيرفر لينكس للمعامل والخدمات وتشغيل أدواتك.",
+  "n3": "ملف ISO",
+  "d4": "للتدريب على Active Directory و DNS و DHCP و Group Policy.",
+  "n4": "نسخة تقييم 180 يوم",
+  "cost_trial": "نسخة تجريبية / محدودة",
+  "cat_os": "أنظمة التشغيل",
+  "d5": "نظام SIEM و XDR مفتوح المصدر، جاهز كملف OVA تعمله Import وتشغله.",
+  "n5": "الجهاز الافتراضي: 4 أنوية، 8 جيجا رام، 50 جيجا مساحة",
+  "d6": "بحث ولوحات متابعة وتنبيهات على السجلات. منتشر جداً في مراكز العمليات الأمنية.",
+  "n6": "تجربة 60 يوم، وبعدها Splunk Free (500 ميجا يومياً)",
+  "d7": "النسخة المجانية من SIEM الخاص بـ IBM لتعلم الـ offenses والقواعد ومصادر السجلات.",
+  "n7": "تقيل: على الأقل 24 جيجا رام، 4 أنوية، 250 جيجا مساحة",
+  "d8": "منصة لينكس لمراقبة الشبكة وكشف الاختراق وتتبع التهديدات.",
+  "n8": "محتاج جهاز قوي",
+  "cat_siem": "المراقبة والدفاع",
+  "d9": "ابني واختبر شبكات سيسكو من غير أجهزة. بنستخدمه في مسار الشبكات.",
+  "n9": "سجّل دخول بحساب Networking Academy مجاني",
+  "d10": "محاكي شبكات بيشغل صور حقيقية للراوترات والجدران النارية.",
+  "n10": "محتاج صور أجهزة مرخصة",
+  "d11": "معمل شبكات من المتصفح لأجهزة من شركات مختلفة.",
+  "n11": "بيشتغل كجهاز افتراضي",
+  "d12": "التقاط وتحليل حزم البيانات في الشبكة.",
+  "n12": "التقط على الشبكات المسموح لك بيها بس",
+  "d13": "جدار ناري وراوتر تحطه بين أجهزة المعمل.",
+  "n13": "التحميل من متجر Netgate",
+  "cat_net": "الشبكات",
+  "d14": "اكتشاف الأجهزة والمنافذ المفتوحة والخدمات.",
+  "n14": "موجود جاهز في Kali",
+  "d15": "اعتراض واختبار طلبات الويب.",
+  "n15": "موجود جاهز في Kali",
+  "d16": "إطار استغلال للاختبار المصرح به داخل معملك.",
+  "n16": "موجود جاهز في Kali",
+  "d17": "جهاز لينكس فيه ثغرات مقصودة للتدريب عليه.",
+  "n17": "شبكة Host-only فقط. ماتوصلوش بالإنترنت",
+  "d18": "متجر ويب فيه ثغرات مقصودة لتعلم أمان الويب.",
+  "n18": "شغله على جهازك",
+  "d19": "أجهزة افتراضية للتدريب من المجتمع.",
+  "n19": "شغلها معزولة عن شبكتك الحقيقية",
+  "cat_sec": "اختبار الأمان",
+  "d20": "أول لغة برمجة عندنا.",
+  "n20": "علّم على \"Add python.exe to PATH\"",
+  "d21": "محرر الأكواد لكل المسارات.",
+  "n21": "",
+  "d22": "إدارة النسخ، وطريقة رفع المشاريع على GitHub.",
+  "n22": "",
+  "d23": "تشغيل JavaScript خارج المتصفح.",
+  "n23": "اختار نسخة LTS",
+  "d24": "برمجة لوحات Arduino و ESP32 لإنترنت الأشياء والروبوتات.",
+  "n24": "",
+  "cat_dev": "البرمجة وإنترنت الأشياء",
+  "navHome": "الرئيسية",
+  "navTracks": "المسارات والمصاريف",
+  "navPortfolio": "معرض المشاريع",
+  "navTools": "الأدوات",
+  "navServices": "الخدمات (-30%)",
+  "navTeam": "فريقنا",
+  "rightsText": "© 2026 أكاديمية فكرة تك. جميع الحقوق محفوظة.",
+  "ftPolicies": "السياسات والشروط"
+ }
+};
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+      document.getElementById('hamburgerIcon').className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.getElementById('hamburgerIcon').className = 'fa-solid fa-bars text-base';
+    }
+    function updateDarkModeButton() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.querySelectorAll('.darkBtnIcon').forEach(icon => {
+        icon.className = isDark ? 'darkBtnIcon fa-solid fa-sun text-amber-400' : 'darkBtnIcon fa-solid fa-moon text-slate-600';
+      });
+    }
+    function toggleDarkMode() {
+      const goingDark = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', goingDark);
+      try { localStorage.setItem('theme', goingDark ? 'dark' : 'light'); } catch (e) {}
+      updateDarkModeButton();
+    }
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('.langBtnText').forEach(el => el.textContent = currentLang === 'ar' ? 'EN' : 'عربي');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const value = i18n[currentLang][el.dataset.i18n];
+        if (value) el.textContent = value;
+      });
+      document.getElementById('search').placeholder = i18n[currentLang].search;
+      filterTools();
+    }
+    function filterTools() {
+      const term = document.getElementById('search').value.trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll('.cat').forEach(section => {
+        const title = section.querySelector('h3').textContent.toLowerCase();
+        let visible = 0;
+        section.querySelectorAll('.tool').forEach(card => {
+          const match = !term || title.includes(term) || card.textContent.toLowerCase().includes(term);
+          card.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+        section.classList.toggle('hidden', !visible);
+        shown += visible;
+      });
+      document.getElementById('none').classList.toggle('hidden', shown > 0);
+    }
+    document.getElementById('search').addEventListener('input', filterTools);
+    updateDarkModeButton();
+  </script>
+</body>
+
+</html>
