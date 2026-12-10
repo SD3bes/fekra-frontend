@@ -440,6 +440,16 @@ const AR = {
   "Submitted, not graded": "سلّم ولم يُصحَّح", "Missing": "لم يسلّم"
 };
 Object.assign(AR, {
+  "Remove phase": "حذف المرحلة", "Remove {phase}?": "حذف {phase}؟", "Phase removed": "تم حذف المرحلة",
+  "This phase has {n} students. Their enrollment, homework, labs, submissions, grades, attendance and materials in this phase will be deleted for good. Download a backup first (Security page) if you may need them.": "هذه المرحلة بها {n} طالب. سيتم حذف تسجيلهم وواجباتهم ومعاملهم وتسليماتهم ودرجاتهم وحضورهم وموادهم في هذه المرحلة نهائياً. نزّل نسخة احتياطية أولاً (صفحة الأمان) إن كنت قد تحتاجها.",
+  "The phase and any homework, labs or materials added to it will be deleted. This can\u2019t be undone.": "سيتم حذف المرحلة وأي واجبات أو معامل أو مواد مضافة لها. لا يمكن التراجع عن ذلك.",
+  "Last change: {action} by {name} ({role}) · {date}": "آخر تعديل: {action} بواسطة {name} ({role}) · {date}",
+  "No changes recorded yet": "لا توجد تعديلات مسجلة بعد", "Full history": "السجل الكامل", "Phase history": "سجل المرحلة",
+  "who did what, and when (newest first)": "من فعل ماذا ومتى (الأحدث أولاً)", "When": "الوقت", "Who": "من", "Action": "الإجراء", "Details": "التفاصيل", "Close": "إغلاق",
+  "Added homework": "أضاف واجباً", "Added lab": "أضاف معملاً", "Added quiz": "أضاف اختباراً", "Added project": "أضاف مشروعاً",
+  "Deleted homework": "حذف واجباً", "Deleted lab": "حذف معملاً", "Deleted quiz": "حذف اختباراً", "Deleted project": "حذف مشروعاً",
+  "Saved class record": "حفظ سجل المحاضرة", "Added material": "أضاف مادة", "Removed material": "حذف مادة",
+  "Posted announcement": "نشر إعلاناً", "Deleted announcement": "حذف إعلاناً", "Deleted a phase": "حذف مرحلة",
   "Automatic backups to your own server": "نسخ احتياطي تلقائي على خادمك",
   "Set up. Key created {date} by {name}.": "تم الإعداد. أُنشئ المفتاح {date} بواسطة {name}.",
   "Last backup taken: {date} from {ip}": "آخر نسخة احتياطية: {date} من {ip}",
@@ -1323,11 +1333,13 @@ async function adminCohorts() {
   const teacherOpts = (tid, sel) => { const list = teachersFor(tid); const cur = sel && !list.some(x => x.id === sel) ? users.find(x => x.id === sel) : null; return (cur ? `<option value="${cur.id}" selected>${esc(cur.name)} (${tt('no access')})</option>` : '') + list.map(x => `<option value="${x.id}" ${sel === x.id ? 'selected' : ''}>${esc(x.name)}${x.role === 'admin' ? ' · ' + tt('admin') : ''}</option>`).join(''); };
   const phaseCard = c => { const st = studentsFor(c.track_id); return `<div class="card p-4 mb-3">
     <div class="flex flex-wrap items-center gap-3"><span class="w-10 h-10 rounded-xl grid place-items-center font-extrabold text-white shrink-0" style="background:${esc(c.track_color)}">${c.phase_n}</span>
-      <div class="flex-1 min-w-[200px]"><h3 class="font-bold" dir="auto">${tt('Phase {n}', { n: c.phase_n })}: ${esc(c.phase_title)}</h3><p class="text-xs text-slate-500"><bdi>${esc(c.name)}</bdi> · ${tt('8 sessions')} · ${tt('{n} students', { n: c.student_count })}${c.schedule ? ' · <bdi>' + esc(c.schedule) + '</bdi>' : ''}${c.start_date ? ' · ' + esc(t('Starts {date}', { date: '\u0000' })).replace('\u0000', fmtDate(c.start_date)) : ''}</p></div>
+      <div class="flex-1 min-w-[200px]"><h3 class="font-bold" dir="auto">${tt('Phase {n}', { n: c.phase_n })}: ${esc(c.phase_title)}</h3><p class="text-xs text-slate-500">${[c.name ? `<bdi>${esc(c.name)}</bdi>` : '', tt('8 sessions'), tt('{n} students', { n: c.student_count }), c.schedule ? '<bdi>' + esc(c.schedule) + '</bdi>' : '', c.start_date ? esc(t('Starts {date}', { date: '\u0000' })).replace('\u0000', fmtDate(c.start_date)) : ''].filter(Boolean).join(' · ')}</p></div>
       <select data-status="${c.id}" class="field !w-auto !py-1.5 text-sm" aria-label="${tt('Status')}">${['planned', 'active', 'completed'].map(s => `<option value="${s}" ${c.status === s ? 'selected' : ''}>${tt(s)}</option>`).join('')}</select>
       <select data-teacher="${c.id}" class="field !w-auto !py-1.5 text-sm max-w-[220px]" aria-label="${tt('Instructor')}"><option value="">${tt('No instructor')}</option>${teacherOpts(c.track_id, c.instructor_id)}</select>
       <button type="button" data-edit="${c.id}" class="btn btn-sec btn-sm"><i class="fa-solid fa-pen"></i> ${tt('Edit')}</button>
+      <button type="button" data-remove="${c.id}" class="btn btn-sec btn-sm" title="${tt('Remove phase')}" aria-label="${tt('Remove phase')}"><i class="fa-solid fa-trash text-red-600"></i></button>
       <button type="button" data-cohort="${c.id}" class="btn btn-pri btn-sm">${tt('Open sessions')} <i class="fa-solid fa-arrow-right flip"></i></button></div>
+    <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500"><span><i class="fa-solid fa-user-pen"></i> ${c.last_change ? tt('Last change: {action} by {name} ({role}) · {date}', { action: t(c.last_change.action), name: c.last_change.user_name || '—', role: t(c.last_change.role || ''), date: fmtDateTime(c.last_change.at) }) : tt('No changes recorded yet')}</span><button type="button" data-history="${c.id}" class="text-blue-600 hover:underline font-semibold"><i class="fa-solid fa-clock-rotate-left"></i> ${tt('Full history')}</button></div>
     <form data-enroll="${c.id}" class="mt-3 flex flex-wrap gap-2">${st.length ? `<select name="user_id" class="field !w-auto flex-1 min-w-[200px] !py-1.5 text-sm" aria-label="${tt('Student to enroll')}"><option value="">${tt('Enroll a student…')}</option>${st.map(s => `<option value="${s.id}">${esc(s.name)} · ${esc(s.email)}</option>`).join('')}</select><button class="btn btn-sec btn-sm"><i class="fa-solid fa-user-plus"></i> ${tt('Enroll')}</button>` : `<p class="text-xs text-slate-500"><i class="fa-solid fa-key text-amber-500"></i> ${tt('No students have access to this track yet. Give access in People & track access.')}</p>`}</form></div>`; };
   const tracksShown = curriculum.tracks.filter(x => cohorts.some(c => c.track_id === x.id));
   $('#view').innerHTML = pageHead('Phases & sessions', 'Every track has 4 phases of 8 sessions. Open a phase, choose its instructor and enroll students.')
@@ -1358,6 +1370,24 @@ async function adminCohorts() {
   V.querySelectorAll('[data-status]').forEach(s => s.addEventListener('change', async () => { try { await api('/api/admin/cohorts/' + s.dataset.status, { method: 'PATCH', body: { status: s.value } }); toast(t('Status updated')); cohorts = await api('/api/lms/cohorts'); renderNav(); } catch (e) { toast(e.message); } }));
   V.querySelectorAll('[data-teacher]').forEach(s => s.addEventListener('change', async () => { try { await api('/api/admin/cohorts/' + s.dataset.teacher, { method: 'PATCH', body: { instructor_id: s.value ? +s.value : null } }); toast(t('Instructor updated')); } catch (e) { toast(e.message); await adminCohorts(); } }));
   V.querySelectorAll('[data-enroll]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const uid = +f.user_id.value; if (!uid) { f.user_id.focus(); return; } busy(e.submitter, async () => { await api(`/api/admin/cohorts/${f.dataset.enroll}/enrollments`, { method: 'POST', body: { user_id: uid } }); toast(t('Student enrolled')); await adminCohorts(); }); }));
+  V.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => {
+    const c = cohorts.find(x => x.id === +b.dataset.remove);
+    const title = `${c.track_name} · ${t('Phase {n}', { n: c.phase_n })}${c.name ? ' (' + c.name + ')' : ''}`;
+    confirmDialog(t('Remove {phase}?', { phase: title }),
+      c.student_count ? t('This phase has {n} students. Their enrollment, homework, labs, submissions, grades, attendance and materials in this phase will be deleted for good. Download a backup first (Security page) if you may need them.', { n: c.student_count })
+        : t('The phase and any homework, labs or materials added to it will be deleted. This can\u2019t be undone.'),
+      t('Remove phase'), async () => {
+        await api(`/api/admin/cohorts/${c.id}?confirm=1`, { method: 'DELETE' });
+        if (route.cohort === c.id) route = { view: 'admin-phases' };
+        toast(t('Phase removed')); await adminCohorts();
+      });
+  }));
+  V.querySelectorAll('[data-history]').forEach(b => b.addEventListener('click', () => busy(b, async () => {
+    const c = cohorts.find(x => x.id === +b.dataset.history), rows = await api(`/api/admin/cohorts/${c.id}/history`);
+    openModal(`<h3 class="text-xl font-bold mb-1">${tt('Phase history')}</h3><p class="text-sm text-slate-500 mb-4"><bdi>${esc(c.track_name)}</bdi> · ${tt('Phase {n}', { n: c.phase_n })}${c.name ? ' · <bdi>' + esc(c.name) + '</bdi>' : ''} — ${tt('who did what, and when (newest first)')}</p>
+      <div class="max-h-[60vh] overflow-auto -mx-2">${rows.length ? `<table class="w-full text-sm"><thead class="text-xs text-slate-500 text-start"><tr><th class="p-2 text-start">${tt('When')}</th><th class="p-2 text-start">${tt('Who')}</th><th class="p-2 text-start">${tt('Action')}</th><th class="p-2 text-start">${tt('Details')}</th></tr></thead><tbody>${rows.map(r => `<tr class="border-t border-slate-100 dark:border-slate-800 align-top"><td class="p-2 whitespace-nowrap text-slate-500">${fmtDateTime(r.at)}</td><td class="p-2"><span class="font-semibold" dir="auto">${esc(r.user_name || '—')}</span>${r.role ? `<span class="block text-xs text-slate-500">${tt(r.role)}</span>` : ''}</td><td class="p-2 font-semibold">${tt(r.action)}</td><td class="p-2 text-slate-600 dark:text-slate-300" dir="auto">${esc(r.target)}${r.detail ? `<span class="block text-xs text-slate-500">${esc(r.detail)}</span>` : ''}</td></tr>`).join('')}</tbody></table>` : `<p class="p-6 text-center text-slate-500">${tt('No changes recorded yet')}</p>`}</div>
+      <div class="flex justify-end pt-4"><button type="button" class="btn btn-pri" data-close>${tt('Close')}</button></div>`);
+  })));
   V.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => {
     const c = cohorts.find(x => x.id === +b.dataset.edit);
     openModal(`<h3 class="text-xl font-bold mb-1">${tt('Edit phase')}</h3><p class="text-sm text-slate-500 mb-4"><bdi>${esc(c.track_name)}</bdi> · ${tt('Phase {n}', { n: c.phase_n })}: <bdi>${esc(c.phase_title)}</bdi></p><form id="editCohort" class="space-y-3">
