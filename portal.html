@@ -451,6 +451,19 @@ const AR = {
   "Submitted, not graded": "سلّم ولم يُصحَّح", "Missing": "لم يسلّم"
 };
 Object.assign(AR, {
+  "Excel link (finance workbook)": "ربط Excel (ملف المالية)",
+  "Last refreshed from Excel: {date} from {ip}": "آخر تحديث من Excel: {date} من {ip}",
+  "Not refreshed yet. Open the workbook and press Data → Refresh All.": "لم يتم التحديث بعد. افتح الملف واضغط Data ← Refresh All.",
+  "Lets your Excel workbook pull website reservations and payments with Data → Refresh All. Read-only: it can\u2019t change anything.": "يسمح لملف Excel بسحب حجوزات ومدفوعات الموقع عبر Data ← Refresh All. للقراءة فقط ولا يغيّر شيئاً.",
+  "Create Excel link key": "إنشاء مفتاح ربط Excel", "Create a new Excel link key?": "إنشاء مفتاح ربط Excel جديد؟",
+  "The old key stops working right away. Paste the new one into the workbook.": "المفتاح القديم يتوقف فوراً. الصق الجديد في الملف.",
+  "Cancel the Excel link key?": "إلغاء مفتاح ربط Excel؟", "The workbook will stop refreshing until you create a new key.": "سيتوقف الملف عن التحديث حتى تنشئ مفتاحاً جديداً.",
+  "Key cancelled": "تم إلغاء المفتاح", "Your Excel link key": "مفتاح ربط Excel", "It is shown only this once.": "يظهر هذه المرة فقط.",
+  "Press Copy key.": "اضغط «نسخ المفتاح».",
+  "In the workbook, open Data → Queries & Connections, right-click ExcelLinkKey → Edit, paste the key in place of the old text, then Close & Load.": "في الملف افتح Data ← Queries & Connections، اضغط بالزر الأيمن على ExcelLinkKey ← Edit، الصق المفتاح مكان النص القديم ثم Close & Load.",
+  "Press Data → Refresh All. The first time, choose Anonymous → Connect if Excel asks.": "اضغط Data ← Refresh All. في أول مرة اختر Anonymous ← Connect إذا طلب Excel.",
+  "The key can only read reservations and payments. Keep the workbook private. If it leaks, press New key.": "المفتاح يقرأ الحجوزات والمدفوعات فقط. احتفظ بالملف سرياً، وإن تسرّب اضغط «مفتاح جديد».",
+  "Created an Excel link key": "أنشأ مفتاح ربط Excel", "Cancelled the Excel link key": "ألغى مفتاح ربط Excel", "Rejected Excel refresh": "رُفض تحديث Excel",
   "Remove phase": "حذف المرحلة", "Remove {phase}?": "حذف {phase}؟", "Phase removed": "تم حذف المرحلة",
   "This phase has {n} students. Their enrollment, homework, labs, submissions, grades, attendance and materials in this phase will be deleted for good. Download a backup first (Security page) if you may need them.": "هذه المرحلة بها {n} طالب. سيتم حذف تسجيلهم وواجباتهم ومعاملهم وتسليماتهم ودرجاتهم وحضورهم وموادهم في هذه المرحلة نهائياً. نزّل نسخة احتياطية أولاً (صفحة الأمان) إن كنت قد تحتاجها.",
   "The phase and any homework, labs or materials added to it will be deleted. This can\u2019t be undone.": "سيتم حذف المرحلة وأي واجبات أو معامل أو مواد مضافة لها. لا يمكن التراجع عن ذلك.",
@@ -1433,12 +1446,13 @@ async function adminSecurity() {
     + `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">${statCard('fa-right-to-bracket', log.signins_24h, 'Sign-ins (24 h)', 'green')}${statCard('fa-triangle-exclamation', log.failed_24h, 'Failed sign-ins (24 h)', log.failed_24h > 10 ? 'red' : log.failed_24h ? 'amber' : 'grey')}${statCard('fa-hourglass-half', '30 min', 'Auto sign-out when idle', 'blue')}${statCard('fa-clock-rotate-left', '365', 'Days of activity kept', 'violet')}</div>
     <div class="grid lg:grid-cols-3 gap-4 mb-6">${CIA.map(([i, h, sub, items]) => `<div class="card p-5"><div class="flex items-center gap-3 mb-2"><span class="w-10 h-10 rounded-xl grid place-items-center tone-blue"><i class="fa-solid ${i}"></i></span><div><h2 class="font-bold">${tt(h)}</h2><p class="text-xs text-slate-500">${tt(sub)}</p></div></div><ul class="space-y-2 mt-3">${items.map(x => `<li class="flex gap-2 text-sm"><i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i><span>${tt(x)}</span></li>`).join('')}</ul></div>`).join('')}</div>
     <div class="card p-5 mb-6 border-amber-300 dark:border-amber-800"><h2 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-list-check text-amber-500"></i>${tt('Your part (the portal can’t do these for you)')}</h2><ul class="grid md:grid-cols-2 gap-2 text-sm">${['Turn on two-step verification for your GitHub, Vercel and MongoDB accounts.', 'Download a backup every week and keep it somewhere safe — the free database has no automatic backups.', 'Use a long password for your admin account that you use nowhere else.', 'Deactivate the accounts of people who leave the academy, and remove track access they no longer need.'].map(x => `<li class="flex gap-2"><i class="fa-regular fa-square text-amber-500 mt-0.5"></i><span>${tt(x)}</span></li>`).join('')}</ul></div>
+    <div class="card p-5 mb-6" id="excelLink"><p class="text-slate-500"><i class="fa-solid fa-spinner fa-spin"></i></p></div>
     <div class="card p-5 mb-6" id="autoBackup"><p class="text-slate-500"><i class="fa-solid fa-spinner fa-spin"></i></p></div>
     <div class="card overflow-hidden"><div class="p-4 flex flex-wrap items-center gap-3 border-b border-slate-200 dark:border-slate-800"><div class="flex-1 min-w-[200px]"><h2 class="font-bold">${tt('Activity log')}</h2><p class="text-xs text-slate-500">${tt('Latest 300 actions. Failed sign-ins are highlighted.')}</p></div><label class="relative"><i class="fa-solid fa-magnifying-glass absolute start-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i><input id="auditQ" type="search" class="field !py-2 !ps-9 !w-64 max-w-full" placeholder="${tt('Search person or action')}" aria-label="${tt('Search person or action')}"></label></div>
       <div class="overflow-x-auto max-h-[70vh]"><table class="w-full text-sm"><thead class="bg-slate-50 dark:bg-slate-950 text-xs text-slate-500 sticky top-0"><tr><th class="p-3 text-start">${tt('When')}</th><th class="p-3 text-start">${tt('Who')}</th><th class="p-3 text-start">${tt('Action')}</th><th class="p-3 text-start">${tt('Details')}</th><th class="p-3 text-start">${tt('Network address')}</th></tr></thead><tbody id="auditRows">${rows()}</tbody></table></div></div>`;
   let h;
   $('#auditQ').addEventListener('input', e => { q = e.target.value.trim(); clearTimeout(h); h = setTimeout(async () => { try { log = await api('/api/admin/audit?limit=300' + (q ? '&q=' + encodeURIComponent(q) : '')); $('#auditRows').innerHTML = rows(); } catch (err) { toast(err.message); } }, 350); });
-  drawAutoBackup();
+  drawAutoBackup(); drawExcelLink();
   $('#backupBtn').addEventListener('click', e => busy(e.currentTarget, async () => {
     const data = await api('/api/admin/backup');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = `fekra-portal-backup-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -1478,6 +1492,31 @@ function backupKeyDialog(key) {
     if (ext === 'ps1') text = text.replace(/\r?\n/g, '\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = `fekra-backup.${ext}`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   })));
+}
+
+// the academy's Excel workbook refreshes reservations and payments with a read-only key
+async function drawExcelLink() {
+  const box = $('#excelLink'); if (!box) return;
+  let k; try { k = await api('/api/admin/feed-key'); } catch (e) { box.textContent = e.message; return; }
+  box.innerHTML = `<div class="flex flex-wrap items-start gap-4"><span class="w-10 h-10 rounded-xl grid place-items-center ${k.exists ? 'tone-green' : 'tone-blue'} shrink-0"><i class="fa-solid fa-file-excel"></i></span>
+    <div class="flex-1 min-w-[240px]"><h2 class="font-bold">${tt('Excel link (finance workbook)')}</h2>
+      ${k.exists ? `<p class="text-sm mt-1"><i class="fa-solid fa-circle-check text-emerald-600"></i> ${tt('Set up. Key created {date} by {name}.', { date: fmtDateTime(k.created_at), name: k.created_by || '—' })}</p>
+        <p class="text-sm text-slate-500 mt-1">${k.last_used_at ? tt('Last refreshed from Excel: {date} from {ip}', { date: fmtDateTime(k.last_used_at), ip: k.last_used_ip || '—' }) : tt('Not refreshed yet. Open the workbook and press Data → Refresh All.')}</p>`
+      : `<p class="text-sm text-slate-500 mt-1">${tt('Lets your Excel workbook pull website reservations and payments with Data → Refresh All. Read-only: it can’t change anything.')}</p>`}</div>
+    <div class="flex flex-wrap gap-2">${k.exists ? `<button type="button" id="xlNew" class="btn btn-sec btn-sm"><i class="fa-solid fa-rotate"></i> ${tt('New key')}</button><button type="button" id="xlOff" class="btn btn-sec btn-sm"><i class="fa-solid fa-ban text-red-600"></i> ${tt('Cancel key')}</button>` : `<button type="button" id="xlNew" class="btn btn-pri btn-sm"><i class="fa-solid fa-key"></i> ${tt('Create Excel link key')}</button>`}</div></div>`;
+  const create = () => busy($('#xlNew'), async () => { const { key } = await api('/api/admin/feed-key', { method: 'POST' }); excelKeyDialog(key); drawExcelLink(); });
+  $('#xlNew').addEventListener('click', () => k.exists ? confirmDialog(t('Create a new Excel link key?'), t('The old key stops working right away. Paste the new one into the workbook.'), t('Create new key'), create) : create());
+  $('#xlOff')?.addEventListener('click', () => confirmDialog(t('Cancel the Excel link key?'), t('The workbook will stop refreshing until you create a new key.'), t('Cancel key'), async () => { await api('/api/admin/feed-key', { method: 'DELETE' }); toast(t('Key cancelled')); drawExcelLink(); }));
+}
+function excelKeyDialog(key) {
+  closeModal.locked = true;
+  openModal(`<h3 class="text-xl font-bold mb-1">${tt('Your Excel link key')}</h3><p class="text-sm text-slate-500 mb-3">${tt('It is shown only this once.')}</p>
+    <pre class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 font-mono text-sm break-all whitespace-pre-wrap mb-4" dir="ltr">${esc(key)}</pre>
+    <ol class="text-sm space-y-1.5 list-decimal ps-5 mb-4 text-slate-600 dark:text-slate-300"><li>${tt('Press Copy key.')}</li><li>${tt('In the workbook, open Data → Queries & Connections, right-click ExcelLinkKey → Edit, paste the key in place of the old text, then Close & Load.')}</li><li>${tt('Press Data → Refresh All. The first time, choose Anonymous → Connect if Excel asks.')}</li></ol>
+    <p class="text-xs text-slate-500 mb-4"><i class="fa-solid fa-shield-halved"></i> ${tt('The key can only read reservations and payments. Keep the workbook private. If it leaks, press New key.')}</p>
+    <div class="flex flex-wrap justify-end gap-2"><button type="button" id="copyXl" class="btn btn-sec"><i class="fa-regular fa-copy"></i> ${tt('Copy key')}</button><button type="button" id="xlDone" class="btn btn-pri">${tt('Done')}</button></div>`);
+  $('#copyXl').addEventListener('click', async e => { try { await navigator.clipboard.writeText(key); e.currentTarget.innerHTML = `<i class="fa-solid fa-check"></i> ${tt('Copied')}`; } catch {} });
+  $('#xlDone').addEventListener('click', () => { closeModal.locked = false; closeModal(); });
 }
 
 async function adminLeads() {
