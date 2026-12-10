@@ -153,24 +153,23 @@
       </a>
 
       <!-- Desktop Menu -->
-      <ul class="hidden lg:flex whitespace-nowrap space-x-3 xl:space-x-6 text-sm font-semibold text-slate-600 dark:text-slate-300 items-center rtl:space-x-reverse">
+      <ul class="hidden xl:flex whitespace-nowrap space-x-5 rtl:space-x-reverse text-sm font-semibold text-slate-600 dark:text-slate-300 items-center">
         <li><a href="./index.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navHome">Home</a></li>
+        <li><a href="./courses.html" class="text-blue-600 dark:text-blue-400 font-bold" aria-current="page" data-i18n="navTracks">Tracks &amp; Prices</a></li>
         <li><a href="./portfolio.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navPortfolio">Portfolio</a></li>
         <li><a href="./tools.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navTools">Tools</a></li>
         <li><a href="./services.html" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navServices">Services (-30%)</a></li>
         <li><a href="./index.html#team" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navTeam">Team</a></li>
+        <li><a href="./portal.html" onclick="this.href='./portal.html?lang='+currentLang" class="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-bold hover:underline"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="navPortal">Portal</span></a></li>
         <li class="flex items-center gap-2">
-          <button onclick="toggleDarkMode()" aria-label="Toggle Dark Mode" class="btn-premium flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 bg-slate-100 dark:bg-slate-800/60 w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700/80 shadow-sm">
-            <i class="darkBtnIcon fa-solid fa-moon"></i>
-          </button>
-          <button onclick="toggleLanguage()" aria-label="Toggle Language" class="btn-premium flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-bold bg-slate-100 dark:bg-slate-800/60 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700/80 shadow-sm">
-            <i class="fa-solid fa-globe"></i> <span class="langBtnText">عربي</span>
-          </button>
+          <button onclick="toggleDarkMode()" aria-label="Toggle Dark Mode" class="btn-premium flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 bg-slate-100 dark:bg-slate-800/60 w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700/80 shadow-sm"><i class="darkBtnIcon fa-solid fa-moon"></i></button>
+          <button onclick="toggleLanguage()" aria-label="Toggle Language" class="btn-premium flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-bold bg-slate-100 dark:bg-slate-800/60 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700/80 shadow-sm"><i class="fa-solid fa-globe"></i> <span class="langBtnText">عربي</span></button>
         </li>
+        <li><a href="./index.html#contact" class="btn-premium inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-full shadow-md" data-i18n="navContact">Contact Us</a></li>
       </ul>
 
       <!-- Mobile Right Controls -->
-      <div class="flex items-center gap-2 lg:hidden">
+      <div class="flex items-center gap-2 xl:hidden">
         <button onclick="toggleDarkMode()" aria-label="Toggle Dark Mode" class="flex items-center justify-center text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/70 w-8 h-8 rounded-full border border-slate-200 dark:border-slate-700">
           <i class="darkBtnIcon fa-solid fa-moon text-xs"></i>
         </button>
@@ -184,13 +183,15 @@
     </div>
 
     <!-- Mobile Drawer Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden pt-4 pb-2 border-t border-slate-200 dark:border-slate-800 mt-3 space-y-3 px-2">
-      <a href="./index.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navHome">Home</a>
-      <a href="./portfolio.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navPortfolio">Portfolio</a>
-      <a href="./tools.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navTools">Tools</a>
-      <a href="./services.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navServices">Services (-30%)</a>
-      <a href="./index.html#team" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm" data-i18n="navTeam">Team</a>
-      <a href="./index.html#contact" onclick="closeMobileMenu()" class="block text-center bg-blue-600 text-white font-bold py-2.5 rounded-xl shadow-md text-sm">Contact Us</a>
+    <div id="mobileMenu" class="hidden xl:hidden pt-4 pb-2 border-t border-slate-200 dark:border-slate-800 mt-3 space-y-1 px-2">
+      <a href="./index.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm text-slate-700 dark:text-slate-200" data-i18n="navHome">Home</a>
+      <a href="./courses.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm text-blue-600 dark:text-blue-400" data-i18n="navTracks">Tracks &amp; Prices</a>
+      <a href="./portfolio.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm text-slate-700 dark:text-slate-200" data-i18n="navPortfolio">Portfolio</a>
+      <a href="./tools.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm text-slate-700 dark:text-slate-200" data-i18n="navTools">Tools</a>
+      <a href="./services.html" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm text-slate-700 dark:text-slate-200" data-i18n="navServices">Services (-30%)</a>
+      <a href="./index.html#team" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm text-slate-700 dark:text-slate-200" data-i18n="navTeam">Team</a>
+      <a href="./portal.html" onclick="this.href='./portal.html?lang='+currentLang" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm text-blue-600 dark:text-blue-400"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="navPortal">Portal</span></a>
+      <a href="./index.html#contact" onclick="closeMobileMenu()" class="block text-center bg-blue-600 text-white font-bold py-2.5 rounded-xl shadow-md text-sm" data-i18n="navContact">Contact Us</a>
     </div>
   </nav>
 
@@ -633,6 +634,7 @@
 
     const i18n = {
       en: {
+        navHome: "Home", navTracks: "Tracks & Prices", navPortfolio: "Portfolio", navTools: "Tools", navServices: "Services (-30%)", navTeam: "Team", navPortal: "Portal", navContact: "Contact Us",
         ptTitle: "Price Table",
         ptSub: "Course prices are per phase (8 sessions). Services are priced per project.",
         ptCourses: "Courses",
@@ -648,7 +650,7 @@
         ptS2: "Corporate Platform & Dynamic CMS",
         ptS3: "Full-Stack App & E-Commerce",
         ptS4: "Network & Cybersecurity Hardening",
-        navHome: "Home", navPortfolio: "Portfolio", navTools: "Tools", navServices: "Services (-30%)", navTeam: "Team",
+
         catalogTitle: "Curriculum Ecosystem & Tuition",
         tuitionHighlight: "Tuition from 4,000 EGP per Phase (1 Month) • 8 Sessions (2 sessions/week, 2.0 hrs each = 16 training hours/phase)",
         filterAll: "All Tracks", filterVibe: "Vibe Coding", filterCode: "Coding", filterSecurity: "Infra & Security", filterDesign: "Creative",
@@ -692,6 +694,7 @@
         rightsText: "© 2026 Fekra Tech Academy. All rights reserved."
       },
       ar: {
+        navHome: "الرئيسية", navTracks: "المسارات والأسعار", navPortfolio: "معرض المشاريع", navTools: "الأدوات", navServices: "الخدمات (-30%)", navTeam: "فريقنا", navPortal: "البوابة", navContact: "تواصل معانا",
         ptTitle: "جدول الأسعار",
         ptSub: "أسعار الكورسات للمرحلة الواحدة (8 حصص). الخدمات بسعر المشروع.",
         ptCourses: "الكورسات",
@@ -707,7 +710,7 @@
         ptS2: "منصة شركات ونظام إدارة محتوى",
         ptS3: "تطبيق متكامل ومتجر إلكتروني",
         ptS4: "تأمين الشبكات والأمن السيبراني",
-        navHome: "الرئيسية", navPortfolio: "معرض المشاريع", navTools: "الأدوات", navServices: "الخدمات (-30%)", navTeam: "فريقنا",
+
         catalogTitle: "المناهج الدراسية وتكلفة المراحل",
         tuitionHighlight: "المصاريف تبدأ من 4,000 ج.م للمرحلة (شهر) • 8 حصص للمرحلة (حصتين أسبوعياً، زمن الحصة ساعتان = 16 ساعة تدريبية)",
         filterAll: "كل المسارات", filterVibe: "فايب كودينج", filterCode: "البرمجة", filterSecurity: "الأنظمة والأمن", filterDesign: "التصميم الإبداعي",
