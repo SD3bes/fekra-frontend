@@ -1224,6 +1224,10 @@
       btn.disabled = true;
       btnText.textContent = currentLang === 'ar' ? 'جاري الحفظ والتحويل...' : 'Saving & Redirecting...';
 
+      // tell the academy right away; the visitor never waits on this
+      const notifyApi = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:3001' : 'https://fekra-backend-roan.vercel.app';
+      fetch(notifyApi + '/api/applications/notify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true }).catch(() => {});
+
       if (GOOGLE_SHEET_URL) {
         try {
           await fetch(GOOGLE_SHEET_URL, {
