@@ -136,6 +136,7 @@
     .dark .glow-slate:hover { box-shadow: 0 10px 22px rgba(51, 65, 85, 0.4); }
     .glow-indigo:hover { box-shadow: 0 10px 22px rgba(79, 70, 229, 0.35); }
     .glow-pink:hover { box-shadow: 0 10px 22px rgba(236, 72, 153, 0.35); }
+    .glow-amber:hover { box-shadow: 0 10px 22px rgba(245, 158, 11, 0.35); }
     .glow-linkedin:hover { box-shadow: 0 10px 22px rgba(10, 102, 194, 0.35); }
 
     .card-hover {
@@ -394,6 +395,24 @@
             <p class="text-slate-600 dark:text-slate-400 mb-6 text-xs sm:text-sm leading-relaxed" data-i18n="desDesc">Transform ideas into stunning visuals. Master industry-standard design tools and creative problem-solving.</p>
           </div>
           <button onclick="openModal('design')" class="btn-premium glow-pink w-full bg-slate-900 dark:bg-slate-800 text-white py-3 rounded-lg font-semibold hover:bg-pink-500 dark:hover:bg-pink-500 flex items-center justify-center gap-2 group text-xs sm:text-sm">
+            <span data-i18n="btnEnroll">View Roadmap & Enroll</span> <i class="fa-solid fa-arrow-right group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition"></i>
+          </button>
+        </div>
+
+        <!-- Track 5: Video Editing & Motion Graphics -->
+        <div class="card-hover bg-white dark:bg-slate-900/60 p-5 sm:p-8 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800/80 border-t-4 border-t-amber-500 flex flex-col justify-between w-[86vw] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 snap-center">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="bg-amber-100 dark:bg-amber-950/60 p-3 sm:p-4 rounded-xl text-amber-500 dark:text-amber-400 text-2xl sm:text-3xl"><i class="fa-solid fa-film"></i></div>
+              <div class="text-right">
+                <span class="text-xs sm:text-sm font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/80 px-2.5 sm:px-3 py-1 rounded-full border border-amber-200 dark:border-amber-900" data-i18n="cardPrice">From 4,000 EGP / Phase</span>
+                <span class="block text-[10px] text-slate-500 dark:text-slate-400 mt-1">8 Sessions (2.0 Hrs Each)</span>
+              </div>
+            </div>
+            <h4 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-2" data-i18n="vidTitle">Video Editing &amp; Motion Graphics</h4>
+            <p class="text-slate-600 dark:text-slate-400 mb-6 text-xs sm:text-sm leading-relaxed" data-i18n="vidDesc">Edit, animate and produce video, from first cuts to commercial motion graphics, with AI video generation built into the workflow. Three levels by age.</p>
+          </div>
+          <button onclick="openModal('video')" class="btn-premium glow-amber w-full bg-slate-900 dark:bg-slate-800 text-white py-3 rounded-lg font-semibold hover:bg-amber-500 dark:hover:bg-amber-500 flex items-center justify-center gap-2 group text-xs sm:text-sm">
             <span data-i18n="btnEnroll">View Roadmap & Enroll</span> <i class="fa-solid fa-arrow-right group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition"></i>
           </button>
         </div>
@@ -982,6 +1001,8 @@
         cybDesc: "Defend networks, understand ethical hacking, and secure the digital landscape against modern threats.",
         netTitle: "Networking",
         netDesc: "Build, configure, and troubleshoot robust infrastructure. Learn the backbone of how global systems communicate.",
+        vidTitle: "Video Editing & Motion Graphics",
+        vidDesc: "Edit, animate and produce video, from first cuts to commercial motion graphics, with AI video generation built into the workflow. Three levels by age.",
         desTitle: "Graphic Design",
         desDesc: "Transform ideas into stunning visuals. Master industry-standard design tools and creative problem-solving.",
         btnEnroll: "View Roadmap & Enroll",
@@ -1064,6 +1085,8 @@
         cybDesc: "احمي الشبكات، وافهم الاختراق الأخلاقي، وأمن الأنظمة الرقمية ضد التهديدات الحديثة.",
         netTitle: "الشبكات",
         netDesc: "ابني وظبط البنية التحتية، واتعلم أساسيات ربط الأنظمة العالمية ببعضها.",
+        vidTitle: "المونتاج والموشن جرافيك",
+        vidDesc: "اتعلم المونتاج والموشن جرافيك من أول قصّة لحد إعلانات تجارية، ومعاه توليد الفيديو بالذكاء الاصطناعي. 3 مستويات حسب السن.",
         desTitle: "التصميم الجرافيكي",
         desDesc: "حول أفكارك لتصميمات مبهرة. اتعلم أهم أدوات التصميم الجرافيكي وابتكر.",
         btnEnroll: "شوف الخطة وسجل",
@@ -1187,6 +1210,28 @@
             { step: "المرحلة التانية", title: "الفيكتور جرافيكس", details: "احتراف Adobe Illustrator للوجوهات والرسومات." },
             { step: "المرحلة التالتة", title: "تعديل الصور", details: "تقنيات متقدمة في Adobe Photoshop والدمج الرقمي." },
             { step: "المرحلة الرابعة", title: "البورتفوليو والهوية", details: "عمل بورتفوليو احترافي وتصميم الهوية التجارية كاملة." }
+          ]
+        }
+      },
+      video: {
+        price: { en: "From 4,000 EGP / Phase", ar: "تبدأ من 4,000 ج.م / مرحلة" },
+        numericPrice: "From 4,000 EGP / Phase (8 Sessions)",
+        en: {
+          title: "Video Editing & Motion Graphics", desc: "Edit, animate and produce video, from first cuts to commercial motion graphics, with AI video generation built into the workflow. Three levels by age.",
+          roadmap: [
+            { step: "Tier 1 · Ages 8-12", title: "Junior Creators: Editing Basics", details: "Timelines and clip management, clean cuts and trimming, pacing and rhythm, audio and music sync, titles, stickers and transitions, storyboarding. Tools: CapCut. Final project: a 30-45s story recap or creative short." },
+            { step: "Tier 2 · Ages 13-18", title: "Mid-Level Creators: Editing & Motion", details: "Multi-track editing, Premiere Pro keyframes and effects, After Effects shape layers and kinetic typography, masking and tracking, speed ramping and beat-syncing, sound design and colour grading. Final project: a 60s promo or kinetic motion piece." },
+            { step: "Tier 3 · Ages 18+", title: "Advanced Pro Track: Production & Motion Systems", details: "Agency post-production workflows, After Effects expressions, 2.5D and VFX, motion branding and title kits, audio mastering in Audition, client briefs and delivery, rendering and broadcast specs. Final project: a multi-format commercial campaign and agency portfolio." },
+            { step: "AI Module · All tiers", title: "AI Video Generation", details: "Concepts and prompts, generating clips and motion assets, editing and refining AI footage, and hybrid workflows inside Premiere Pro and After Effects." }
+          ]
+        },
+        ar: {
+          title: "المونتاج والموشن جرافيك", desc: "اتعلم المونتاج والموشن جرافيك من أول قصّة لحد إعلانات تجارية، ومعاه توليد الفيديو بالذكاء الاصطناعي. 3 مستويات حسب السن.",
+          roadmap: [
+            { step: "المستوى الأول · 8-12 سنة", title: "صنّاع المحتوى الصغار: أساسيات المونتاج", details: "التايملاين وتنظيم المقاطع، القص النضيف، الإيقاع والتوقيت، الصوت ومزامنة المزيكا، العناوين والانتقالات، والستوري بورد. الأدوات: CapCut. المشروع: فيديو قصير من 30 لـ 45 ثانية." },
+            { step: "المستوى التاني · 13-18 سنة", title: "المستوى المتوسط: مونتاج وموشن", details: "مونتاج متعدد الطبقات، Keyframes وتأثيرات في Premiere Pro، طبقات الأشكال والكتابة المتحركة في After Effects، الماسك والتتبع، تصميم الصوت وتصحيح الألوان. المشروع: فيديو دعائي 60 ثانية." },
+            { step: "المستوى التالت · 18+", title: "المسار الاحترافي: إنتاج وموشن متقدم", details: "سير عمل الوكالات، Expressions و 2.5D و VFX في After Effects، هوية متحركة، هندسة الصوت في Audition، التعامل مع طلبات العملاء والتسليم والإخراج. المشروع: حملة إعلانية كاملة وبورتفوليو." },
+            { step: "وحدة الذكاء الاصطناعي · كل المستويات", title: "توليد الفيديو بالذكاء الاصطناعي", details: "الأفكار والـ Prompts، توليد المقاطع، مونتاج وتحسين اللقطات المولدة، ودمجها مع Premiere Pro و After Effects." }
           ]
         }
       }
