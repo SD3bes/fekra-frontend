@@ -582,6 +582,30 @@
             </div>
           </div>
 
+          <!-- Mina Hany -->
+          <div class="team-card card-hover bg-white dark:bg-slate-950 p-6 sm:p-8 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800/80 relative flex flex-col justify-between w-[86vw] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 snap-center">
+            <div class="w-full">
+              <div class="w-[calc(100%+3rem)] sm:w-[calc(100%+4rem)] h-16 sm:h-20 bg-gradient-to-r from-sky-600 to-blue-900 rounded-t-2xl mb-4 -mt-6 sm:-mt-8 -mx-6 sm:-mx-8 px-6 sm:px-8"></div>
+              <div class="text-center">
+                <img loading="lazy" src="./mina-pic.jpeg" alt="Mina Hany" class="w-28 h-28 sm:w-36 sm:h-36 mx-auto rounded-full object-cover mb-3 sm:mb-4 border-4 border-white dark:border-slate-900 shadow-lg -mt-14 sm:-mt-16" onerror="this.onerror=null;this.src='./icon-192.png'">
+                <h4 class="text-xl sm:text-2xl font-bold leading-tight text-slate-900 dark:text-white min-h-[3.25rem] sm:min-h-[4rem] flex items-center justify-center text-balance px-1">Mina Hany</h4>
+              </div>
+              <div id="minaBioPanel" class="hidden my-4 px-2 overflow-hidden">
+                <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm text-justify leading-relaxed font-light border-l-2 border-slate-200 dark:border-slate-800 pl-3 rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-3" data-i18n="minaBio">
+                  Mina is a Computer Science graduate of the Arab Open University, a Flutter developer and a programming instructor. At Little Programmer Academy he teaches programming, Flutter mobile apps and front-end web development, and as a Flutter developer at Anmka he worked on eight projects. He works with Python, Java, Dart, C++, Firebase and APIs, and has trained in Flutter with Route Academy and Sprints and in artificial intelligence (HCIA) with NTI.
+                </p>
+              </div>
+            </div>
+            <div class="flex justify-center items-center gap-2 mt-3 pt-4 border-t border-slate-100 dark:border-slate-800/80 w-full">
+              <a href="https://www.linkedin.com/in/mina-hany-ab1924240" target="_blank" rel="noopener noreferrer" class="btn-premium glow-linkedin inline-flex items-center gap-1.5 bg-[#0A66C2] text-white px-4 py-2 rounded-full text-xs font-semibold hover:bg-blue-800 shadow">
+                <i class="fa-brands fa-linkedin text-sm"></i> <span data-i18n="btnConnect">Connect</span>
+              </a>
+              <button onclick="toggleBio('mina', this)" type="button" class="btn-premium flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 px-4 py-2 rounded-full text-xs font-semibold shadow border border-slate-200 dark:border-slate-700">
+                <i class="fa-solid fa-circle-info text-blue-600 dark:text-blue-400"></i> <span data-i18n="btnInfo">Info</span>
+              </button>
+            </div>
+          </div>
+
         </div>
 
         <button onclick="slideCarousel('teamCarousel', 'right', originalTeamCardsCount)" type="button" aria-label="Slide Team Right" class="btn-premium flex shrink-0 items-center justify-center bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 w-9 h-9 sm:w-11 sm:h-11 rounded-full shadow-lg z-20 absolute right-1 sm:right-2 md:right-4 select-none">
@@ -633,7 +657,7 @@
         </div>
         <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
           <p class="text-[11px] font-bold uppercase tracking-widest text-blue-400 mb-2" data-i18n="ftTeamTitle">Our team</p>
-          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed" data-i18n="ftTeamDesc">Six certified instructors covering programming, security, penetration testing, networking, AI and front-end.</p>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed" data-i18n="ftTeamDesc">Seven certified instructors covering programming, security, penetration testing, networking, AI, front-end and mobile apps.</p>
           <a href="#team" class="inline-block mt-2 text-blue-400 hover:text-blue-300 text-sm font-semibold" data-i18n="ftMeetTeam">Meet the experts</a>
         </div>
       </div>
@@ -944,7 +968,7 @@
         ftExploreTitle: "Explore",
         ftAllTracks: "All tracks & Vibe Coding",
         ftTeamTitle: "Our team",
-        ftTeamDesc: "Six certified instructors covering programming, security, penetration testing, networking, AI and front-end.",
+        ftTeamDesc: "Seven certified instructors covering programming, security, penetration testing, networking, AI, front-end and mobile apps.",
         ftMeetTeam: "Meet the experts",
         ftPolicies: "Policies & Terms",
         agreePrefix: "I have read and agree to the ",
@@ -973,6 +997,7 @@
         garyBio: "Mohamed holds a Bachelor's Degree in Artificial Intelligence from the Faculty of Computers and Artificial Intelligence, Helwan University. He works as an AI Engineer with proven expertise across Deep Learning, NLP, Computer Vision (YOLOv11), and RAG AI Agent systems using LangChain and vector databases. Certified as an IBM Data Science Professional and Generative AI specialist, he mentors students in building real-world AI pipelines, model deployment, and Python machine learning architectures.",
         hashemBio: "Hashem is a Computer Science graduate of the Higher Technological Institute (HTI) and a Technical Instructor bridging IT infrastructure and modern web development. As an IT Specialist at Franks Food Industries he managed networks, servers, Sophos firewalls and a 64-camera IP CCTV deployment. He builds with React.js, Next.js and Tailwind CSS, trained in agile software practices through the iCareer Tech Track, and is expanding into security operations, log analysis and incident response.",
         mahmoudBio: "Mahmoud is an offensive-security instructor specializing in web application penetration testing, network and system security, vulnerability assessment and the OWASP Top 10. He works hands-on with Burp Suite, OWASP ZAP, Nmap, Metasploit and Wireshark, and trains students to find, exploit and responsibly report real-world vulnerabilities with a bug hunter's mindset.",
+        minaBio: "Mina is a Computer Science graduate of the Arab Open University, a Flutter developer and a programming instructor. At Little Programmer Academy he teaches programming, Flutter mobile apps and front-end web development, and as a Flutter developer at Anmka he worked on eight projects. He works with Python, Java, Dart, C++, Firebase and APIs, and has trained in Flutter with Route Academy and Sprints and in artificial intelligence (HCIA) with NTI.",
         jawadBio: "Ahmed is a cybersecurity graduate of the Arab Open University, specializing in penetration testing and network security. He designs and delivers the academy's cybersecurity, programming and networking curricula and mentors students through hands-on labs and CTF challenges. His graduation project, an Active Directory Penetration Testing Tool, pairs a GUI with automated exploitation scripts, and he works with Kali Linux, Metasploit, Wireshark, Burp Suite, Docker and Kubernetes.",
         contactTitle: "Initialize Connection",
         contactDesc: "Get in touch with us to find the right track, ask questions about our curriculum, or finalize your registration.",
@@ -1025,7 +1050,7 @@
         ftExploreTitle: "استكشف",
         ftAllTracks: "كل المسارات وفايب كودينج",
         ftTeamTitle: "فريقنا",
-        ftTeamDesc: "ستة مدربين معتمدين في البرمجة، الأمن السيبراني، اختبار الاختراق، الشبكات، الذكاء الاصطناعي، والواجهات الأمامية.",
+        ftTeamDesc: "سبعة مدربين معتمدين في البرمجة، الأمن السيبراني، اختبار الاختراق، الشبكات، الذكاء الاصطناعي، الواجهات الأمامية، وتطبيقات الموبايل.",
         ftMeetTeam: "تعرف على الخبراء",
         ftPolicies: "السياسات والشروط",
         agreePrefix: "قرأت وأوافق على ",
@@ -1054,6 +1079,7 @@
         garyBio: "محمد حاصل على بكالوريوس في الذكاء الاصطناعي من كلية الحاسبات والذكاء الاصطناعي بجامعة حلوان. يعمل كمهندس ذكاء اصطناعي ولديه خبرة متقدمة في التعلم العميق (Deep Learning)، معالجة اللغات الطبيعية (NLP)، الرؤية الحاسوبية (YOLOv11)، وبناء وكلاء الذكاء الاصطناعي ونظم الـ RAG عبر LangChain وقواعد البيانات المتجهة. حاصل على شهادة احترافية في علم البيانات من IBM وتدريب معتمد في الذكاء الاصطناعي التوليدي، ويدرب الطلاب على بناء ونشر نماذج الذكاء الاصطناعي البرمجية عملياً.",
         hashemBio: "هاشم خريج علوم حاسب من المعهد التكنولوجي العالي (HTI) ومدرب تقني بيربط بين البنية التحتية لتكنولوجيا المعلومات وتطوير الويب الحديث. اشتغل أخصائي IT في شركة فرانكس للصناعات الغذائية، وأدار الشبكات والسيرفرات وجدران حماية Sophos ونظام كاميرات مراقبة IP بـ 64 كاميرا. بيبني تطبيقات بـ React.js و Next.js و Tailwind CSS، واتدرب على ممارسات تطوير البرمجيات الأجايل من خلال iCareer Tech Track، وبيتوسع حالياً في عمليات الأمن السيبراني وتحليل السجلات والاستجابة للحوادث.",
         mahmoudBio: "محمود مدرب أمن هجومي متخصص في اختبار اختراق تطبيقات الويب، وأمن الشبكات والأنظمة، وتقييم الثغرات، وقائمة OWASP Top 10. بيشتغل عملياً بأدوات Burp Suite و OWASP ZAP و Nmap و Metasploit و Wireshark، وبيدرب الطلاب على اكتشاف الثغرات الحقيقية واستغلالها والإبلاغ عنها بشكل مسؤول بعقلية صائد الثغرات.",
+        minaBio: "مينا خريج علوم حاسب من الجامعة العربية المفتوحة، مطوّر Flutter ومدرّب برمجة. بيدرّس في Little Programmer Academy البرمجة وتطبيقات الموبايل بـ Flutter وتطوير واجهات الويب، واشتغل على ثمانية مشاريع كمطوّر Flutter في Anmka. بيشتغل بلغات Python و Java و Dart و C++ وأدوات Firebase و APIs، واتدرّب على Flutter مع Route Academy و Sprints وعلى الذكاء الاصطناعي (HCIA) مع NTI.",
         jawadBio: "أحمد خريج أمن سيبراني من الجامعة العربية المفتوحة، متخصص في اختبار الاختراق وأمن الشبكات. بيصمم ويقدم مناهج الأكاديمية في الأمن السيبراني والبرمجة والشبكات، وبيدرب الطلاب من خلال معامل عملية وتحديات CTF. مشروع تخرجه أداة لاختبار اختراق Active Directory بواجهة رسومية وسكريبتات استغلال آلية، وبيشتغل بأدوات Kali Linux و Metasploit و Wireshark و Burp Suite و Docker و Kubernetes.",
         contactTitle: "يلا نبدأ",
         contactDesc: "تواصل معانا عشان تلاقي المسار المناسب ليك، أو تسألنا عن المناهج، أو تخلص تسجيلك معانا.",
